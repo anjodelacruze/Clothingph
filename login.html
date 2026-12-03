@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21182f">
+<title>Staff Login | Clothingph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--purple:#7048c8;--purple2:#9876e4;--ink:#241b31;--muted:#82798d;--line:#eee8f5;--cream:#faf8fc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 15%,#e8ddfb 0,transparent 34%),radial-gradient(circle at 90% 85%,#f3e4ee 0,transparent 32%),#f8f5fb;font-family:"DM Sans",sans-serif;color:var(--ink)}
+.shell{width:min(980px,100%);min-height:590px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid rgba(255,255,255,.8);border-radius:28px;overflow:hidden;box-shadow:0 30px 90px rgba(46,29,72,.14);animation:enter .55s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.visual{position:relative;padding:45px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(35,25,51,.93),rgba(85,57,126,.78)),url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=85") center/cover}
+.logo{font-family:"Playfair Display",serif;font-size:30px;font-weight:700;color:#fff;text-decoration:none}.logo span{color:#c8afff}
+.visual-copy{max-width:360px}.eyebrow{text-transform:uppercase;letter-spacing:2.5px;font-size:10px;font-weight:800;color:#dfd0ff}.visual h1{font:700 clamp(37px,5vw,56px)/1.06 "Playfair Display",serif;margin:15px 0}.visual p{font-size:13px;line-height:1.8;color:#e7deef}.visual small{font-size:10px;color:#d4c9df}
+.form-side{padding:58px 55px;display:flex;flex-direction:column;justify-content:center}.back{color:var(--muted);font-size:12px;text-decoration:none;margin-bottom:34px}.back:hover{color:var(--purple)}.eyebrow2{color:var(--purple);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.form-side h2{font:700 34px "Playfair Display",serif;margin:9px 0}.intro{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 25px}
+label{display:block;font-size:11px;font-weight:700;margin:16px 0 7px;color:#51475f}input{width:100%;border:1px solid var(--line);border-radius:12px;padding:14px 14px;font:13px "DM Sans",sans-serif;outline:none;background:#fdfcff;transition:.2s}input:focus{border-color:#ad94e2;box-shadow:0 0 0 4px #f0eafb}
+.password-wrap{position:relative}.password-wrap input{padding-right:75px}.show{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--purple);font-size:11px;font-weight:800}
+.submit{width:100%;border:0;border-radius:30px;background:linear-gradient(100deg,var(--purple),var(--purple2));color:#fff;padding:15px;margin-top:24px;font-weight:800;font-size:13px;box-shadow:0 10px 24px #7048c833;transition:.2s}.submit:hover{transform:translateY(-2px);box-shadow:0 14px 30px #7048c844}.submit:disabled{opacity:.6;cursor:wait;transform:none}
+.forgot{display:block;text-align:right;margin-top:12px;border:0;background:none;color:var(--purple);font-size:11px;font-weight:700;cursor:pointer}
+.message{display:none;margin-top:17px;padding:12px;border-radius:11px;font-size:11px;line-height:1.6}.message.show{display:block}.message.error{background:#fff0f1;color:#a53d51}.message.success{background:#effaf3;color:#287447}
+.foot{text-align:center;color:#a39aaa;font-size:10px;margin-top:32px}
+@media(max-width:720px){.shell{grid-template-columns:1fr;max-width:470px;min-height:0}.visual{min-height:210px;padding:25px 28px}.visual-copy{margin-top:40px}.visual h1{font-size:35px;margin:9px 0}.visual p{margin:0}.visual small{display:none}.form-side{padding:34px 28px 38px}.back{margin-bottom:23px}.form-side h2{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <section class="visual">
+    <a class="logo" href="index.html">Clothing<span>ph.</span></a>
+    <div class="visual-copy">
+      <div class="eyebrow">Team access</div>
+      <h1>Welcome to the other side of style.</h1>
+      <p>Manage your store, products, and orders from one simple workspace.</p>
+    </div>
+    <small>© <span id="year"></span> Clothingph · Authorized staff only</small>
+  </section>
+  <section class="form-side">
+    <a class="back" href="index.html">← Back to storefront</a>
+    <div class="eyebrow2">Clothingph workspace</div>
+    <h2>Staff sign in</h2>
+    <p class="intro">Enter your staff email and password to access the store dashboard.</p>
+    <form id="loginForm">
+      <label for="email">Email address</label>
+      <input id="email" type="email" required autocomplete="username" placeholder="staff@clothingph.com">
+      <label for="password">Password</label>
+      <div class="password-wrap">
+        <input id="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+        <button class="show" type="button" id="togglePassword">Show</button>
+      </div>
+      <button class="forgot" type="button" id="forgotBtn">Forgot password?</button>
+      <button class="submit" id="submitBtn" type="submit">Sign in to dashboard&nbsp; →</button>
+    </form>
+    <div class="message" id="message" role="status"></div>
+    <div class="foot">Secure sign-in powered by Supabase Authentication</div>
+  </section>
+</div>
+<script>
+const SUPABASE_URL="https://jhxfniwxgetqemwrejcs.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_78_FzN0cwoJewQRSTB5DNQ_QGYyE3sP";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+function showMessage(text,type="error"){$("message").textContent=text;$("message").className="message show "+type}
+async function verifyStaff(user){
+  const {data,error}=await db.from("profiles").select("role,full_name").eq("id",user.id).maybeSingle();
+  if(error)throw error;
+  if(!data || data.role!=="admin")throw new Error("Walang staff/admin access ang account na ito. Makipag-ugnayan sa store administrator.");
+  return data;
+}
+$("togglePassword").onclick=()=>{const p=$("password");p.type=p.type==="password"?"text":"password";$("togglePassword").textContent=p.type==="password"?"Show":"Hide"};
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const btn=$("submitBtn");btn.disabled=true;btn.textContent="Checking account...";
+  try{
+    const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+    if(error)throw error;
+    try{await verifyStaff(data.user);showMessage("Login successful. Opening dashboard...","success");location.href="admin.html"}
+    catch(roleError){await db.auth.signOut();throw roleError}
+  }catch(err){showMessage(err.message||"Unable to sign in. Please try again.");}
+  finally{btn.disabled=false;btn.textContent="Sign in to dashboard →"}
+});
+$("forgotBtn").onclick=async()=>{
+  const email=$("email").value.trim();if(!email){showMessage("Ilagay muna ang email address mo sa taas.");return}
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname.replace(/login\.html?$/,"login.html")});
+  if(error)showMessage(error.message);else showMessage("Password reset instructions have been sent if this email is registered.","success");
+};
+(async()=>{
+  const {data}=await db.auth.getUser();
+  if(data.user){try{await verifyStaff(data.user);location.replace("admin.html")}catch(_){await db.auth.signOut()}}
+})();
+</script>
+</body>
+</html>

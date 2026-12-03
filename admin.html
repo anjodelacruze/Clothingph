@@ -852,57 +852,163 @@ async function saveSchedule(){
   if(result.error){toast("Could not save schedule: "+result.error.message);return;}
   await loadStoreSettings();toast("Store schedule saved!");
 }
+
 function renderSettings(){
-  const s=storeSettings||{};
-  $("pageContent").innerHTML=`
-    <div class="page-head"><div><h1>Store Settings</h1><p>Manage your store information and ordering availability.</p></div><button class="btn btn-primary" id="saveSettings">${icon("save")} Save Settings</button></div>
+  const s = storeSettings || {};
+
+  $("pageContent").innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Store Settings</h1>
+        <p>Manage your store information and ordering availability.</p>
+      </div>
+      <button class="btn btn-primary" type="button" id="saveSettings">
+        ${icon("save")} Save Settings
+      </button>
+    </div>
+
     <div class="card">
       <h3 class="card-title">Store Information</h3>
+
       <form id="settingsForm">
         <div class="form-grid">
-          <div class="field full"><label>Store Name</label><input name="store_name" value="${escapeHTML(s.store_name||"Clothingph")}" required></div>
-          <div class="field full"><label>Store Description</label><textarea name="store_description">${escapeHTML(s.store_description||"")}</textarea></div>
-          <div class="field"><label>Contact Number</label><input name="contact_number" value="${escapeHTML(s.contact_number||"")}"></div>
-          <div class="field"><label>Shipping Fee (₱)</label><input name="shipping_fee" type="number" min="0" step=".01" value="${s.shipping_fee??0}"></div>
-          <div class="field full"><label>Store Address</label><textarea name="store_address">${escapeHTML(s.store_address||"")}</textarea></div>
+          <div class="field full">
+            <label>Store Name</label>
+            <input name="store_name" value="${escapeHTML(s.store_name || "Clothingph")}" required>
+          </div>
+
+          <div class="field full">
+            <label>Store Description</label>
+            <textarea name="store_description">${escapeHTML(s.store_description || "")}</textarea>
+          </div>
+
+          <div class="field">
+            <label>Contact Number</label>
+            <input name="contact_number" value="${escapeHTML(s.contact_number || "")}">
+          </div>
+
+          <div class="field">
+            <label>Shipping Fee (₱)</label>
+            <input name="shipping_fee" type="number" min="0" step=".01" value="${s.shipping_fee ?? 0}">
+          </div>
+
+          <div class="field full">
+            <label>Store Address</label>
+            <textarea name="store_address">${escapeHTML(s.store_address || "")}</textarea>
+          </div>
         </div>
+
         <hr style="border:0;border-top:1px solid var(--border);margin:10px 0 20px">
+
         <h3 class="card-title">Store Availability</h3>
-        <div class="field"><label><input type="checkbox" name="is_open" style="width:auto" ${s.is_open!==false?"checked":""}> Store is open</label><small class="muted">Controls the main store open/closed setting.</small></div>
-        <div class="field"><label><input type="checkbox" name="temporary_closed" style="width:auto" ${s.temporary_closed?"checked":""}> Temporarily closed</label><small class="muted">Temporarily overrides the regular opening schedule.</small></div>
+
+        <div class="field">
+          <label>
+            <input type="checkbox" name="is_open" style="width:auto"
+              ${s.is_open !== false ? "checked" : ""}>
+            Store is open
+          </label>
+        </div>
+
+        <div class="field">
+          <label>
+            <input type="checkbox" name="temporary_closed" style="width:auto"
+              ${s.temporary_closed ? "checked" : ""}>
+            Temporarily closed
+          </label>
+          <small class="muted">This temporarily disables shopping on the customer website.</small>
+        </div>
       </form>
-      <p class="muted" style="font-size:11px">Note: These settings are saved in Supabase. Your customer storefront must also read the store_settings table to display and enforce them.</p>
-    </div>`;
-  $("saveSettings").addEventListener("click",async()=>{
-    const fd=new FormData($("settingsForm"));
-    const shipping=Number(fd.get("shipping_fee")||0);
-    if(shipping<0){toast("Shipping fee cannot be negative.");return;}
-    const payload={
-      store_name:fd.get("store_name").trim(),
-      store_description:fd.get("store_description").trim(),
-      contact_number:fd.get("contact_number").trim(),
-      store_address:fd.get("store_address").trim(),
-      shipping_fee:shipping,
-      is_open:fd.get("is_open")==="on",
-      temporary_closed:fd.get("temporary_closed")==="on",
-      updated_at:new Date().toISOString()
+
+      <div id="settingsFeedback" style="margin-top:15px;font-size:13px;font-weight:700;"></div>
+    </div>
+  `;
+
+  refreshIcons();
+
+  $("saveSettings").onclick = saveSettingsFromForm;
+}
+
+async function saveSettingsFromForm(){
+  const button = $("saveSettings");
+  const feedback = $("settingsFeedback");
+  const form = $("settingsForm");
+
+  if(!button || !form) return;
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+  feedback.style.color = "#8a6a28";
+  feedback.textContent = "Saving your store settings...";
+
+  try{
+    const fd = new FormData(form);
+    const shipping = Number(fd.get("shipping_fee") || 0);
+
+    if(shipping < 0) throw new Error("Shipping fee cannot be negative.");
+
+    const payload = {
+      store_name: String(fd.get("store_name") || "").trim(),
+      store_description: String(fd.get("store_description") || "").trim(),
+      contact_number: String(fd.get("contact_number") || "").trim(),
+      store_address: String(fd.get("store_address") || "").trim(),
+      shipping_fee: shipping,
+      is_open: fd.get("is_open") === "on",
+      temporary_closed: fd.get("temporary_closed") === "on",
+      updated_at: new Date().toISOString()
     };
-    const result=await saveStoreSettings(payload);
-    if(result.error){toast("Could not save settings: "+result.error.message);return;}
-    await loadStoreSettings();renderSettings();toast("Store settings saved!");
-  });
-}
-async function saveStoreSettings(payload){
-  // Update the existing row when present. Create a row only if none exists.
-  if(storeSettings?.id){
-    return await db.from("store_settings").update(payload).eq("id",storeSettings.id);
+
+    const result = await saveStoreSettings(payload);
+
+    if(result.error) throw result.error;
+
+    await loadStoreSettings();
+
+    feedback.style.color = "#16845a";
+    feedback.textContent = "✓ Store settings saved successfully!";
+
+    toast("Store settings saved!");
+
+    // Refresh the form with the values confirmed by Supabase.
+    renderSettings();
+
+  }catch(error){
+    console.error("STORE SETTINGS SAVE ERROR:", error);
+
+    feedback.style.color = "#dc5555";
+    feedback.textContent = "Save failed: " + (error.message || "Unknown error");
+
+    toast("Could not save settings. Please check the error.");
+  }finally{
+    if($("saveSettings")){
+      $("saveSettings").disabled = false;
+    }
   }
-  return await db.from("store_settings").insert(payload);
 }
+
+async function saveStoreSettings(payload){
+  if(storeSettings?.id){
+    return await db
+      .from("store_settings")
+      .update(payload)
+      .eq("id", storeSettings.id);
+  }
+
+  return await db
+    .from("store_settings")
+    .insert(payload);
+}
+
 async function loadStoreSettings(){
-  const {data,error}=await db.from("store_settings").select("*").order("updated_at",{ascending:false}).limit(1);
-  if(error)throw error;
-  storeSettings=data?.[0]||null;
+  const {data,error} = await db
+    .from("store_settings")
+    .select("*")
+    .order("updated_at",{ascending:false})
+    .limit(1);
+
+  if(error) throw error;
+
+  storeSettings = data?.[0] || null;
 }
 
 /* =========================================================

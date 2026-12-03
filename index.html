@@ -36,7 +36,7 @@
       align-items:center;
       justify-content:center;
       padding:22px;
-      background:rgba(24,15,38,.68);
+      background:rgba(24,15,38,.78);
       backdrop-filter:blur(9px);
       -webkit-backdrop-filter:blur(9px);
       opacity:0;
@@ -104,11 +104,6 @@
       line-height:1.85;
       color:#827b8e;
       margin:12px 0 23px;
-    }
-    .closed-popup .primary{
-      width:100%;
-      padding:15px 20px;
-      border-radius:30px;
     }
     .closed-popup small{
       display:block;
@@ -288,7 +283,7 @@
 
   <div class="store-status" id="storeClosedBanner">
     We're temporarily closed right now.
-    <small id="storeClosedMessage">You can still browse our collection. Please check back later.</small>
+    <small id="storeClosedMessage">Browsing and ordering are unavailable while our store is temporarily closed.</small>
   </div>
 
   <!-- TEMPORARY CLOSED POPUP -->
@@ -298,9 +293,8 @@
       <div class="closed-popup-label">A little update</div>
       <h2 id="closedPopupTitle">We're Temporarily Closed</h2>
       <p id="closedPopupMessage">
-        Our store is taking a short break right now. You can still browse our collection, and we hope to see you again soon!
+        Our store is taking a short break right now. Browsing and ordering will be available again as soon as we reopen.
       </p>
-      <button class="primary" id="closedPopupButton" type="button">Browse Products&nbsp; →</button>
       <div class="closed-popup-heart">♡ ♡ ♡</div>
       <small>Thank you for understanding.</small>
     </div>
@@ -360,7 +354,7 @@
           <p class="subtext">Fresh picks for your everyday wardrobe.</p>
         </div>
       </div>
-      <div class="closed-note" id="shopClosedNote">Our store is temporarily closed. You can browse products, but adding items to your bag is currently unavailable.</div>
+      <div class="closed-note" id="shopClosedNote">Our store is temporarily closed. Browsing and ordering are currently unavailable.</div>
       <div class="toolbar">
         <div class="searchbox"><input id="searchInput" type="search" placeholder="Search products..." autocomplete="off"></div>
         <select class="sort" id="sortSelect" aria-label="Sort products">
@@ -458,9 +452,6 @@
     let settingsChannel = null;
     let settingsRefreshTimer = null;
 
-    // Prevent the popup from reopening after the customer dismisses it.
-    let closedPopupDismissed = false;
-
     function toast(message){
       const el=$("toast");
       el.textContent=message;
@@ -473,35 +464,40 @@
       return storeTemporarilyClosed === true;
     }
 
+    // Show the popup without any close or dismiss option.
     function showClosedPopup(){
-      if(!isStoreClosed() || closedPopupDismissed)return;
+      if(!isStoreClosed())return;
 
       $("closedPopupMessage").textContent =
         storeSettings?.store_description ||
-        "Our store is taking a short break right now. You can still browse our collection, and we hope to see you again soon!";
+        "Our store is taking a short break right now. Browsing and ordering will be available again as soon as we reopen.";
 
       $("closedPopupBackdrop").classList.add("show");
       document.body.style.overflow="hidden";
     }
 
-    function hideClosedPopup(){
-      $("closedPopupBackdrop").classList.remove("show");
-      document.body.style.overflow="";
-      closedPopupDismissed=true;
-    }
-
+    // Lock every part of the website except the closure popup.
     function updateStoreStatus(){
       const closed=isStoreClosed();
 
       $("storeClosedBanner").classList.toggle("show",closed);
       $("shopClosedNote").classList.toggle("show",closed);
 
+      Array.from(document.body.children).forEach(el=>{
+        if(el.id!=="closedPopupBackdrop"){
+          if(closed){
+            el.setAttribute("inert","");
+          }else{
+            el.removeAttribute("inert");
+          }
+        }
+      });
+
       if(closed){
         showClosedPopup();
       }else{
         $("closedPopupBackdrop").classList.remove("show");
         document.body.style.overflow="";
-        closedPopupDismissed=false;
       }
 
       updateCheckoutButton();
@@ -525,7 +521,7 @@
         if(data?.store_description){
           $("storeClosedMessage").textContent=data.store_description;
         }else{
-          $("storeClosedMessage").textContent="You can still browse our collection. Please check back later.";
+          $("storeClosedMessage").textContent="Browsing and ordering are unavailable while our store is temporarily closed.";
         }
 
         updateStoreStatus();
@@ -798,6 +794,7 @@
     }
 
     function openCart(){
+      if(isStoreClosed())return;
       $("drawerBackdrop").classList.add("show");
       $("cartDrawer").classList.add("show");
     }
@@ -808,6 +805,7 @@
     }
 
     function openModal(id){
+      if(isStoreClosed())return;
       $("modalBackdrop").classList.add("show");
       $(id).classList.add("show");
     }
@@ -818,6 +816,7 @@
     }
 
     function openAuth(){
+      if(isStoreClosed())return;
       if(currentUser){
         toast("Signed in as "+(currentUser.email||"customer"));
         return;
@@ -847,6 +846,8 @@
 
     $("authForm").addEventListener("submit",async e=>{
       e.preventDefault();
+
+      if(isStoreClosed())return;
 
       const email=$("email").value.trim();
       const password=$("password").value;
@@ -892,6 +893,7 @@
     $("authSwitch").onclick=()=>setAuthMode(authMode==="signin"?"signup":"signin");
 
     $("accountBtn").onclick=async()=>{
+      if(isStoreClosed())return;
       await refreshUser();
 
       if(currentUser){
@@ -906,6 +908,7 @@
     };
 
     $("ordersBtn").onclick=async()=>{
+      if(isStoreClosed())return;
       await refreshUser();
 
       if(!currentUser){
@@ -948,6 +951,8 @@
     }
 
     $("checkoutBtn").onclick=async()=>{
+      if(isStoreClosed())return;
+
       // Check the latest store status before allowing checkout.
       await loadStoreSettings();
 
@@ -976,23 +981,27 @@
     $("drawerBackdrop").onclick=closeCart;
 
     $("modalBackdrop").onclick=()=>{
+      if(isStoreClosed())return;
       document.querySelectorAll(".modal.show").forEach(m=>closeModal(m.id));
     };
 
     document.querySelectorAll("[data-close]").forEach(b=>{
-      b.onclick=()=>closeModal(b.dataset.close);
+      b.onclick=()=>{
+        if(isStoreClosed())return;
+        closeModal(b.dataset.close);
+      };
     });
-
-    // Dismiss the temporary closure popup and take the customer to the products.
-    $("closedPopupButton").onclick=()=>{
-      hideClosedPopup();
-      $("shop").scrollIntoView({behavior:"smooth"});
-    };
 
     $("searchInput").addEventListener("input",renderProducts);
     $("sortSelect").addEventListener("change",renderProducts);
-    $("menuBtn").onclick=()=>{$("categories").scrollIntoView({behavior:"smooth"})};
-    $("footerAccount").onclick=(e)=>{e.preventDefault();openAuth()};
+    $("menuBtn").onclick=()=>{
+      if(isStoreClosed())return;
+      $("categories").scrollIntoView({behavior:"smooth"});
+    };
+    $("footerAccount").onclick=(e)=>{
+      e.preventDefault();
+      if(!isStoreClosed())openAuth();
+    };
 
     $("year").textContent=new Date().getFullYear();
 

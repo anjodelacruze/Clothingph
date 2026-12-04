@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,6 +117,8 @@ label{font-size:11px;font-weight:800;display:block;margin-bottom:7px}
   <div class="nav-label">STORE MANAGEMENT</div>
   <button class="nav-btn" data-page="schedule"><i data-lucide="calendar-clock"></i> Store Schedule</button>
   <button class="nav-btn" data-page="settings"><i data-lucide="settings"></i> Store Settings</button>
+  <div class="nav-label">TEAM MANAGEMENT</div>
+  <button class="nav-btn" data-page="staff"><i data-lucide="users"></i> Staff Management</button>
   <div class="sidebar-bottom">
     <div class="user-mini"><div class="avatar">A</div><div><strong id="adminEmail">Administrator</strong><small>Store Admin</small></div></div>
     <button class="nav-btn" id="signOutBtn"><i data-lucide="log-out"></i> Sign Out</button>
@@ -154,6 +157,7 @@ const SUPABASE_KEY="sb_publishable_78_FzN0cwoJewQRSTB5DNQ_QGYyE3sP";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,currentPage="overview",products=[],categories=[],orders=[],orderItems=[],posSales=[],posSalesError=null,storeSettings=null;
+let staffMembers=[];
 let salesChart=null,statusChart=null,reportChart=null,inventoryTab="all",orderTab="all",productSearch="",inventorySearch="",realtimeChannels=[],selectedImageFile=null;
 const LOW_STOCK_LIMIT=5;
 const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
@@ -179,14 +183,14 @@ function closeDrawer(){$("sidebar").classList.remove("open");$("drawerBackdrop")
 function navigate(page){
  currentPage=page;closeDrawer();
  document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- const titles={overview:"Overview",orders:"Orders",products:"Products",categories:"Categories",inventory:"Stock Inventory",reports:"Sales Reports",schedule:"Store Schedule",settings:"Store Settings"};
+ const titles={overview:"Overview",orders:"Orders",products:"Products",categories:"Categories",inventory:"Stock Inventory",reports:"Sales Reports",schedule:"Store Schedule",settings:"Store Settings",staff:"Staff Management"};
  $("topTitle").textContent=titles[page]||"Dashboard";renderPage();
 }
 $("menuBtn").addEventListener("click",()=>{$("sidebar").classList.add("open");$("drawerBackdrop").classList.add("show")});
 $("drawerBackdrop").addEventListener("click",closeDrawer);
 document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
-$("refreshBtn").addEventListener("click",async()=>{await loadAll();renderPage();toast("Dashboard refreshed")});
+$("refreshBtn").addEventListener("click",async()=>{await loadAll();if(currentPage==="staff")await loadStaff();renderPage();toast("Dashboard refreshed")});
 $("modalClose").addEventListener("click",closeModal);
 $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
 $("signOutBtn").addEventListener("click",async()=>{await db.auth.signOut();location.href="login.html"});
@@ -234,9 +238,13 @@ async function loadAll(){
 }
 function setupRealtime(){
  realtimeChannels.forEach(c=>db.removeChannel(c));realtimeChannels=[];
- ["products","categories","orders","order_items","store_settings","pos_sales"].forEach(table=>{
+ ["products","categories","orders","order_items","store_settings","pos_sales","profiles"].forEach(table=>{
   const channel=db.channel("clothingph-"+table+"-"+Date.now()+"-"+Math.random())
-   .on("postgres_changes",{event:"*",schema:"public",table},async()=>{await loadAll();renderPage()}).subscribe();
+   .on("postgres_changes",{event:"*",schema:"public",table},async()=>{
+    await loadAll();
+    if(currentPage==="staff")await loadStaff();
+    renderPage();
+   }).subscribe();
   realtimeChannels.push(channel);
  });
 }
@@ -281,7 +289,7 @@ function posSalesTable(list){
 
 /* PAGE RENDERER */
 function renderPage(){
- const pages={overview:renderOverview,products:renderProducts,categories:renderCategories,orders:renderOrders,inventory:renderInventory,reports:renderReports,schedule:renderSchedule,settings:renderSettings};
+ const pages={overview:renderOverview,products:renderProducts,categories:renderCategories,orders:renderOrders,inventory:renderInventory,reports:renderReports,schedule:renderSchedule,settings:renderSettings,staff:renderStaff};
  (pages[currentPage]||renderOverview)();refreshIcons();
 }
 function renderOverview(){
@@ -594,6 +602,122 @@ async function saveStoreSettings(payload){
 async function loadStoreSettings(){
  const {data,error}=await db.from("store_settings").select("*").order("updated_at",{ascending:false}).limit(1);
  if(error)throw error;storeSettings=data?.[0]||null;
+}
+
+/* STAFF MANAGEMENT */
+async function loadStaff(){
+ const {data,error}=await db.from("profiles")
+  .select("id,full_name,email,role,created_at")
+  .in("role",["cashier","manager"])
+  .order("created_at",{ascending:false});
+ if(error)throw error;
+ staffMembers=data||[];
+}
+function renderStaff(){
+ const managers=staffMembers.filter(s=>s.role==="manager").length;
+ const cashiers=staffMembers.filter(s=>s.role==="cashier").length;
+ $("pageContent").innerHTML=`
+ <div class="page-head">
+  <div><h1>Staff Management</h1><p>Create and manage Manager and Cashier accounts for your store.</p></div>
+  <button class="btn btn-primary" onclick="openStaffModal()">${icon("user-plus")} Add Staff Account</button>
+ </div>
+ <div class="notice"><strong>Admin control:</strong> Dito ka gagawa ng staff accounts. Gagamitin ng Cashier at Manager ang kanilang email at password sa login page para makapasok sa POS.</div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-label">TOTAL STAFF</div><div class="stat-value">${staffMembers.length}</div><div class="stat-note">Manager and Cashier accounts</div></div>
+  <div class="card"><div class="stat-label">MANAGERS</div><div class="stat-value">${managers}</div><div class="stat-note">Manager accounts</div></div>
+  <div class="card"><div class="stat-label">CASHIERS</div><div class="stat-value">${cashiers}</div><div class="stat-note">Cashier accounts</div></div>
+  <div class="card"><div class="stat-label">ADMIN ACCOUNT</div><div class="stat-value" style="font-size:17px;margin-top:17px">Protected</div><div class="stat-note">Only admin can manage staff</div></div>
+ </div>
+ <div class="card table-card">
+  <div class="table-head"><h3>Staff Accounts (${staffMembers.length})</h3><button class="btn btn-light" onclick="refreshStaff()">${icon("refresh-cw")} Refresh List</button></div>
+  <div class="table-wrap">${staffTable()}</div>
+ </div>`;
+ refreshIcons();
+}
+function staffTable(){
+ if(!staffMembers.length)return '<div class="empty">Wala pang staff account. Pindutin ang Add Staff Account para gumawa ng Manager o Cashier.</div>';
+ return `<table><thead><tr><th>Staff Name</th><th>Email Address</th><th>Role</th><th>Date Created</th><th>Account</th></tr></thead><tbody>
+ ${staffMembers.map(s=>`<tr>
+ <td><strong>${escapeHTML(s.full_name||"Staff Member")}</strong></td>
+ <td>${escapeHTML(s.email||"Email not saved")}</td>
+ <td>${s.role==="manager"?'<span class="badge green">MANAGER</span>':'<span class="badge orange">CASHIER</span>'}</td>
+ <td>${dateText(s.created_at)}</td>
+ <td><span class="badge green">CREATED</span></td>
+ </tr>`).join("")}
+ </tbody></table>`;
+}
+async function refreshStaff(){
+ try{await loadStaff();renderStaff();toast("Staff list updated.")}
+ catch(error){console.error(error);toast("Could not load staff: "+error.message)}
+}
+async function openStaffPage(){
+ $("pageContent").innerHTML='<div class="card loading">Loading staff accounts...</div>';
+ try{await loadStaff();renderStaff()}
+ catch(error){
+  console.error("STAFF LOAD ERROR:",error);
+  $("pageContent").innerHTML=`<div class="card"><h3>Unable to load staff accounts</h3><p class="muted">${escapeHTML(error.message||"Check the profiles table permissions.")}</p><button class="btn btn-primary" onclick="openStaffPage()">Try Again</button></div>`;
+ }
+}
+function openStaffModal(){
+ openModal("Create Staff Account",`
+ <p class="muted" style="font-size:11px;margin-top:-8px;margin-bottom:18px">Gumawa ng login credentials para sa bagong staff. Gamitin niya ang email at password na ito sa Clothingph login page.</p>
+ <form id="staffForm">
+  <div class="field"><label>Full Name *</label><input name="full_name" required maxlength="100" placeholder="Enter staff full name"></div>
+  <div class="field"><label>Email Address *</label><input name="email" type="email" required autocomplete="off" placeholder="staff@example.com"></div>
+  <div class="field"><label>Temporary Password *</label><input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters"><small class="muted">Magbigay ng secure na password at ipaalam ito nang pribado sa staff.</small></div>
+  <div class="field"><label>Staff Role *</label><select name="role" required><option value="cashier">Cashier — POS access</option><option value="manager">Manager — POS access</option></select></div>
+  <div class="notice">Ang account na ito ay gagawin sa Supabase Authentication at ilalagay sa profiles table bilang Cashier o Manager.</div>
+  <div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="submit" id="createStaffBtn">${icon("user-plus")} Create Account</button></div>
+ </form>`);
+ $("staffForm").addEventListener("submit",createStaffAccount);
+}
+async function createStaffAccount(event){
+ event.preventDefault();
+ const form=event.target;
+ const button=$("createStaffBtn");
+ const fd=new FormData(form);
+ const payload={
+  full_name:String(fd.get("full_name")||"").trim(),
+  email:String(fd.get("email")||"").trim().toLowerCase(),
+  password:String(fd.get("password")||""),
+  role:String(fd.get("role")||"cashier")
+ };
+ if(!payload.full_name||!payload.email||payload.password.length<6){
+  toast("Please complete all fields. Password must be at least 6 characters.");
+  return;
+ }
+ if(!["cashier","manager"].includes(payload.role)){
+  toast("Invalid staff role.");
+  return;
+ }
+ button.disabled=true;
+ button.textContent="Creating account...";
+ try{
+  const {data,error}=await db.functions.invoke("create-staff-user",{body:payload});
+  if(error){
+   let message=error.message||"Could not create staff account.";
+   try{
+    const response=error.context;
+    if(response&&typeof response.json==="function"){
+     const body=await response.json();
+     if(body?.error)message=body.error;
+     else if(body?.message)message=body.message;
+    }
+   }catch(e){}
+   throw new Error(message);
+  }
+  if(data?.error)throw new Error(data.error);
+  closeModal();
+  await loadStaff();
+  renderStaff();
+  toast(payload.role==="manager"?"Manager account created!":"Cashier account created!");
+ }catch(error){
+  console.error("CREATE STAFF ERROR:",error);
+  toast("Account creation failed: "+(error.message||"Please check the Edge Function."));
+  button.disabled=false;
+  button.innerHTML=icon("user-plus")+" Try Again";
+  refreshIcons();
+ }
 }
 
 /* STARTUP */

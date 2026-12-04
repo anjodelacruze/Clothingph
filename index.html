@@ -23,7 +23,6 @@
   --cream:#faf8fc;
   --white:#fff;
   --line:#eee9f4;
-  --pink:#f7efff;
   --shadow:0 18px 55px rgba(50,30,80,.10);
 }
 *{box-sizing:border-box}
@@ -140,7 +139,7 @@ button{cursor:pointer}
 .category:nth-child(2){background:linear-gradient(135deg,#f9eaf0,#fff)}
 .category:nth-child(3){background:linear-gradient(135deg,#e9edf9,#fff)}
 .category:nth-child(4){background:linear-gradient(135deg,#f8f0e5,#fff)}
-.category:hover,.category.active{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8b6ed}
+.category:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8b6ed}
 .category .symbol{font-size:26px;color:var(--purple)}
 .category strong{font-size:15px}
 .category small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
@@ -157,7 +156,11 @@ button{cursor:pointer}
 .sort{border:1px solid var(--line);border-radius:30px;padding:12px 15px;background:white;color:#655d70;outline:none;font-size:12px}
 
 /* PRODUCT CARDS */
-.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px
+}
 .product{
   background:#fff;border:1px solid var(--line);border-radius:19px;
   overflow:hidden;transition:.28s;animation:rise .45s both;min-width:0;
@@ -195,8 +198,47 @@ button{cursor:pointer}
 .stock-note.out{background:#fff0f0;color:#b34b59}
 .view-hint{font-size:9px;color:#a59eaa;margin-top:9px}
 .empty{
-  grid-column:1/-1;text-align:center;padding:55px 20px;color:var(--muted);
+  grid-column:1/-1;text-align:center;padding:45px 20px;color:var(--muted);
   background:#fff;border:1px dashed #d9cfe7;border-radius:18px;font-size:13px
+}
+
+/* HORIZONTAL CATEGORY ROWS */
+.category-products-section{margin-bottom:58px}
+.category-products-section .section-head{margin-bottom:17px}
+.category-products-section .section h2{font-size:32px}
+.horizontal-products{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 60px)/4);
+  grid-template-rows:1fr;
+  gap:20px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:5px 3px 17px;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:thin;
+  scrollbar-color:#cbb9e9 #f0eaf7;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain
+}
+.horizontal-products .product{
+  min-width:0;
+  scroll-snap-align:start;
+  height:100%
+}
+.horizontal-products::-webkit-scrollbar{height:6px}
+.horizontal-products::-webkit-scrollbar-track{background:#f0eaf7;border-radius:20px}
+.horizontal-products::-webkit-scrollbar-thumb{background:#cbb9e9;border-radius:20px}
+.category-row-hint{
+  display:flex;align-items:center;justify-content:flex-end;
+  gap:7px;color:#9b8eaa;font-size:10px;font-weight:700;
+  margin-top:5px
+}
+.category-row-hint span{font-size:16px;color:var(--purple)}
+.category-row-empty{
+  padding:28px 18px;background:#fff;border:1px dashed #d9cfe7;
+  border-radius:16px;color:var(--muted);font-size:12px;text-align:center
 }
 
 /* SKELETON */
@@ -301,9 +343,7 @@ button{cursor:pointer}
 }
 .detail-stock.low{background:#fff4df;color:#a66a12}
 .detail-stock.out{background:#fff0f0;color:#b34b59}
-.detail-description-title{
-  font-size:12px;font-weight:800;margin:20px 0 8px
-}
+.detail-description-title{font-size:12px;font-weight:800;margin:20px 0 8px}
 .detail-description{
   font-size:13px;line-height:1.9;color:#71697b;
   white-space:pre-wrap;overflow-wrap:anywhere
@@ -334,6 +374,7 @@ button{cursor:pointer}
   .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .product-image{height:235px}
   .navlinks{gap:16px}
+  .horizontal-products{grid-auto-columns:calc((100% - 40px)/3);gap:20px}
 }
 @media(max-width:650px){
   .announcement{font-size:9px;padding:9px}
@@ -361,6 +402,20 @@ button{cursor:pointer}
   .product h3{font-size:12px}
   .price{font-size:13px}
   .skeleton-image{height:205px}
+  .horizontal-products{
+    grid-auto-columns:72%;
+    gap:12px;
+    padding:4px 2px 15px;
+    scroll-padding-left:2px
+  }
+  .horizontal-products .product{border-radius:17px}
+  .horizontal-products .product-image{height:235px}
+  .horizontal-products .product-info{padding:12px}
+  .horizontal-products .product h3{font-size:13px}
+  .category-products-section{margin-bottom:43px}
+  .category-products-section .section-head{margin-bottom:13px}
+  .category-products-section .section h2{font-size:28px}
+  .category-row-hint{font-size:9px}
   .benefit-inner{grid-template-columns:1fr;gap:18px}
   .benefits{padding:35px 20px;margin:55px 0}
   .footer-inner{display:block}
@@ -368,7 +423,6 @@ button{cursor:pointer}
   .closed-popup{padding:31px 22px 25px;border-radius:23px}
   .closed-popup h2{font-size:28px}
   .closed-popup-icon{width:74px;height:74px;font-size:34px}
-
   .product-modal-backdrop{padding:0;align-items:flex-end}
   .product-modal{
     width:100%;max-height:95dvh;
@@ -393,6 +447,8 @@ button{cursor:pointer}
 @media(max-width:380px){
   .product-image{height:175px}
   .skeleton-image{height:175px}
+  .horizontal-products{grid-auto-columns:78%}
+  .horizontal-products .product-image{height:210px}
   .hero h1{font-size:41px}
   .logo{font-size:22px}
 }
@@ -513,6 +569,9 @@ button{cursor:pointer}
     </div>
     <div class="product-grid" id="recentGrid"></div>
   </section>
+
+  <!-- CATEGORY PRODUCT ROWS -->
+  <div id="categorySections"></div>
 
   <section class="section" id="shop">
     <div class="section-head">
@@ -759,7 +818,31 @@ function stockInfo(p){
   return {text:"In Stock · "+stock+" available",className:""};
 }
 
-/* CATEGORIES */
+/* CATEGORY NAME NORMALIZER */
+function normalizeCategory(value){
+  return String(value||"")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
+}
+
+function getCategoryProducts(category){
+  const slug=normalizeCategory(category.slug);
+  const name=normalizeCategory(category.name);
+
+  return getActiveProducts().filter(p=>{
+    const productSlug=normalizeCategory(p.categories?.slug);
+    const productName=normalizeCategory(p.categories?.name);
+    const categoryIdMatch=String(p.category_id)===String(category.id);
+
+    return categoryIdMatch ||
+      (slug && productSlug===slug) ||
+      (name && productName===name);
+  });
+}
+
+/* CATEGORY BUTTONS */
 function renderCategories(){
   const defaults=[
     {slug:"women",name:"Women",description:"Everyday essentials"},
@@ -771,12 +854,12 @@ function renderCategories(){
   const categoryList=source.length?source:defaults;
 
   $("categoryGrid").innerHTML=`
-    <button class="category ${selectedCategory==="all"?"active":""}" data-category="all">
+    <button class="category" data-category="all">
       <span class="symbol">✦</span>
       <span><strong>All Finds</strong><small>Explore everything</small></span>
     </button>
     ${categoryList.map((c,i)=>`
-      <button class="category ${selectedCategory===c.slug?"active":""}" data-category="${escapeHTML(c.slug)}">
+      <button class="category" data-category="${escapeHTML(c.slug)}">
         <span class="symbol">${["♡","◇","✧","✦"][i%4]}</span>
         <span>
           <strong>${escapeHTML(c.name)}</strong>
@@ -786,12 +869,22 @@ function renderCategories(){
     `).join("")}
   `;
 
-  document.querySelectorAll("[data-category]").forEach(btn=>{
+  document.querySelectorAll("#categoryGrid [data-category]").forEach(btn=>{
     btn.addEventListener("click",()=>{
-      selectedCategory=btn.dataset.category;
-      renderCategories();
-      renderMainProducts();
-      $("shop").scrollIntoView({behavior:"smooth"});
+      const slug=btn.dataset.category;
+
+      if(slug==="all"){
+        $("shop").scrollIntoView({behavior:"smooth"});
+        return;
+      }
+
+      const target=document.getElementById("category-row-"+slug);
+
+      if(target){
+        target.scrollIntoView({behavior:"smooth",block:"start"});
+      }else{
+        toast("No products in this category yet.");
+      }
     });
   });
 }
@@ -927,14 +1020,88 @@ function renderRecommended(){
   bindProductCards($("recommendedGrid"));
 }
 
+/* HORIZONTAL CATEGORY PRODUCT SECTIONS */
+function renderCategoryProductSections(){
+  const source=categories.filter(c=>c.is_active);
+
+  const categoryList=source.length?source:[
+    {id:null,slug:"women",name:"Women",description:"Everyday essentials"},
+    {id:null,slug:"men",name:"Men",description:"Easy everyday style"},
+    {id:null,slug:"accessories",name:"Accessories",description:"Finish the look"}
+  ];
+
+  $("categorySections").innerHTML=categoryList.map((category,index)=>{
+    const items=getCategoryProducts(category);
+    const slug=normalizeCategory(category.slug||category.name);
+
+    return `
+      <section class="section category-products-section" id="category-row-${escapeHTML(slug)}">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Explore the collection</div>
+            <h2>${escapeHTML(category.name)}</h2>
+            <p class="subtext">${escapeHTML(category.description||"Discover items in this category.")}</p>
+          </div>
+          <button class="view-all" data-category-view="${escapeHTML(slug)}">View all →</button>
+        </div>
+
+        ${
+          items.length
+          ? `
+            <div class="horizontal-products" id="horizontal-${escapeHTML(slug)}">
+              ${items.map((p,i)=>productCard(p,i)).join("")}
+            </div>
+            <div class="category-row-hint">
+              Swipe left to explore more <span>⟶</span>
+            </div>
+          `
+          : `
+            <div class="category-row-empty">
+              New items in ${escapeHTML(category.name)} are coming soon. ♡
+            </div>
+          `
+        }
+      </section>
+    `;
+  }).join("");
+
+  document.querySelectorAll("#categorySections [data-view]").forEach(card=>{
+    card.onclick=()=>openProductDetails(card.dataset.view);
+
+    card.onkeydown=e=>{
+      if(e.key==="Enter"||e.key===" "){
+        e.preventDefault();
+        openProductDetails(card.dataset.view);
+      }
+    };
+  });
+
+  document.querySelectorAll("[data-category-view]").forEach(btn=>{
+    btn.onclick=()=>{
+      const slug=btn.dataset.category;
+      const category=categories.find(c=>normalizeCategory(c.slug)===slug);
+
+      $("searchInput").value="";
+      $("sortSelect").value="featured";
+
+      if(category){
+        selectedCategory=slug;
+        renderMainProducts();
+        $("shop").scrollIntoView({behavior:"smooth"});
+      }
+    };
+  });
+}
+
+/* MAIN ALL PRODUCTS */
 function renderMainProducts(){
   const q=$("searchInput").value.trim().toLowerCase();
   let list=getActiveProducts();
 
   if(selectedCategory!=="all"){
     list=list.filter(p=>
-      p.categories?.slug===selectedCategory ||
-      categoryName(p.category_id).toLowerCase()===selectedCategory.toLowerCase()
+      normalizeCategory(p.categories?.slug)===normalizeCategory(selectedCategory) ||
+      normalizeCategory(categoryName(p.category_id))===normalizeCategory(selectedCategory)
     );
   }
 
@@ -960,21 +1127,23 @@ function renderMainProducts(){
 }
 
 function renderAllProductSections(){
-  if(!products.length)return;
+  if(!products.length){
+    renderCategoryProductSections();
+    return;
+  }
 
   renderNewArrivals();
   renderFeatured();
   renderRecommended();
   renderRecentlyViewed();
+  renderCategoryProductSections();
   renderMainProducts();
 }
 
 /* PRODUCT CARD EVENTS */
 function bindProductCards(container){
   container.querySelectorAll("[data-view]").forEach(card=>{
-    card.onclick=()=>{
-      openProductDetails(card.dataset.view);
-    };
+    card.onclick=()=>openProductDetails(card.dataset.view);
 
     card.onkeydown=e=>{
       if(e.key==="Enter"||e.key===" "){
@@ -1020,6 +1189,7 @@ async function loadStore(){
     $("newArrivalsGrid").innerHTML="";
     $("featuredGrid").innerHTML="";
     $("recommendedGrid").innerHTML="";
+    $("categorySections").innerHTML="";
     toast("Unable to load products. Check your connection.");
   }
 }

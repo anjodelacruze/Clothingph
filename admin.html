@@ -384,7 +384,6 @@ async function loadAll(){
   orderItems=results[3].data||[];
   storeSettings=results[4].data?.[0]||null;
 
-  // Load product images from product_images table.
   if(products.length){
     const ids=products.map(p=>p.id);
     const {data:images,error}=await db.from("product_images")
@@ -853,6 +852,9 @@ async function saveSchedule(){
   await loadStoreSettings();toast("Store schedule saved!");
 }
 
+/* =========================================================
+   STORE SETTINGS + GOTYME PAYMENT
+========================================================= */
 function renderSettings(){
   const s = storeSettings || {};
 
@@ -860,7 +862,7 @@ function renderSettings(){
     <div class="page-head">
       <div>
         <h1>Store Settings</h1>
-        <p>Manage your store information and ordering availability.</p>
+        <p>Manage your store information, availability and payment methods.</p>
       </div>
       <button class="btn btn-primary" type="button" id="saveSettings">
         ${icon("save")} Save Settings
@@ -918,6 +920,47 @@ function renderSettings(){
           </label>
           <small class="muted">This temporarily disables shopping on the customer website.</small>
         </div>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+
+        <h3 class="card-title">GoTyme Bank Transfer</h3>
+        <p class="muted" style="font-size:11px;margin-bottom:17px">
+          Configure the GoTyme details customers will see when they select bank transfer at checkout.
+        </p>
+
+        <div class="field">
+          <label>
+            <input type="checkbox" name="gotyme_enabled" style="width:auto"
+              ${s.gotyme_enabled ? "checked" : ""}>
+            Enable GoTyme Bank Transfer
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label>Account Name</label>
+            <input
+              name="gotyme_account_name"
+              value="${escapeHTML(s.gotyme_account_name || "")}"
+              placeholder="Enter GoTyme account name">
+          </div>
+
+          <div class="field full">
+            <label>Account Number</label>
+            <input
+              name="gotyme_account_number"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              value="${escapeHTML(s.gotyme_account_number || "")}"
+              placeholder="Enter GoTyme account number">
+          </div>
+        </div>
+
+        <div style="background:#f5f1f9;padding:13px;border-radius:10px;font-size:11px;color:#685080">
+          <strong>Important:</strong> Customers must upload their payment receipt after transferring.
+          You must verify the actual payment in your GoTyme account before marking an order as paid.
+        </div>
       </form>
 
       <div id="settingsFeedback" style="margin-top:15px;font-size:13px;font-weight:700;"></div>
@@ -925,7 +968,6 @@ function renderSettings(){
   `;
 
   refreshIcons();
-
   $("saveSettings").onclick = saveSettingsFromForm;
 }
 
@@ -945,7 +987,17 @@ async function saveSettingsFromForm(){
     const fd = new FormData(form);
     const shipping = Number(fd.get("shipping_fee") || 0);
 
-    if(shipping < 0) throw new Error("Shipping fee cannot be negative.");
+    if(shipping < 0){
+      throw new Error("Shipping fee cannot be negative.");
+    }
+
+    const gotymeName = String(fd.get("gotyme_account_name") || "").trim();
+    const gotymeNumber = String(fd.get("gotyme_account_number") || "").trim();
+    const gotymeEnabled = fd.get("gotyme_enabled") === "on";
+
+    if(gotymeEnabled && (!gotymeName || !gotymeNumber)){
+      throw new Error("Please enter your GoTyme account name and account number before enabling GoTyme.");
+    }
 
     const payload = {
       store_name: String(fd.get("store_name") || "").trim(),
@@ -955,6 +1007,11 @@ async function saveSettingsFromForm(){
       shipping_fee: shipping,
       is_open: fd.get("is_open") === "on",
       temporary_closed: fd.get("temporary_closed") === "on",
+
+      gotyme_enabled: gotymeEnabled,
+      gotyme_account_name: gotymeName || null,
+      gotyme_account_number: gotymeNumber || null,
+
       updated_at: new Date().toISOString()
     };
 
@@ -965,11 +1022,10 @@ async function saveSettingsFromForm(){
     await loadStoreSettings();
 
     feedback.style.color = "#16845a";
-    feedback.textContent = "✓ Store settings saved successfully!";
+    feedback.textContent = "✓ Store and GoTyme settings saved successfully!";
 
     toast("Store settings saved!");
 
-    // Refresh the form with the values confirmed by Supabase.
     renderSettings();
 
   }catch(error){

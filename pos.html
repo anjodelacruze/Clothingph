@@ -13,26 +13,15 @@
 
 <style>
 :root{
- --bg:#f6f4f8;
- --panel:#fff;
- --purple:#6d45a5;
- --dark:#21182f;
- --muted:#898296;
- --border:#eeeaf2;
- --green:#16845a;
- --red:#dc5555;
- --orange:#df963d;
- --shadow:0 8px 28px rgba(36,20,54,.06);
+ --bg:#f6f4f8;--panel:#fff;--purple:#6d45a5;--dark:#21182f;
+ --muted:#898296;--border:#eeeaf2;--green:#16845a;
+ --red:#dc5555;--orange:#df963d;--shadow:0 8px 28px rgba(36,20,54,.06)
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--dark);
- font-family:'DM Sans',sans-serif
-}
+body{margin:0;background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
-
 .header{
  height:70px;background:white;border-bottom:1px solid var(--border);
  display:flex;align-items:center;padding:0 22px;gap:13px;
@@ -53,7 +42,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 .header-btn svg{width:16px;height:16px}
 .user-label{font-size:11px;color:var(--muted)}
-
 .layout{
  max-width:1600px;margin:auto;padding:22px;
  display:grid;grid-template-columns:minmax(0,1fr) 370px;
@@ -79,8 +67,6 @@ input,select{
 input:focus,select:focus{
  border-color:#9b79bf;box-shadow:0 0 0 3px #9b79bf20
 }
-
-/* CATEGORY FILTER */
 .categories{
  display:flex;gap:8px;overflow-x:auto;padding:2px 0 17px;
  scrollbar-width:none
@@ -89,19 +75,13 @@ input:focus,select:focus{
 .cat-btn{
  white-space:nowrap;border:1px solid var(--border);
  background:white;color:#766b80;border-radius:30px;
- padding:9px 16px;font-size:11px;font-weight:800;
- transition:.2s
+ padding:9px 16px;font-size:11px;font-weight:800;transition:.2s
 }
 .cat-btn.active{
  background:var(--purple);color:white;border-color:var(--purple);
  box-shadow:0 4px 12px #6d45a530
 }
-
-/* CATEGORY PRODUCT ROWS */
-.category-section{
- margin-bottom:27px;
- min-width:0
-}
+.category-section{margin-bottom:27px;min-width:0}
 .category-heading{
  display:flex;align-items:center;justify-content:space-between;
  gap:10px;margin-bottom:12px
@@ -110,34 +90,23 @@ input:focus,select:focus{
  font-size:14px;font-weight:800;margin:0;
  text-transform:uppercase;letter-spacing:.5px
 }
-.category-heading span{
- font-size:10px;color:var(--muted);font-weight:600
-}
-.category-track-wrap{
- position:relative;min-width:0
-}
+.category-heading span{font-size:10px;color:var(--muted);font-weight:600}
 .product-row{
- display:flex;gap:13px;overflow-x:auto;
- padding:2px 2px 13px;
- scroll-snap-type:x mandatory;
- scroll-behavior:smooth;
- scrollbar-width:thin;
- scrollbar-color:#d7c9e5 transparent;
+ display:flex;gap:13px;overflow-x:auto;padding:2px 2px 13px;
+ scroll-snap-type:x mandatory;scroll-behavior:smooth;
+ scrollbar-width:thin;scrollbar-color:#d7c9e5 transparent;
  -webkit-overflow-scrolling:touch
 }
 .product-row::-webkit-scrollbar{height:5px}
 .product-row::-webkit-scrollbar-track{background:#eeeaf2;border-radius:10px}
 .product-row::-webkit-scrollbar-thumb{background:#c9b6dd;border-radius:10px}
 .product-card{
- flex:0 0 185px;min-width:0;
- background:white;border:1px solid var(--border);
- border-radius:15px;overflow:hidden;cursor:pointer;
- transition:transform .2s,box-shadow .2s;
+ flex:0 0 185px;min-width:0;background:white;
+ border:1px solid var(--border);border-radius:15px;overflow:hidden;
+ cursor:pointer;transition:transform .2s,box-shadow .2s;
  position:relative;scroll-snap-align:start
 }
-.product-card:hover{
- transform:translateY(-3px);box-shadow:var(--shadow)
-}
+.product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 .product-photo{
  width:100%;aspect-ratio:1/1;background:#f4f0f7;
  display:grid;place-items:center;overflow:hidden
@@ -159,20 +128,10 @@ input:focus,select:focus{
 .add-hint{
  position:absolute;right:10px;top:10px;background:white;
  width:29px;height:29px;border-radius:9px;
- display:grid;place-items:center;box-shadow:0 3px 10px #0001;
- color:var(--purple)
+ display:grid;place-items:center;box-shadow:0 3px 10px #0001;color:var(--purple)
 }
 .add-hint svg{width:15px}
-.row-empty{
- background:white;border:1px dashed var(--border);
- border-radius:13px;padding:25px;text-align:center;
- color:var(--muted);font-size:11px
-}
-
-.panel{
- background:white;border:1px solid var(--border);
- border-radius:17px;box-shadow:var(--shadow)
-}
+.panel{background:white;border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow)}
 .cart-panel{position:sticky;top:88px;overflow:hidden}
 .cart-head{
  padding:18px;border-bottom:1px solid var(--border);
@@ -183,9 +142,7 @@ input:focus,select:focus{
  background:#f1eaf8;color:var(--purple);padding:5px 9px;
  border-radius:20px;font-size:10px;font-weight:800
 }
-.customer-fields{
- padding:13px 16px;border-bottom:1px solid var(--border)
-}
+.customer-fields{padding:13px 16px;border-bottom:1px solid var(--border)}
 .customer-fields label,.payment-area label{
  display:block;font-size:10px;font-weight:800;margin-bottom:6px
 }
@@ -194,8 +151,7 @@ input:focus,select:focus{
 .cart-items{padding:5px 16px;max-height:330px;overflow:auto}
 .cart-item{
  display:grid;grid-template-columns:48px minmax(0,1fr) auto;
- gap:10px;align-items:center;padding:12px 0;
- border-bottom:1px solid #f1eef3
+ gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #f1eef3
 }
 .cart-item img{
  width:48px;height:48px;border-radius:9px;
@@ -211,9 +167,7 @@ input:focus,select:focus{
 .qty-number{font-size:11px;font-weight:800;min-width:12px;text-align:center}
 .remove-btn{border:0;background:none;color:var(--red);padding:4px}
 .remove-btn svg{width:15px}
-.empty-cart{
- text-align:center;padding:38px 15px;color:var(--muted);font-size:11px
-}
+.empty-cart{text-align:center;padding:38px 15px;color:var(--muted);font-size:11px}
 .empty-cart svg{width:35px;height:35px;margin-bottom:10px;opacity:.4}
 .payment-area{padding:14px 16px;border-top:1px solid var(--border)}
 .payment-area select,.payment-area input{margin-bottom:12px}
@@ -230,31 +184,21 @@ input:focus,select:focus{
 .complete-btn{
  width:100%;border:0;background:var(--purple);color:white;
  border-radius:11px;padding:14px;font-size:12px;font-weight:800;
- margin-top:12px;display:flex;justify-content:center;
- align-items:center;gap:8px
+ margin-top:12px;display:flex;justify-content:center;align-items:center;gap:8px
 }
 .complete-btn:hover{background:#57358b}
 .complete-btn svg{width:17px}
-.clear-btn{
- border:0;background:none;color:var(--red);
- font-size:10px;font-weight:800
-}
-
-/* SALES HISTORY */
+.clear-btn{border:0;background:none;color:var(--red);font-size:10px;font-weight:800}
 .history-section{margin-top:28px}
 .history-head{
  display:flex;justify-content:space-between;align-items:center;
  gap:10px;flex-wrap:wrap;margin-bottom:12px
 }
 .history-head h2{font-size:15px;margin:0}
-.history-list{
- background:white;border:1px solid var(--border);
- border-radius:14px;overflow:hidden
-}
+.history-list{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden}
 .history-row{
  display:grid;grid-template-columns:1.1fr 1fr 1fr .8fr;
- gap:10px;padding:13px 15px;
- border-bottom:1px solid var(--border);
+ gap:10px;padding:13px 15px;border-bottom:1px solid var(--border);
  font-size:11px;align-items:center
 }
 .history-row:last-child{border:0}
@@ -267,17 +211,14 @@ input:focus,select:focus{
  font-size:9px;font-weight:800;background:#e8f7ef;color:var(--green)
 }
 .empty{
- text-align:center;padding:45px 15px;color:var(--muted);
- font-size:12px;background:white;
- border:1px dashed var(--border);border-radius:14px
+ text-align:center;padding:35px 15px;color:var(--muted);
+ font-size:12px;background:white;border:1px dashed var(--border);border-radius:14px
 }
 .loading{text-align:center;padding:50px;color:var(--muted);font-size:12px}
-
 .toast{
  position:fixed;right:18px;bottom:18px;background:var(--dark);
- color:white;padding:13px 17px;border-radius:11px;
- font-size:11px;z-index:300;box-shadow:var(--shadow);
- display:none;max-width:90vw
+ color:white;padding:13px 17px;border-radius:11px;font-size:11px;
+ z-index:300;box-shadow:var(--shadow);display:none;max-width:90vw
 }
 .modal-backdrop{
  display:none;position:fixed;inset:0;background:#160d20a6;
@@ -289,38 +230,68 @@ input:focus,select:focus{
 }
 .modal h2{font-size:17px;margin:0}
 .modal-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:15px
+ display:flex;justify-content:space-between;align-items:center;margin-bottom:15px
 }
 .close-btn{
  border:0;background:#f2eef5;width:32px;height:32px;border-radius:9px
 }
-.receipt{
- color:#21182f;font-family:monospace;font-size:11px;
- background:white;padding:12px
-}
+.receipt{color:#21182f;font-family:monospace;font-size:11px;background:white;padding:12px}
 .receipt-center{text-align:center}
 .receipt-title{font-size:17px;font-weight:bold}
 .receipt-line{border-top:1px dashed #888;margin:12px 0}
-.receipt-row{
- display:flex;justify-content:space-between;gap:12px;margin:7px 0
-}
+.receipt-row{display:flex;justify-content:space-between;gap:12px;margin:7px 0}
 .receipt-items{margin:12px 0}
-.receipt-items div{
- display:flex;justify-content:space-between;gap:10px;margin:7px 0
-}
+.receipt-items div{display:flex;justify-content:space-between;gap:10px;margin:7px 0}
 .modal-actions{display:flex;gap:8px;margin-top:16px}
 .modal-actions button{
- flex:1;border:0;border-radius:9px;padding:12px;
- font-size:11px;font-weight:800
+ flex:1;border:0;border-radius:9px;padding:12px;font-size:11px;font-weight:800
 }
 .btn-primary{background:var(--purple);color:white}
 .btn-light{background:#f1edf5;color:#59436f}
 .hidden{display:none!important}
 
-@media(max-width:1150px){
- .product-card{flex-basis:170px}
+/* STAFF MANAGEMENT */
+.staff-modal{width:min(650px,100%)}
+.staff-intro{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+.staff-form{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+ padding:15px;background:#faf8fc;border:1px solid var(--border);border-radius:13px
 }
+.field label{display:block;font-size:10px;font-weight:800;margin-bottom:6px}
+.field.full{grid-column:1/-1}
+.staff-form button{
+ grid-column:1/-1;border:0;background:var(--purple);color:white;
+ padding:13px;border-radius:10px;font-size:11px;font-weight:800
+}
+.staff-divider{border:0;border-top:1px solid var(--border);margin:20px 0}
+.staff-list-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:12px
+}
+.staff-list-head h3{font-size:13px;margin:0}
+.staff-search{max-width:220px}
+.staff-list{display:grid;gap:9px}
+.staff-card{
+ display:flex;align-items:center;gap:11px;padding:12px;
+ border:1px solid var(--border);border-radius:12px;background:white
+}
+.staff-avatar{
+ width:38px;height:38px;border-radius:12px;
+ background:#f0eafa;color:var(--purple);
+ display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0
+}
+.staff-details{min-width:0;flex:1}
+.staff-details strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.staff-details small{display:block;font-size:10px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.role-pill{
+ padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800;
+ background:#f0eafa;color:var(--purple);white-space:nowrap
+}
+.staff-empty{
+ text-align:center;padding:25px;color:var(--muted);
+ border:1px dashed var(--border);border-radius:12px;font-size:11px
+}
+@media(max-width:1150px){.product-card{flex-basis:170px}}
 @media(max-width:900px){
  .layout{grid-template-columns:1fr;padding:14px}
  .cart-panel{position:static}
@@ -343,13 +314,17 @@ input:focus,select:focus{
  .category-heading h2{font-size:13px}
  .history-row{grid-template-columns:1fr 1fr;gap:7px}
  .history-row.header-row{display:none}
+ .staff-form{grid-template-columns:1fr}
+ .field.full,.staff-form button{grid-column:auto}
+ .staff-list-head{align-items:flex-start;flex-direction:column}
+ .staff-search{max-width:none;width:100%}
+ .staff-card{align-items:flex-start}
 }
 @media print{
  body *{visibility:hidden!important}
  #receiptPrint,#receiptPrint *{visibility:visible!important}
  #receiptPrint{
-  position:absolute;left:0;top:0;width:100%;
-  padding:0;color:#000;background:white
+  position:absolute;left:0;top:0;width:100%;padding:0;color:#000;background:white
  }
  .no-print{display:none!important}
 }
@@ -357,7 +332,6 @@ input:focus,select:focus{
 </head>
 
 <body>
-
 <header class="header">
  <div class="logo">C</div>
  <div class="brand">
@@ -366,10 +340,16 @@ input:focus,select:focus{
  </div>
  <div class="header-spacer"></div>
  <span class="user-label" id="userEmail">Loading account...</span>
- <a href="admin.html" class="header-btn">
+
+ <button class="header-btn hidden" id="staffManagementBtn" type="button">
+  <i data-lucide="users"></i> Staff
+ </button>
+
+ <a href="admin.html" class="header-btn hidden" id="adminLink">
   <i data-lucide="layout-dashboard"></i> Admin
  </a>
- <button class="header-btn" id="signOutBtn">
+
+ <button class="header-btn" id="signOutBtn" type="button">
   <i data-lucide="log-out"></i> Sign Out
  </button>
 </header>
@@ -399,11 +379,9 @@ input:focus,select:focus{
    <div class="history-head">
     <div>
      <h2>Recent Sales</h2>
-     <p style="font-size:10px;color:var(--muted);margin:4px 0 0">
-      Latest POS transactions
-     </p>
+     <p style="font-size:10px;color:var(--muted);margin:4px 0 0">Latest POS transactions</p>
     </div>
-    <button class="header-btn" id="refreshHistory">
+    <button class="header-btn" id="refreshHistory" type="button">
      <i data-lucide="refresh-cw"></i> Refresh
     </button>
    </div>
@@ -446,8 +424,7 @@ input:focus,select:focus{
 
    <div id="cashFields">
     <label for="amountReceived">Cash Received (₱)</label>
-    <input id="amountReceived" type="number" min="0" step="0.01"
-     placeholder="Enter amount received">
+    <input id="amountReceived" type="number" min="0" step="0.01" placeholder="Enter amount received">
    </div>
 
    <div id="gcashFields" class="hidden">
@@ -455,48 +432,84 @@ input:focus,select:focus{
     <input id="gcashAmount" readonly>
    </div>
 
-   <div class="summary-row">
-    <span>Subtotal</span>
-    <strong id="subtotalText">₱0.00</strong>
-   </div>
-   <div class="summary-row">
-    <span>Discount</span>
-    <strong id="discountText">₱0.00</strong>
-   </div>
-   <div class="summary-row summary-total">
-    <span>Total</span>
-    <strong id="totalText">₱0.00</strong>
-   </div>
-   <div class="summary-row change-row">
-    <span id="changeLabel">Change</span>
-    <strong id="changeText">₱0.00</strong>
-   </div>
+   <div class="summary-row"><span>Subtotal</span><strong id="subtotalText">₱0.00</strong></div>
+   <div class="summary-row"><span>Discount</span><strong id="discountText">₱0.00</strong></div>
+   <div class="summary-row summary-total"><span>Total</span><strong id="totalText">₱0.00</strong></div>
+   <div class="summary-row change-row"><span id="changeLabel">Change</span><strong id="changeText">₱0.00</strong></div>
 
-   <button class="complete-btn" id="completeSaleBtn">
+   <button class="complete-btn" id="completeSaleBtn" type="button">
     <i data-lucide="check-circle"></i> Complete Sale
    </button>
-   <button class="clear-btn" id="clearCartBtn"
-    style="width:100%;padding:12px">
-    Clear Cart
-   </button>
+   <button class="clear-btn" id="clearCartBtn" style="width:100%;padding:12px" type="button">Clear Cart</button>
   </div>
  </aside>
 </main>
 
 <div class="toast" id="toast"></div>
 
+<!-- STAFF MANAGEMENT MODAL -->
+<div class="modal-backdrop" id="staffModal">
+ <div class="modal staff-modal">
+  <div class="modal-head">
+   <h2>Staff Management</h2>
+   <button class="close-btn" id="closeStaffModal" type="button"><i data-lucide="x"></i></button>
+  </div>
+
+  <p class="staff-intro">
+   Gumawa ng Cashier o Manager account dito. Ang staff account ay gagamit ng sariling email at password para mag-login sa Clothingph POS.
+  </p>
+
+  <form class="staff-form" id="staffForm">
+   <div class="field full">
+    <label for="staffName">Full Name</label>
+    <input id="staffName" type="text" required minlength="2" placeholder="Staff full name">
+   </div>
+
+   <div class="field">
+    <label for="staffEmail">Email Address</label>
+    <input id="staffEmail" type="email" required placeholder="staff@email.com">
+   </div>
+
+   <div class="field">
+    <label for="staffPassword">Temporary Password</label>
+    <input id="staffPassword" type="password" required minlength="8" placeholder="At least 8 characters">
+   </div>
+
+   <div class="field full">
+    <label for="staffRole">Staff Role</label>
+    <select id="staffRole" required>
+     <option value="cashier">Cashier</option>
+     <option value="manager">Manager</option>
+    </select>
+   </div>
+
+   <button id="createStaffBtn" type="submit">Create Staff Account</button>
+  </form>
+
+  <hr class="staff-divider">
+
+  <div class="staff-list-head">
+   <h3>Registered Staff</h3>
+   <input class="staff-search" id="staffSearch" placeholder="Search staff...">
+  </div>
+
+  <div class="staff-list" id="staffList">
+   <div class="loading">Loading staff...</div>
+  </div>
+ </div>
+</div>
+
+<!-- RECEIPT MODAL -->
 <div class="modal-backdrop" id="receiptModal">
  <div class="modal">
   <div class="modal-head">
    <h2>Sale Completed!</h2>
-   <button class="close-btn" id="closeReceipt">
-    <i data-lucide="x"></i>
-   </button>
+   <button class="close-btn" id="closeReceipt" type="button"><i data-lucide="x"></i></button>
   </div>
   <div id="receiptPrint" class="receipt"></div>
   <div class="modal-actions no-print">
-   <button class="btn-light" id="closeReceiptBtn">Close</button>
-   <button class="btn-primary" id="printReceiptBtn">
+   <button class="btn-light" id="closeReceiptBtn" type="button">Close</button>
+   <button class="btn-primary" id="printReceiptBtn" type="button">
     <i data-lucide="printer"></i> Print Receipt
    </button>
   </div>
@@ -516,13 +529,17 @@ const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
+const STAFF_ROLES=["admin","cashier","manager"];
+
 let currentUser=null;
+let currentProfile=null;
 let products=[];
 let categories=[];
 let cart=[];
 let selectedCategory="all";
 let searchText="";
 let latestReceipt=null;
+let staffSearchText="";
 
 function refreshIcons(){
  if(window.lucide)lucide.createIcons();
@@ -536,7 +553,7 @@ function toast(message){
 }
 
 /* AUTHENTICATION */
-async function checkAdmin(){
+async function checkStaff(){
  const {data:{session},error}=await db.auth.getSession();
 
  if(error||!session){
@@ -545,22 +562,30 @@ async function checkAdmin(){
  }
 
  currentUser=session.user;
- $("userEmail").textContent=currentUser.email||"Administrator";
 
  const {data:profile,error:profileError}=await db
   .from("profiles")
-  .select("role,full_name")
+  .select("role,full_name,email")
   .eq("id",currentUser.id)
   .maybeSingle();
 
- if(profileError||!profile||profile.role!=="admin"){
+ if(profileError||!profile||!STAFF_ROLES.includes(profile.role)){
   await db.auth.signOut();
-  alert("Admin access only.");
+  alert("Walang authorized staff access ang account na ito.");
   location.href="login.html";
   return false;
  }
 
- $("userEmail").textContent=profile.full_name||currentUser.email||"Administrator";
+ currentProfile=profile;
+
+ const displayName=profile.full_name||currentUser.email||"Staff";
+ $("userEmail").textContent=displayName+" · "+profile.role.toUpperCase();
+
+ if(profile.role==="admin"){
+  $("staffManagementBtn").classList.remove("hidden");
+  $("adminLink").classList.remove("hidden");
+ }
+
  return true;
 }
 
@@ -610,14 +635,12 @@ async function loadProducts(){
  renderProducts();
 }
 
-/* CATEGORY FILTER BUTTONS */
+/* CATEGORY FILTER */
 function renderCategories(){
  $("categoryList").innerHTML=`
-  <button class="cat-btn ${selectedCategory==="all"?"active":""}"
-   data-category="all">All Products</button>
+  <button class="cat-btn ${selectedCategory==="all"?"active":""}" data-category="all">All Products</button>
   ${categories.map(c=>`
-   <button class="cat-btn ${selectedCategory===c.id?"active":""}"
-    data-category="${safe(c.id)}">${safe(c.name)}</button>
+   <button class="cat-btn ${selectedCategory===c.id?"active":""}" data-category="${safe(c.id)}">${safe(c.name)}</button>
   `).join("")}
  `;
 
@@ -677,9 +700,7 @@ function renderProducts(){
  const list=filteredProducts();
 
  if(!list.length){
-  $("productGrid").innerHTML=`
-   <div class="empty">No products found.</div>
-  `;
+  $("productGrid").innerHTML='<div class="empty">No products found.</div>';
   return;
  }
 
@@ -693,9 +714,7 @@ function renderProducts(){
 
    if(categoryProducts.length){
     sections.push({
-     id:category.id,
-     name:category.name,
-     products:categoryProducts
+     id:category.id,name:category.name,products:categoryProducts
     });
    }
   });
@@ -706,9 +725,7 @@ function renderProducts(){
 
   if(uncategorized.length){
    sections.push({
-    id:"uncategorized",
-    name:"Other Products",
-    products:uncategorized
+    id:"uncategorized",name:"Other Products",products:uncategorized
    });
   }
  }else{
@@ -717,9 +734,7 @@ function renderProducts(){
   );
 
   sections=[{
-   id:selectedCategory,
-   name:category?.name||"Products",
-   products:list
+   id:selectedCategory,name:category?.name||"Products",products:list
   }];
  }
 
@@ -734,18 +749,14 @@ function renderProducts(){
     <h2>${safe(section.name)}</h2>
     <span>${section.products.length} item${section.products.length===1?"":"s"}</span>
    </div>
-   <div class="category-track-wrap">
-    <div class="product-row">
-     ${section.products.map(productCard).join("")}
-    </div>
+   <div class="product-row">
+    ${section.products.map(productCard).join("")}
    </div>
   </section>
  `).join("");
 
  document.querySelectorAll("[data-product]").forEach(card=>{
-  card.addEventListener("click",()=>{
-   addToCart(card.dataset.product);
-  });
+  card.addEventListener("click",()=>addToCart(card.dataset.product));
  });
 
  refreshIcons();
@@ -813,9 +824,7 @@ function clearCart(){
 }
 
 function getSubtotal(){
- return cart.reduce((sum,item)=>
-  sum+Number(item.price)*item.quantity,0
- );
+ return cart.reduce((sum,item)=>sum+Number(item.price)*item.quantity,0);
 }
 
 function getDiscount(){
@@ -854,9 +863,7 @@ function renderCart(){
      </div>
     </div>
     <div style="text-align:right">
-     <strong style="font-size:11px">
-      ${money(item.price*item.quantity)}
-     </strong>
+     <strong style="font-size:11px">${money(item.price*item.quantity)}</strong>
      <button class="remove-btn" data-remove="${safe(item.id)}" title="Remove">
       <i data-lucide="trash-2"></i>
      </button>
@@ -902,7 +909,6 @@ function updateTotals(){
   $("cashFields").classList.add("hidden");
   $("gcashFields").classList.remove("hidden");
   $("gcashAmount").value=total.toFixed(2);
-
   $("changeLabel").textContent="Payment";
   $("changeText").textContent="GCash";
  }
@@ -928,9 +934,7 @@ async function completeSale(){
   return;
  }
 
- if(method==="gcash"&&!confirm(
-  "Confirm that the customer has already paid through GCash?"
-  )){
+ if(method==="gcash"&&!confirm("Confirm that the customer has already paid through GCash?")){
   return;
  }
 
@@ -941,8 +945,7 @@ async function completeSale(){
 
  try{
   const items=cart.map(item=>({
-   product_id:item.id,
-   quantity:item.quantity
+   product_id:item.id,quantity:item.quantity
   }));
 
   const {data,error}=await db.rpc("complete_pos_sale",{
@@ -1002,22 +1005,15 @@ function showReceipt(sale){
   </div>
 
   <div class="receipt-line"></div>
+  <div class="receipt-row"><span>Receipt No.</span><strong>${safe(sale.sale_number)}</strong></div>
+  <div class="receipt-row"><span>Date</span><span>${new Date().toLocaleString("en-PH")}</span></div>
   <div class="receipt-row">
-   <span>Receipt No.</span><strong>${safe(sale.sale_number)}</strong>
+   <span>Cashier</span>
+   <span>${safe(currentProfile?.full_name||currentUser.email||"Staff")}</span>
   </div>
-  <div class="receipt-row">
-   <span>Date</span><span>${new Date().toLocaleString("en-PH")}</span>
-  </div>
-  <div class="receipt-row">
-   <span>Cashier</span><span>${safe(currentUser.email||"Admin")}</span>
-  </div>
-  <div class="receipt-row">
-   <span>Customer</span><span>${safe(sale.customer_name)}</span>
-  </div>
+  <div class="receipt-row"><span>Customer</span><span>${safe(sale.customer_name)}</span></div>
   ${sale.customer_phone?`
-   <div class="receipt-row">
-    <span>Phone</span><span>${safe(sale.customer_phone)}</span>
-   </div>
+   <div class="receipt-row"><span>Phone</span><span>${safe(sale.customer_phone)}</span></div>
   `:""}
 
   <div class="receipt-line"></div>
@@ -1025,18 +1021,13 @@ function showReceipt(sale){
   <div class="receipt-items">${itemsHTML}</div>
   <div class="receipt-line"></div>
 
-  <div class="receipt-row">
-   <span>Subtotal</span><strong>${money(sale.subtotal)}</strong>
-  </div>
-  <div class="receipt-row">
-   <span>Discount</span><strong>${money(sale.discount_amount)}</strong>
-  </div>
+  <div class="receipt-row"><span>Subtotal</span><strong>${money(sale.subtotal)}</strong></div>
+  <div class="receipt-row"><span>Discount</span><strong>${money(sale.discount_amount)}</strong></div>
   <div class="receipt-row" style="font-size:14px">
    <strong>TOTAL</strong><strong>${money(sale.total_amount)}</strong>
   </div>
   <div class="receipt-row">
-   <span>Payment</span>
-   <strong>${safe(sale.payment_method.toUpperCase())}</strong>
+   <span>Payment</span><strong>${safe(sale.payment_method.toUpperCase())}</strong>
   </div>
   <div class="receipt-row">
    <span>Amount Received</span><strong>${money(sale.amount_received)}</strong>
@@ -1060,12 +1051,152 @@ function closeReceipt(){
  $("receiptModal").style.display="none";
 }
 
-$("printReceiptBtn").addEventListener("click",()=>window.print());
-$("closeReceipt").addEventListener("click",closeReceipt);
-$("closeReceiptBtn").addEventListener("click",closeReceipt);
-$("receiptModal").addEventListener("click",e=>{
- if(e.target===$("receiptModal"))closeReceipt();
-});
+/* STAFF MANAGEMENT */
+function openStaffModal(){
+ if(currentProfile?.role!=="admin"){
+  toast("Admin access only.");
+  return;
+ }
+
+ $("staffModal").style.display="flex";
+ $("staffSearch").value="";
+ staffSearchText="";
+ loadStaff();
+}
+
+function closeStaffModal(){
+ $("staffModal").style.display="none";
+}
+
+async function loadStaff(){
+ $("staffList").innerHTML='<div class="loading">Loading staff...</div>';
+
+ try{
+  const {data,error}=await db
+   .from("profiles")
+   .select("id,full_name,email,role,created_at")
+   .in("role",["cashier","manager"])
+   .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  renderStaff(data||[]);
+ }catch(error){
+  console.error("LOAD STAFF ERROR:",error);
+  $("staffList").innerHTML=`
+   <div class="staff-empty">
+    Unable to load staff.<br><br>${safe(error.message)}
+   </div>
+  `;
+ }
+}
+
+function renderStaff(staff){
+ const q=staffSearchText.toLowerCase().trim();
+
+ const filtered=staff.filter(person=>
+  (person.full_name||"").toLowerCase().includes(q)||
+  (person.email||"").toLowerCase().includes(q)||
+  (person.role||"").toLowerCase().includes(q)
+ );
+
+ if(!filtered.length){
+  $("staffList").innerHTML=`
+   <div class="staff-empty">
+    ${staff.length?"No matching staff found.":"No Cashier or Manager accounts yet."}
+   </div>
+  `;
+  return;
+ }
+
+ $("staffList").innerHTML=filtered.map(person=>{
+  const initials=(person.full_name||person.email||"S")
+   .split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
+
+  return `
+   <div class="staff-card">
+    <div class="staff-avatar">${safe(initials)}</div>
+    <div class="staff-details">
+     <strong>${safe(person.full_name||"Unnamed Staff")}</strong>
+     <small>${safe(person.email||"No email saved")}</small>
+    </div>
+    <span class="role-pill">${safe(person.role.toUpperCase())}</span>
+   </div>
+  `;
+ }).join("");
+}
+
+async function createStaff(event){
+ event.preventDefault();
+
+ if(currentProfile?.role!=="admin"){
+  toast("Only Admin can create staff accounts.");
+  return;
+ }
+
+ const button=$("createStaffBtn");
+ const fullName=$("staffName").value.trim();
+ const email=$("staffEmail").value.trim().toLowerCase();
+ const password=$("staffPassword").value;
+ const role=$("staffRole").value;
+
+ if(fullName.length<2){
+  toast("Please enter the staff full name.");
+  return;
+ }
+
+ if(password.length<8){
+  toast("Password must be at least 8 characters.");
+  return;
+ }
+
+ if(!["cashier","manager"].includes(role)){
+  toast("Choose a valid staff role.");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Creating account...";
+
+ try{
+  const {data,error}=await db.functions.invoke("create-staff-user",{
+   body:{
+    full_name:fullName,
+    email,
+    password,
+    role
+   }
+  });
+
+  if(error){
+   let message=error.message||"Unable to create staff account.";
+   try{
+    const response=error.context;
+    if(response&&typeof response.json==="function"){
+     const body=await response.json();
+     if(body?.error)message=body.error;
+    }
+   }catch(_){}
+   throw new Error(message);
+  }
+
+  if(data?.error)throw new Error(data.error);
+  if(!data?.success)throw new Error("The server did not confirm account creation.");
+
+  $("staffForm").reset();
+  $("staffRole").value="cashier";
+
+  toast("Staff account created successfully.");
+  await loadStaff();
+
+ }catch(error){
+  console.error("CREATE STAFF ERROR:",error);
+  toast(error.message||"Unable to create staff account.");
+ }finally{
+  button.disabled=false;
+  button.textContent="Create Staff Account";
+ }
+}
 
 /* SALES HISTORY */
 async function loadHistory(){
@@ -1078,25 +1209,19 @@ async function loadHistory(){
  if(error)throw error;
 
  if(!data?.length){
-  $("historyList").innerHTML=
-   '<div class="empty">No POS sales recorded yet.</div>';
+  $("historyList").innerHTML='<div class="empty">No POS sales recorded yet.</div>';
   return;
  }
 
  $("historyList").innerHTML=`
   <div class="history-row header-row">
-   <span>Receipt</span>
-   <span>Date</span>
-   <span>Payment</span>
-   <span>Total</span>
+   <span>Receipt</span><span>Date</span><span>Payment</span><span>Total</span>
   </div>
   ${data.map(s=>`
    <div class="history-row">
     <strong>${safe(s.sale_number)}</strong>
     <span>${new Date(s.created_at).toLocaleDateString("en-PH")}</span>
-    <span>
-     <span class="badge">${safe(s.payment_method.toUpperCase())}</span>
-    </span>
+    <span><span class="badge">${safe(s.payment_method.toUpperCase())}</span></span>
     <strong>${money(s.total_amount)}</strong>
    </div>
   `).join("")}
@@ -1129,12 +1254,31 @@ $("signOutBtn").addEventListener("click",async()=>{
  location.href="login.html";
 });
 
+$("staffManagementBtn").addEventListener("click",openStaffModal);
+$("closeStaffModal").addEventListener("click",closeStaffModal);
+$("staffModal").addEventListener("click",e=>{
+ if(e.target===$("staffModal"))closeStaffModal();
+});
+$("staffForm").addEventListener("submit",createStaff);
+
+$("staffSearch").addEventListener("input",e=>{
+ staffSearchText=e.target.value;
+ loadStaff();
+});
+
+$("printReceiptBtn").addEventListener("click",()=>window.print());
+$("closeReceipt").addEventListener("click",closeReceipt);
+$("closeReceiptBtn").addEventListener("click",closeReceipt);
+$("receiptModal").addEventListener("click",e=>{
+ if(e.target===$("receiptModal"))closeReceipt();
+});
+
 /* STARTUP */
 (async function init(){
  refreshIcons();
 
  try{
-  const allowed=await checkAdmin();
+  const allowed=await checkStaff();
   if(!allowed)return;
 
   await loadProducts();
@@ -1150,7 +1294,7 @@ $("signOutBtn").addEventListener("click",async()=>{
    .subscribe();
 
  }catch(error){
-  console.error(error);
+  console.error("POS STARTUP ERROR:",error);
   $("productGrid").innerHTML=`
    <div class="empty">
     Unable to load POS data.<br><br>${safe(error.message)}

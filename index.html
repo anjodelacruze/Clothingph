@@ -25,16 +25,13 @@
   --line:#eee9f4;
   --pink:#f7efff;
   --shadow:0 18px 55px rgba(50,30,80,.10);
-  --radius:22px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
 body.no-scroll{overflow:hidden}
-button,input,select,textarea{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
-a{color:inherit}
-button:disabled{cursor:not-allowed!important;opacity:.5!important}
 [hidden]{display:none!important}
 
 /* ANNOUNCEMENT */
@@ -55,8 +52,7 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
 .closed-popup-backdrop{
   position:fixed;inset:0;z-index:300;display:none;
   align-items:center;justify-content:center;padding:22px;
-  background:rgba(24,15,38,.8);backdrop-filter:blur(9px);
-  -webkit-backdrop-filter:blur(9px)
+  background:rgba(24,15,38,.8);backdrop-filter:blur(9px)
 }
 .closed-popup-backdrop.show{display:flex}
 .closed-popup{
@@ -83,7 +79,7 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
 
 /* HEADER */
 .header{
-  position:sticky;top:0;z-index:50;background:rgba(250,248,252,.92);
+  position:sticky;top:0;z-index:50;background:rgba(250,248,252,.94);
   backdrop-filter:blur(18px);border-bottom:1px solid rgba(230,222,239,.8)
 }
 .nav{
@@ -98,20 +94,8 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
 .navlinks{display:flex;gap:27px;margin:auto}
 .navlinks a{color:#625a6d;text-decoration:none;font-size:12px;font-weight:700;transition:.2s}
 .navlinks a:hover{color:var(--purple)}
-.actions{display:flex;gap:8px;align-items:center}
-.iconbtn{
-  border:1px solid var(--line);background:#fff;border-radius:50%;
-  width:42px;height:42px;display:grid;place-items:center;color:var(--ink);
-  position:relative;transition:.2s;font-size:17px
-}
-.iconbtn:hover{transform:translateY(-2px);box-shadow:var(--shadow);color:var(--purple)}
-.cart-count{
-  position:absolute;right:-3px;top:-4px;background:var(--purple);
-  color:white;border-radius:20px;min-width:18px;height:18px;
-  padding:0 5px;font-size:10px;display:grid;place-items:center
-}
 .menu-toggle{display:none}
-.account-label{font-size:11px;font-weight:700;max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-note{font-size:11px;color:var(--muted);font-weight:700}
 
 /* HERO */
 .hero{max-width:1280px;margin:25px auto 65px;padding:0 25px}
@@ -129,14 +113,15 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
 .primary{
   border:0;border-radius:30px;background:var(--purple);color:#fff;
   padding:14px 24px;font-weight:800;box-shadow:0 8px 22px rgba(112,72,200,.22);
-  transition:.22s;display:inline-flex;align-items:center;justify-content:center;gap:8px
+  transition:.22s;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none
 }
 .primary:hover{background:var(--purple-dark);transform:translateY(-2px)}
 .hero .primary{background:#fff;color:#392755;margin-top:17px}
 .hero .primary:hover{background:#eee6fb}
 .hero-note{font-size:10px;color:#e7dff0;margin-top:20px;letter-spacing:.5px}
 
-/* GENERAL SECTIONS */
+/* SECTIONS */
 .section{max-width:1280px;margin:0 auto 72px;padding:0 25px}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:23px}
 .kicker{font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--purple);font-weight:800}
@@ -160,7 +145,7 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
 .category strong{font-size:15px}
 .category small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 
-/* PRODUCT TOOLBAR */
+/* TOOLBAR */
 .toolbar{display:flex;gap:12px;align-items:center;margin:22px 0}
 .searchbox{flex:1;position:relative}
 .searchbox input{
@@ -175,46 +160,46 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
 .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .product{
   background:#fff;border:1px solid var(--line);border-radius:19px;
-  overflow:hidden;transition:.28s;animation:rise .45s both;min-width:0
+  overflow:hidden;transition:.28s;animation:rise .45s both;min-width:0;
+  cursor:pointer
 }
 .product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .product-image{
-  height:265px;background:#f0edf4;position:relative;overflow:hidden;cursor:pointer
+  height:265px;background:#f0edf4;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center
 }
-.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
-.product:hover .product-image img{transform:scale(1.06)}
+.product-image img{
+  width:100%;height:100%;object-fit:contain;
+  transition:transform .45s;padding:7px
+}
+.product:hover .product-image img{transform:scale(1.04)}
 .tag{
   position:absolute;top:12px;left:12px;background:#fff;border-radius:20px;
   padding:6px 10px;font-size:9px;text-transform:uppercase;
   letter-spacing:1px;font-weight:800;color:var(--purple)
 }
 .tag.sale{background:#fff0f2;color:#bb536b}
-.quick-view{
-  position:absolute;bottom:12px;left:50%;transform:translate(-50%,10px);
-  border:0;border-radius:25px;padding:9px 15px;background:rgba(255,255,255,.94);
-  color:var(--ink);font-size:10px;font-weight:800;opacity:0;transition:.25s;
-  white-space:nowrap
-}
-.product:hover .quick-view{opacity:1;transform:translate(-50%,0)}
 .product-info{padding:14px}
 .product-category{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}
 .product h3{font-size:13px;margin:7px 0 10px;line-height:1.4;min-height:18px}
 .price-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .price{font-weight:800;font-size:14px}
 .old-price{font-size:10px;color:#a59eaa;text-decoration:line-through;margin-left:5px}
-.add{
-  border:0;width:35px;height:35px;flex-shrink:0;border-radius:50%;
-  background:var(--pink);color:var(--purple);font-size:21px;transition:.2s
+.stock-note{
+  display:inline-block;font-size:10px;margin-top:9px;
+  padding:5px 9px;border-radius:20px;font-weight:700;
+  background:#eaf7ee;color:#23844a
 }
-.add:hover{background:var(--purple);color:#fff;transform:rotate(90deg)}
-.stock-note{display:block;font-size:10px;color:#b45b70;margin-top:7px}
+.stock-note.low{background:#fff4df;color:#a66a12}
+.stock-note.out{background:#fff0f0;color:#b34b59}
+.view-hint{font-size:9px;color:#a59eaa;margin-top:9px}
 .empty{
   grid-column:1/-1;text-align:center;padding:55px 20px;color:var(--muted);
   background:#fff;border:1px dashed #d9cfe7;border-radius:18px;font-size:13px
 }
 
-/* SKELETON LOADING */
+/* SKELETON */
 .skeleton{
   background:linear-gradient(100deg,#f0edf4 20%,#faf8fc 40%,#f0edf4 60%);
   background-size:200% 100%;animation:shimmer 1.35s infinite linear
@@ -225,14 +210,12 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
 .skeleton-line{height:11px;border-radius:8px;margin:12px 14px}
 .skeleton-line.short{width:35%}
 .skeleton-line.medium{width:65%}
-.skeleton-line.long{width:80%}
 .skeleton-bottom{display:flex;justify-content:space-between;padding:5px 14px 15px}
 .skeleton-dot{width:34px;height:34px;border-radius:50%}
 
-/* EDITOR PICKS */
+/* FEATURED */
 .featured-strip{background:#f1ebfa;padding:48px 0 1px;margin-bottom:72px}
 .featured-strip .section{margin-bottom:48px}
-.featured-strip .section-head{margin-bottom:22px}
 
 /* RECENTLY VIEWED */
 .recent-section{display:none}
@@ -256,70 +239,85 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
 .footer-links a{color:#e0d8e9;text-decoration:none;font-size:12px}
 .footer-links a:hover{color:#fff}
 
-/* CART DRAWER */
-.drawer-backdrop,.modal-backdrop{
-  position:fixed;inset:0;background:rgba(27,19,39,.48);
-  z-index:100;opacity:0;visibility:hidden;transition:.25s
+/* FULL PRODUCT VIEW */
+.product-modal-backdrop{
+  position:fixed;inset:0;z-index:150;
+  background:rgba(27,19,39,.72);
+  backdrop-filter:blur(7px);
+  display:none;align-items:center;justify-content:center;
+  padding:18px
 }
-.drawer-backdrop.show,.modal-backdrop.show{opacity:1;visibility:visible}
-.drawer{
-  position:fixed;z-index:101;right:0;top:0;height:100%;
-  width:min(440px,100%);background:#fff;transform:translateX(105%);
-  transition:.3s;padding:24px;display:flex;flex-direction:column;
-  box-shadow:-20px 0 60px rgba(0,0,0,.12)
+.product-modal-backdrop.show{display:flex}
+.product-modal{
+  width:min(1000px,100%);
+  max-height:94vh;
+  overflow-y:auto;
+  background:#fff;border-radius:24px;
+  position:relative;
+  box-shadow:0 25px 90px rgba(0,0,0,.25);
+  animation:productModalIn .25s ease
 }
-.drawer.show{transform:translateX(0)}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:17px}
-.drawer h3{font-family:"Playfair Display",serif;font-size:26px;margin:0}
-.close{border:0;background:#f3eff7;width:36px;height:36px;border-radius:50%;font-size:20px;color:var(--ink)}
-.close:hover{background:var(--purple-light);color:var(--purple)}
-.cart-items{overflow:auto;flex:1;padding:15px 0}
-.cart-item{display:grid;grid-template-columns:66px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.cart-item img{width:66px;height:76px;object-fit:cover;border-radius:10px;background:#f0edf4}
-.cart-item strong{font-size:12px}
-.cart-item small{display:block;color:var(--muted);margin-top:5px}
-.qty{display:flex;align-items:center;gap:9px;margin-top:8px}
-.qty button{border:1px solid var(--line);background:#fff;width:24px;height:24px;border-radius:50%}
-.remove{border:0;background:none;color:#a59eaa;font-size:18px}
-.cart-bottom{border-top:1px solid var(--line);padding-top:18px}
-.total{display:flex;justify-content:space-between;font-weight:800;margin-bottom:15px}
-.full{width:100%}
-.hint{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}
-
-/* MODALS */
-.modal{
-  position:fixed;z-index:111;left:50%;top:50%;
-  transform:translate(-50%,-46%) scale(.97);
-  width:min(470px,calc(100% - 28px));max-height:90vh;overflow:auto;
-  background:#fff;border-radius:23px;padding:26px;box-shadow:var(--shadow);
-  opacity:0;visibility:hidden;transition:.25s
+@keyframes productModalIn{
+  from{opacity:0;transform:translateY(15px) scale(.98)}
+  to{opacity:1;transform:none}
 }
-.modal.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
-.modal h3{font-family:"Playfair Display",serif;font-size:26px;margin:0}
-.field{margin:13px 0}
-.field label{display:block;font-size:11px;font-weight:700;margin-bottom:7px;color:#5e5668}
-.field input,.field textarea,.field select{
-  width:100%;border:1px solid var(--line);border-radius:11px;
-  padding:12px 13px;outline:none;background:#fff;font-size:13px
+.product-modal-close{
+  position:sticky;top:12px;float:right;z-index:5;
+  margin:12px 12px -48px 0;
+  width:40px;height:40px;border:0;border-radius:50%;
+  background:#fff;color:var(--ink);font-size:25px;
+  box-shadow:0 3px 15px rgba(0,0,0,.12)
 }
-.field input:focus,.field textarea:focus{border-color:#b9a2e5;box-shadow:0 0 0 3px #eee7fa}
-.switch-auth{text-align:center;font-size:12px;color:var(--muted);margin-top:15px}
-.textbtn{border:0;background:none;color:var(--purple);font-weight:800}
-.orders-list{max-height:55vh;overflow:auto}
-.order-card{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0}
-.order-card strong{font-size:13px}
-.order-card p{font-size:11px;color:var(--muted);margin:6px 0}
-.status{display:inline-block;border-radius:20px;background:#f0eafa;color:var(--purple);padding:5px 9px;font-size:10px;font-weight:800}
-
-/* QUICK VIEW */
-.quick-product{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.quick-product img{width:100%;height:300px;object-fit:cover;border-radius:15px;background:#f0edf4}
-.quick-product-category{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
-.quick-product h3{font-family:"Playfair Display",serif;font-size:25px;margin:9px 0}
-.quick-product-price{font-size:19px;font-weight:800;margin:15px 0}
-.quick-product-description{font-size:12px;line-height:1.8;color:var(--muted);white-space:pre-line}
-.quick-product .primary{margin-top:15px;width:100%}
+.product-modal-content{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  gap:0;min-height:500px
+}
+.product-gallery{
+  background:#f5f2f8;padding:30px;
+  display:flex;align-items:center;justify-content:center;
+  min-height:500px
+}
+.product-gallery img{
+  display:block;width:100%;height:100%;
+  max-height:650px;object-fit:contain;
+  border-radius:12px
+}
+.product-details{padding:55px 38px 38px}
+.detail-category{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--purple);font-weight:800
+}
+.detail-name{
+  font-family:"Playfair Display",serif;
+  font-size:clamp(27px,4vw,39px);
+  line-height:1.2;margin:13px 0
+}
+.detail-price{font-size:25px;font-weight:800;margin:18px 0}
+.detail-price .old-price{font-size:14px}
+.detail-stock{
+  display:inline-block;padding:8px 12px;border-radius:20px;
+  font-size:11px;font-weight:800;background:#eaf7ee;color:#23844a;
+  margin:3px 0 22px
+}
+.detail-stock.low{background:#fff4df;color:#a66a12}
+.detail-stock.out{background:#fff0f0;color:#b34b59}
+.detail-description-title{
+  font-size:12px;font-weight:800;margin:20px 0 8px
+}
+.detail-description{
+  font-size:13px;line-height:1.9;color:#71697b;
+  white-space:pre-wrap;overflow-wrap:anywhere
+}
+.detail-extra{
+  margin-top:25px;padding-top:18px;border-top:1px solid var(--line);
+  font-size:11px;color:var(--muted);line-height:1.8
+}
+.detail-close-btn{
+  margin-top:24px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);border-radius:30px;
+  padding:12px 22px;font-size:12px;font-weight:800
+}
+.detail-close-btn:hover{background:var(--purple-light);color:var(--purple)}
 
 /* TOAST */
 .toast{
@@ -330,12 +328,6 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
   max-width:90%;text-align:center
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.loading-spinner{
-  width:14px;height:14px;border:2px solid rgba(255,255,255,.4);
-  border-top-color:#fff;border-radius:50%;display:inline-block;
-  animation:spin .7s linear infinite
-}
-@keyframes spin{to{transform:rotate(360deg)}}
 
 /* RESPONSIVE */
 @media(max-width:950px){
@@ -349,8 +341,7 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
   .logo{font-size:24px}
   .navlinks{display:none}
   .menu-toggle{display:grid}
-  .actions{margin-left:auto;gap:5px}
-  .iconbtn{width:37px;height:37px;font-size:15px}
+  .nav-note{margin-left:auto;font-size:10px}
   .hero{padding:0 13px;margin:15px auto 48px}
   .hero-panel{min-height:410px;border-radius:22px;background-position:58% center}
   .hero-copy{padding:35px 24px}
@@ -369,20 +360,35 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
   .product-info{padding:11px}
   .product h3{font-size:12px}
   .price{font-size:13px}
-  .add{width:32px;height:32px}
-  .quick-view{opacity:1;transform:translate(-50%,0);font-size:9px;padding:7px 12px}
   .skeleton-image{height:205px}
   .benefit-inner{grid-template-columns:1fr;gap:18px}
   .benefits{padding:35px 20px;margin:55px 0}
   .footer-inner{display:block}
   .footer-links{margin-top:20px;flex-wrap:wrap}
-  .account-label{display:none}
   .closed-popup{padding:31px 22px 25px;border-radius:23px}
   .closed-popup h2{font-size:28px}
   .closed-popup-icon{width:74px;height:74px;font-size:34px}
-  .quick-product{grid-template-columns:1fr}
-  .quick-product img{height:250px}
-  .modal{padding:21px}
+
+  .product-modal-backdrop{padding:0;align-items:flex-end}
+  .product-modal{
+    width:100%;max-height:95dvh;
+    border-radius:22px 22px 0 0;
+    overflow-y:auto
+  }
+  .product-modal-content{grid-template-columns:1fr;display:block}
+  .product-gallery{
+    min-height:0;height:auto;
+    padding:18px 18px 10px;
+    max-height:none
+  }
+  .product-gallery img{
+    width:100%;height:auto;
+    max-height:48vh;object-fit:contain
+  }
+  .product-details{padding:22px 22px 35px}
+  .detail-name{font-size:29px}
+  .detail-price{font-size:23px}
+  .product-modal-close{position:sticky;top:10px}
 }
 @media(max-width:380px){
   .product-image{height:175px}
@@ -402,15 +408,15 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
 
 <div class="store-status" id="storeClosedBanner">
   We're temporarily closed right now.
-  <small id="storeClosedMessage">Browsing and ordering are unavailable while our store is temporarily closed.</small>
+  <small id="storeClosedMessage">Our collection is temporarily unavailable.</small>
 </div>
 
-<div class="closed-popup-backdrop" id="closedPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="closedPopupTitle">
+<div class="closed-popup-backdrop" id="closedPopupBackdrop" role="dialog" aria-modal="true">
   <div class="closed-popup">
     <div class="closed-popup-icon">♡</div>
     <div class="closed-popup-label">A little update</div>
     <h2 id="closedPopupTitle">We're Temporarily Closed</h2>
-    <p id="closedPopupMessage">Our store is taking a short break right now. Browsing and ordering will be available again as soon as we reopen.</p>
+    <p id="closedPopupMessage">Our store is taking a short break right now. Please visit us again soon.</p>
     <div class="closed-popup-heart">♡ ♡ ♡</div>
     <small>Thank you for understanding.</small>
   </div>
@@ -418,7 +424,7 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
 
 <header class="header">
   <nav class="nav">
-    <button class="iconbtn menu-toggle" id="menuBtn" aria-label="Open categories">☰</button>
+    <button class="menu-toggle" id="menuBtn" aria-label="Open categories">☰</button>
     <a class="logo" href="#">Clothing<span>ph.</span></a>
     <div class="navlinks">
       <a href="#shop">Shop</a>
@@ -426,12 +432,7 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
       <a href="#featured">Featured</a>
       <a href="#why">Why Clothingph</a>
     </div>
-    <div class="actions">
-      <button class="iconbtn" id="ordersBtn" title="My orders" aria-label="My orders">▤</button>
-      <button class="iconbtn" id="accountBtn" title="Account" aria-label="Account">♙</button>
-      <span class="account-label" id="accountLabel"></span>
-      <button class="iconbtn" id="cartBtn" title="Shopping bag" aria-label="Shopping bag">♧<span class="cart-count" id="cartCount">0</span></button>
-    </div>
+    <span class="nav-note">Discover your style ♡</span>
   </nav>
 </header>
 
@@ -522,8 +523,6 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
       </div>
     </div>
 
-    <div class="closed-note" id="shopClosedNote">Our store is temporarily closed. Browsing and ordering are currently unavailable.</div>
-
     <div class="toolbar">
       <div class="searchbox">
         <input id="searchInput" type="search" placeholder="Search products..." autocomplete="off">
@@ -546,7 +545,7 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
       </div>
       <div class="benefit">
         <div class="benefit-icon">✧</div>
-        <div><strong>Easy, lovely shopping</strong><p>A simple shopping experience on any device.</p></div>
+        <div><strong>Easy browsing</strong><p>A simple shopping experience on any device.</p></div>
       </div>
       <div class="benefit">
         <div class="benefit-icon">⌂</div>
@@ -565,115 +564,60 @@ button:disabled{cursor:not-allowed!important;opacity:.5!important}
     <div class="footer-links">
       <a href="#shop">Shop</a>
       <a href="#categories">Categories</a>
-      <a href="#" id="footerAccount">My account</a>
+      <a href="#why">About us</a>
     </div>
     <small>© <span id="year"></span> Clothingph. All rights reserved.</small>
   </div>
 </footer>
 
-<!-- CART -->
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-<aside class="drawer" id="cartDrawer">
-  <div class="drawer-head">
-    <h3>Your bag</h3>
-    <button class="close" id="closeCart">×</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-bottom">
-    <div class="total"><span>Subtotal</span><span id="cartTotal">₱0.00</span></div>
-    <button class="primary full" id="checkoutBtn">Continue to checkout</button>
-    <p class="hint">Shipping fees and final order details will be confirmed at checkout.</p>
-  </div>
-</aside>
-
-<div class="modal-backdrop" id="modalBackdrop"></div>
-
-<!-- AUTH MODAL -->
-<section class="modal" id="authModal">
-  <div class="modal-head">
-    <h3 id="authTitle">Welcome back</h3>
-    <button class="close" data-close="authModal">×</button>
-  </div>
-  <form id="authForm">
-    <div class="field" id="nameField" hidden>
-      <label for="fullName">Full name</label>
-      <input id="fullName" type="text" autocomplete="name" placeholder="Your full name">
-    </div>
-    <div class="field">
-      <label for="email">Email address</label>
-      <input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
-    </div>
-    <div class="field">
-      <label for="password">Password</label>
-      <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
-    </div>
-    <button class="primary full" id="authSubmit" type="submit">Sign in</button>
-  </form>
-  <div class="switch-auth">
-    <span id="authSwitchText">New to Clothingph?</span>
-    <button class="textbtn" id="authSwitch" type="button">Create an account</button>
-  </div>
-  <p class="hint">Your account is securely managed by Supabase Authentication.</p>
-</section>
-
-<!-- ORDERS MODAL -->
-<section class="modal" id="ordersModal">
-  <div class="modal-head">
-    <h3>My orders</h3>
-    <button class="close" data-close="ordersModal">×</button>
-  </div>
-  <div class="orders-list" id="ordersList"><div class="empty">Sign in to view your orders.</div></div>
-</section>
-
-<!-- QUICK VIEW MODAL -->
-<section class="modal" id="quickViewModal">
-  <div class="modal-head">
-    <h3>Product details</h3>
-    <button class="close" data-close="quickViewModal">×</button>
-  </div>
-  <div id="quickViewContent"></div>
-</section>
+<!-- FULL PRODUCT DETAILS -->
+<div class="product-modal-backdrop" id="productModalBackdrop">
+  <section class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
+    <button class="product-modal-close" id="closeProductModal" aria-label="Close">×</button>
+    <div id="productModalContent"></div>
+  </section>
+</div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* =========================================
-   SUPABASE CONFIGURATION
-========================================= */
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://jhxfniwxgetqemwrejcs.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_78_FzN0cwoJewQRSTB5DNQ_QGYyE3sP";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
-/* =========================================
-   HELPERS & APP STATE
-========================================= */
+/* HELPERS */
 const $ = id => document.getElementById(id);
-const money = n => new Intl.NumberFormat("en-PH",{style:"currency",currency:"PHP"}).format(Number(n||0));
-const escapeHTML = (s="") => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const money = n => new Intl.NumberFormat("en-PH",{
+  style:"currency",
+  currency:"PHP"
+}).format(Number(n||0));
+
+const escapeHTML = (s="") => String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+}[c]));
+
 const placeholderImage = "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=75";
 
-let products = [];
-let categories = [];
-let selectedCategory = "all";
-let currentUser = null;
-let authMode = "signin";
-let storeSettings = null;
-let storeTemporarilyClosed = false;
-let settingsChannel = null;
-let settingsRefreshTimer = null;
-let productChannel = null;
-let cart = [];
+let products=[];
+let categories=[];
+let selectedCategory="all";
+let storeSettings=null;
+let storeTemporarilyClosed=false;
+let settingsChannel=null;
+let settingsRefreshTimer=null;
+let productChannel=null;
+let currentProduct=null;
 
-try{
-  cart = JSON.parse(localStorage.getItem("clothingph_cart") || "[]");
-  if(!Array.isArray(cart))cart=[];
-}catch(e){
-  cart=[];
-}
-
-/* =========================================
-   TOAST
-========================================= */
+/* TOAST */
 function toast(message){
   const el=$("toast");
   el.textContent=message;
@@ -682,9 +626,7 @@ function toast(message){
   toast.timer=setTimeout(()=>el.classList.remove("show"),2800);
 }
 
-/* =========================================
-   LOADING SKELETONS
-========================================= */
+/* SKELETON LOADING */
 function skeletonCards(count=4){
   return Array.from({length:count},()=>`
     <div class="skeleton-card">
@@ -706,9 +648,7 @@ function showProductSkeletons(){
   $("recommendedGrid").innerHTML=skeletonCards(4);
 }
 
-/* =========================================
-   STORE CLOSURE
-========================================= */
+/* STORE CLOSURE */
 function isStoreClosed(){
   return storeTemporarilyClosed===true;
 }
@@ -718,7 +658,7 @@ function showClosedPopup(){
 
   $("closedPopupMessage").textContent=
     storeSettings?.store_description ||
-    "Our store is taking a short break right now. Browsing and ordering will be available again as soon as we reopen.";
+    "Our store is taking a short break right now. Please visit us again soon.";
 
   $("closedPopupBackdrop").classList.add("show");
   document.body.classList.add("no-scroll");
@@ -728,7 +668,6 @@ function updateStoreStatus(){
   const closed=isStoreClosed();
 
   $("storeClosedBanner").classList.toggle("show",closed);
-  $("shopClosedNote").classList.toggle("show",closed);
 
   Array.from(document.body.children).forEach(el=>{
     if(el.id!=="closedPopupBackdrop"){
@@ -743,10 +682,6 @@ function updateStoreStatus(){
     $("closedPopupBackdrop").classList.remove("show");
     document.body.classList.remove("no-scroll");
   }
-
-  updateCheckoutButton();
-  renderAllProductSections();
-  renderCart();
 }
 
 async function loadStoreSettings(showError=false){
@@ -764,7 +699,7 @@ async function loadStoreSettings(showError=false){
     storeTemporarilyClosed=data?.temporary_closed===true;
 
     $("storeClosedMessage").textContent=data?.store_description ||
-      "Browsing and ordering are unavailable while our store is temporarily closed.";
+      "Our collection is temporarily unavailable.";
 
     updateStoreStatus();
   }catch(err){
@@ -787,9 +722,7 @@ function startSettingsRealtime(){
   settingsRefreshTimer=setInterval(()=>loadStoreSettings(),15000);
 }
 
-/* =========================================
-   PRODUCT HELPERS
-========================================= */
+/* PRODUCT HELPERS */
 function productImage(p){
   return p.image_url || p.product_images?.[0]?.image_url || placeholderImage;
 }
@@ -812,9 +745,21 @@ function getNewArrivals(){
     .slice(0,4);
 }
 
-/* =========================================
-   CATEGORY RENDERING
-========================================= */
+function stockInfo(p){
+  const stock=Number(p.stock_quantity||0);
+
+  if(stock<=0){
+    return {text:"Out of Stock",className:"out"};
+  }
+
+  if(stock<=5){
+    return {text:"Low Stock · "+stock+" left",className:"low"};
+  }
+
+  return {text:"In Stock · "+stock+" available",className:""};
+}
+
+/* CATEGORIES */
 function renderCategories(){
   const defaults=[
     {slug:"women",name:"Women",description:"Everyday essentials"},
@@ -851,17 +796,18 @@ function renderCategories(){
   });
 }
 
-/* =========================================
-   PRODUCT CARD TEMPLATE
-========================================= */
+/* PRODUCT CARD */
 function productCard(p,i=0,label=""){
-  const outOfStock=Number(p.stock_quantity)<=0;
   const discount=Number(p.compare_at_price)>Number(p.price);
   const tag=label || (p.is_featured?"Featured":(discount?"Special Price":""));
+  const stock=stockInfo(p);
 
   return `
-    <article class="product" style="animation-delay:${Math.min(i*45,300)}ms">
-      <div class="product-image" data-view="${p.id}">
+    <article class="product" data-view="${escapeHTML(p.id)}"
+      style="animation-delay:${Math.min(i*45,300)}ms"
+      tabindex="0" role="button" aria-label="View ${escapeHTML(p.name)} details">
+
+      <div class="product-image">
         <img
           src="${escapeHTML(productImage(p))}"
           alt="${escapeHTML(p.name)}"
@@ -869,27 +815,33 @@ function productCard(p,i=0,label=""){
           onerror="this.onerror=null;this.src='${placeholderImage}'"
         >
         ${tag?`<span class="tag ${discount?"sale":""}">${escapeHTML(tag)}</span>`:""}
-        <button class="quick-view" type="button" data-view="${p.id}">Quick view</button>
       </div>
+
       <div class="product-info">
-        <div class="product-category">${escapeHTML(p.categories?.name||categoryName(p.category_id))}</div>
+        <div class="product-category">
+          ${escapeHTML(p.categories?.name||categoryName(p.category_id))}
+        </div>
+
         <h3>${escapeHTML(p.name)}</h3>
+
         <div class="price-row">
           <div>
             <span class="price">${money(p.price)}</span>
             ${discount?`<span class="old-price">${money(p.compare_at_price)}</span>`:""}
           </div>
-          <button class="add" type="button" data-add="${p.id}" aria-label="Add ${escapeHTML(p.name)} to bag" ${isStoreClosed()||outOfStock?"disabled":""}>+</button>
         </div>
-        ${outOfStock?'<small class="stock-note">Currently unavailable</small>':""}
+
+        <small class="stock-note ${stock.className}">
+          ${stock.text}
+        </small>
+
+        <div class="view-hint">Tap to view full product details →</div>
       </div>
     </article>
   `;
 }
 
-/* =========================================
-   RECENTLY VIEWED
-========================================= */
+/* RECENTLY VIEWED */
 function getRecentIds(){
   try{
     const data=JSON.parse(localStorage.getItem("clothingph_recent")||"[]");
@@ -915,27 +867,31 @@ function renderRecentlyViewed(){
   }
 
   $("recentSection").classList.add("visible");
-  $("recentGrid").innerHTML=recent.slice(0,4).map((p,i)=>productCard(p,i)).join("");
-  bindProductButtons($("recentGrid"));
+  $("recentGrid").innerHTML=recent.slice(0,4)
+    .map((p,i)=>productCard(p,i)).join("");
+
+  bindProductCards($("recentGrid"));
 }
 
-/* =========================================
-   PRODUCT SECTIONS
-========================================= */
+/* PRODUCT SECTIONS */
 function renderNewArrivals(){
   const items=getNewArrivals();
+
   $("newArrivalsGrid").innerHTML=items.length
     ?items.map((p,i)=>productCard(p,i,"New")).join("")
     :'<div class="empty">New arrivals are coming soon. ♡</div>';
-  bindProductButtons($("newArrivalsGrid"));
+
+  bindProductCards($("newArrivalsGrid"));
 }
 
 function renderFeatured(){
   const items=getFeaturedProducts();
+
   $("featuredGrid").innerHTML=items.length
     ?items.map((p,i)=>productCard(p,i,"Featured")).join("")
     :'<div class="empty">Our featured collection is coming soon. ♡</div>';
-  bindProductButtons($("featuredGrid"));
+
+  bindProductCards($("featuredGrid"));
 }
 
 function renderRecommended(){
@@ -968,7 +924,7 @@ function renderRecommended(){
     ?recommended.map((p,i)=>productCard(p,i,"Recommended")).join("")
     :'<div class="empty">Recommendations will appear as our collection grows. ♡</div>';
 
-  bindProductButtons($("recommendedGrid"));
+  bindProductCards($("recommendedGrid"));
 }
 
 function renderMainProducts(){
@@ -990,6 +946,7 @@ function renderMainProducts(){
   }
 
   const sort=$("sortSelect").value;
+
   if(sort==="low")list.sort((a,b)=>Number(a.price)-Number(b.price));
   if(sort==="high")list.sort((a,b)=>Number(b.price)-Number(a.price));
   if(sort==="new")list.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
@@ -999,11 +956,12 @@ function renderMainProducts(){
     ?list.map((p,i)=>productCard(p,i)).join("")
     :'<div class="empty">No products found. Try another search or category. ♡</div>';
 
-  bindProductButtons($("productGrid"));
+  bindProductCards($("productGrid"));
 }
 
 function renderAllProductSections(){
   if(!products.length)return;
+
   renderNewArrivals();
   renderFeatured();
   renderRecommended();
@@ -1011,25 +969,23 @@ function renderAllProductSections(){
   renderMainProducts();
 }
 
-/* =========================================
-   PRODUCT BUTTON EVENTS
-========================================= */
-function bindProductButtons(container){
-  container.querySelectorAll("[data-add]").forEach(btn=>{
-    btn.onclick=()=>addToCart(btn.dataset.add,btn);
-  });
+/* PRODUCT CARD EVENTS */
+function bindProductCards(container){
+  container.querySelectorAll("[data-view]").forEach(card=>{
+    card.onclick=()=>{
+      openProductDetails(card.dataset.view);
+    };
 
-  container.querySelectorAll("[data-view]").forEach(btn=>{
-    btn.onclick=()=>{
-      const id=btn.dataset.view;
-      openQuickView(id);
+    card.onkeydown=e=>{
+      if(e.key==="Enter"||e.key===" "){
+        e.preventDefault();
+        openProductDetails(card.dataset.view);
+      }
     };
   });
 }
 
-/* =========================================
-   LOAD STORE DATA
-========================================= */
+/* LOAD STORE DATA */
 async function loadStore(){
   try{
     const [catRes,prodRes]=await Promise.all([
@@ -1051,7 +1007,8 @@ async function loadStore(){
     products=prodRes.data||[];
 
     products.forEach(p=>{
-      p.product_images=(p.product_images||[]).sort((a,b)=>a.sort_order-b.sort_order);
+      p.product_images=(p.product_images||[])
+        .sort((a,b)=>a.sort_order-b.sort_order);
     });
 
     renderCategories();
@@ -1067,413 +1024,99 @@ async function loadStore(){
   }
 }
 
-/* =========================================
-   QUICK VIEW
-========================================= */
-function openQuickView(id){
+/* FULL PRODUCT DETAILS */
+function openProductDetails(id){
   if(isStoreClosed())return;
 
-  const p=products.find(x=>x.id===id);
+  const p=products.find(x=>String(x.id)===String(id));
   if(!p)return;
 
-  saveRecentlyViewed(id);
+  currentProduct=p;
+  saveRecentlyViewed(p.id);
 
-  const outOfStock=Number(p.stock_quantity)<=0;
   const discount=Number(p.compare_at_price)>Number(p.price);
+  const stock=stockInfo(p);
 
-  $("quickViewContent").innerHTML=`
-    <div class="quick-product">
-      <img src="${escapeHTML(productImage(p))}" alt="${escapeHTML(p.name)}"
-        onerror="this.onerror=null;this.src='${placeholderImage}'">
-      <div>
-        <div class="quick-product-category">${escapeHTML(p.categories?.name||categoryName(p.category_id))}</div>
-        <h3>${escapeHTML(p.name)}</h3>
-        <div class="quick-product-price">
+  $("productModalContent").innerHTML=`
+    <div class="product-modal-content">
+
+      <div class="product-gallery">
+        <img
+          src="${escapeHTML(productImage(p))}"
+          alt="${escapeHTML(p.name)}"
+          onerror="this.onerror=null;this.src='${placeholderImage}'"
+        >
+      </div>
+
+      <div class="product-details">
+        <div class="detail-category">
+          ${escapeHTML(p.categories?.name||categoryName(p.category_id))}
+        </div>
+
+        <h2 class="detail-name">${escapeHTML(p.name)}</h2>
+
+        <div class="detail-price">
           ${money(p.price)}
           ${discount?`<span class="old-price">${money(p.compare_at_price)}</span>`:""}
         </div>
-        <div class="quick-product-description">${escapeHTML(p.description||"Discover this lovely find from Clothingph.")}</div>
-        <p class="hint">${outOfStock?"Currently unavailable":"Available stock: "+Number(p.stock_quantity)}</p>
-        <button class="primary" id="quickAddBtn" ${outOfStock?"disabled":""}>
-          ${outOfStock?"Unavailable":"Add to bag"}
+
+        <div class="detail-stock ${stock.className}">
+          ${stock.text}
+        </div>
+
+        <div class="detail-description-title">Product Description</div>
+
+        <div class="detail-description">${
+          escapeHTML(p.description||"No product description available yet.")
+        }</div>
+
+        <div class="detail-extra">
+          <strong>Product information</strong><br>
+          Category: ${escapeHTML(p.categories?.name||categoryName(p.category_id))}<br>
+          Availability: ${escapeHTML(stock.text)}
+        </div>
+
+        <button class="detail-close-btn" id="detailDoneBtn">
+          Close product details
         </button>
       </div>
+
     </div>
   `;
 
-  if(!outOfStock){
-    $("quickAddBtn").onclick=()=>{
-      addToCart(id);
-      closeModal("quickViewModal");
-    };
-  }
+  $("detailDoneBtn").onclick=closeProductDetails;
 
-  openModal("quickViewModal");
+  $("productModalBackdrop").classList.add("show");
+  document.body.classList.add("no-scroll");
+  $("productModal").scrollTop=0;
 }
 
-/* =========================================
-   CART
-========================================= */
-function saveCart(){
-  localStorage.setItem("clothingph_cart",JSON.stringify(cart));
-  renderCartCount();
-  renderCart();
+function closeProductDetails(){
+  $("productModalBackdrop").classList.remove("show");
+  document.body.classList.remove("no-scroll");
+  currentProduct=null;
 }
 
-function renderCartCount(){
-  $("cartCount").textContent=cart.reduce((n,x)=>n+Number(x.quantity||0),0);
-}
+/* GENERAL EVENTS */
+$("closeProductModal").onclick=closeProductDetails;
 
-function addToCart(id,button=null){
-  if(isStoreClosed()){
-    toast("Sorry, our store is temporarily closed.");
-    return;
-  }
-
-  const p=products.find(x=>x.id===id);
-  if(!p)return;
-
-  if(Number(p.stock_quantity)<=0){
-    toast("This item is currently unavailable.");
-    return;
-  }
-
-  const found=cart.find(x=>x.id===id);
-
-  if(found){
-    if(found.quantity>=Number(p.stock_quantity)){
-      toast("You have reached the available stock.");
-      return;
-    }
-    found.quantity++;
-  }else{
-    cart.push({
-      id:p.id,
-      name:p.name,
-      price:Number(p.price),
-      image:productImage(p),
-      quantity:1,
-      stock:Number(p.stock_quantity)
-    });
-  }
-
-  saveCart();
-
-  if(button){
-    const original=button.textContent;
-    button.textContent="✓";
-    button.disabled=true;
-    setTimeout(()=>{
-      button.textContent=original;
-      button.disabled=false;
-    },650);
-  }
-
-  toast("Added to your bag ♡");
-}
-
-function changeQty(id,delta){
-  if(isStoreClosed()){
-    toast("The store is temporarily closed.");
-    return;
-  }
-
-  const item=cart.find(x=>x.id===id);
-  if(!item)return;
-
-  item.quantity+=delta;
-
-  if(item.quantity<=0){
-    cart=cart.filter(x=>x.id!==id);
-  }else if(item.quantity>item.stock){
-    item.quantity=item.stock;
-    toast("Maximum available stock reached.");
-  }
-
-  saveCart();
-}
-
-function renderCart(){
-  if(!cart.length){
-    $("cartItems").innerHTML='<div class="empty">Your bag is waiting for something lovely. ♡</div>';
-  }else{
-    $("cartItems").innerHTML=cart.map(x=>`
-      <div class="cart-item">
-        <img src="${escapeHTML(x.image||placeholderImage)}" alt="">
-        <div>
-          <strong>${escapeHTML(x.name)}</strong>
-          <small>${money(x.price)}</small>
-          <div class="qty">
-            <button data-minus="${escapeHTML(x.id)}" ${isStoreClosed()?"disabled":""}>−</button>
-            <span>${Number(x.quantity)}</span>
-            <button data-plus="${escapeHTML(x.id)}" ${isStoreClosed()?"disabled":""}>+</button>
-          </div>
-        </div>
-        <button class="remove" data-remove="${escapeHTML(x.id)}" ${isStoreClosed()?"disabled":""}>×</button>
-      </div>
-    `).join("");
-
-    document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.minus,-1));
-    document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.plus,1));
-
-    document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{
-      if(isStoreClosed()){
-        toast("The store is temporarily closed.");
-        return;
-      }
-      cart=cart.filter(x=>x.id!==b.dataset.remove);
-      saveCart();
-    });
-  }
-
-  $("cartTotal").textContent=money(cart.reduce((n,x)=>n+Number(x.price)*Number(x.quantity),0));
-  updateCheckoutButton();
-}
-
-function updateCheckoutButton(){
-  const disabled=isStoreClosed()||cart.length===0;
-  $("checkoutBtn").disabled=disabled;
-  $("checkoutBtn").textContent=isStoreClosed()?"Store Temporarily Closed":"Continue to checkout";
-}
-
-function openCart(){
-  if(isStoreClosed())return;
-  $("drawerBackdrop").classList.add("show");
-  $("cartDrawer").classList.add("show");
-}
-
-function closeCart(){
-  $("drawerBackdrop").classList.remove("show");
-  $("cartDrawer").classList.remove("show");
-}
-
-/* =========================================
-   MODALS
-========================================= */
-function openModal(id){
-  if(isStoreClosed())return;
-  $("modalBackdrop").classList.add("show");
-  $(id).classList.add("show");
-}
-
-function closeModal(id){
-  $(id).classList.remove("show");
-  if(!document.querySelector(".modal.show")){
-    $("modalBackdrop").classList.remove("show");
-  }
-}
-
-/* =========================================
-   AUTHENTICATION
-========================================= */
-function openAuth(){
-  if(isStoreClosed())return;
-
-  if(currentUser){
-    toast("Signed in as "+(currentUser.email||"customer"));
-    return;
-  }
-
-  setAuthMode("signin");
-  openModal("authModal");
-}
-
-function setAuthMode(mode){
-  authMode=mode;
-  const signup=mode==="signup";
-
-  $("authTitle").textContent=signup?"Create your account":"Welcome back";
-  $("nameField").hidden=!signup;
-  $("fullName").required=signup;
-  $("password").autocomplete=signup?"new-password":"current-password";
-  $("authSubmit").textContent=signup?"Create account":"Sign in";
-  $("authSwitchText").textContent=signup?"Already have an account?":"New to Clothingph?";
-  $("authSwitch").textContent=signup?"Sign in":"Create an account";
-}
-
-async function refreshUser(){
-  const {data,error}=await supabaseClient.auth.getUser();
-  if(error)console.warn(error);
-
-  currentUser=data?.user||null;
-  $("accountLabel").textContent=currentUser
-    ?(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Account")
-    :"";
-  $("accountBtn").textContent=currentUser?"☺":"♙";
-}
-
-$("authForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-
-  if(isStoreClosed())return;
-
-  const email=$("email").value.trim();
-  const password=$("password").value;
-  const btn=$("authSubmit");
-
-  btn.disabled=true;
-  btn.innerHTML='<span class="loading-spinner"></span> Please wait...';
-
-  try{
-    if(authMode==="signup"){
-      const full_name=$("fullName").value.trim();
-
-      const {data,error}=await supabaseClient.auth.signUp({
-        email,password,options:{data:{full_name}}
-      });
-
-      if(error)throw error;
-
-      if(data.session){
-        currentUser=data.user;
-        toast("Welcome to Clothingph, "+full_name+"!");
-        closeModal("authModal");
-        await refreshUser();
-      }else{
-        toast("Account created. Please check your email to confirm your account.");
-      }
-    }else{
-      const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-      if(error)throw error;
-
-      await refreshUser();
-      closeModal("authModal");
-      toast("Welcome back!");
-    }
-  }catch(err){
-    toast(err.message||"Authentication failed.");
-  }finally{
-    btn.disabled=false;
-    btn.textContent=authMode==="signup"?"Create account":"Sign in";
+$("productModalBackdrop").addEventListener("click",e=>{
+  if(e.target===$("productModalBackdrop")){
+    closeProductDetails();
   }
 });
 
-$("authSwitch").onclick=()=>setAuthMode(authMode==="signin"?"signup":"signin");
-
-$("accountBtn").onclick=async()=>{
-  if(isStoreClosed())return;
-
-  await refreshUser();
-
-  if(currentUser){
-    if(confirm("You are signed in. Would you like to sign out?")){
-      const {error}=await supabaseClient.auth.signOut();
-      if(error){
-        toast(error.message);
-        return;
-      }
-      await refreshUser();
-      toast("You have signed out.");
-    }
-  }else{
-    openAuth();
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && $("productModalBackdrop").classList.contains("show")){
+    closeProductDetails();
   }
-};
-
-/* =========================================
-   ORDER HISTORY
-========================================= */
-$("ordersBtn").onclick=async()=>{
-  if(isStoreClosed())return;
-
-  await refreshUser();
-
-  if(!currentUser){
-    openAuth();
-    toast("Sign in to view your orders.");
-    return;
-  }
-
-  await loadOrders();
-  openModal("ordersModal");
-};
-
-async function loadOrders(){
-  $("ordersList").innerHTML='<div class="empty"><span class="loading-spinner"></span> Loading your orders...</div>';
-
-  const {data,error}=await supabaseClient
-    .from("orders")
-    .select("id,order_number,status,total_amount,placed_at")
-    .eq("user_id",currentUser.id)
-    .order("placed_at",{ascending:false})
-    .limit(20);
-
-  if(error){
-    console.error(error);
-    $("ordersList").innerHTML='<div class="empty">Your order history is not available right now.</div>';
-    return;
-  }
-
-  if(!data?.length){
-    $("ordersList").innerHTML='<div class="empty">You have no orders yet. Your next favorite find is waiting. ♡</div>';
-    return;
-  }
-
-  $("ordersList").innerHTML=data.map(o=>`
-    <div class="order-card">
-      <strong>${escapeHTML(o.order_number)}</strong>
-      <span class="status" style="float:right">${escapeHTML(o.status)}</span>
-      <p>${new Date(o.placed_at).toLocaleString("en-PH")} · ${money(o.total_amount)}</p>
-    </div>
-  `).join("");
-}
-
-/* =========================================
-   CHECKOUT - NOT YET ACTIVATED
-========================================= */
-$("checkoutBtn").onclick=async()=>{
-  if(isStoreClosed())return;
-
-  await loadStoreSettings();
-
-  if(isStoreClosed()){
-    updateCheckoutButton();
-    toast("Sorry, the store is temporarily closed.");
-    return;
-  }
-
-  await refreshUser();
-
-  if(!currentUser){
-    closeCart();
-    openAuth();
-    toast("Please sign in or create an account before checkout.");
-    return;
-  }
-
-  toast("Your bag is saved. Checkout setup is coming next.");
-};
-
-/* =========================================
-   GENERAL EVENTS
-========================================= */
-$("cartBtn").onclick=openCart;
-$("closeCart").onclick=closeCart;
-$("drawerBackdrop").onclick=closeCart;
-
-$("modalBackdrop").onclick=()=>{
-  if(isStoreClosed())return;
-  document.querySelectorAll(".modal.show").forEach(m=>closeModal(m.id));
-};
-
-document.querySelectorAll("[data-close]").forEach(btn=>{
-  btn.onclick=()=>{
-    if(isStoreClosed())return;
-    closeModal(btn.dataset.close);
-  };
 });
 
 $("searchInput").addEventListener("input",renderMainProducts);
 $("sortSelect").addEventListener("change",renderMainProducts);
 
 $("menuBtn").onclick=()=>{
-  if(isStoreClosed())return;
   $("categories").scrollIntoView({behavior:"smooth"});
-};
-
-$("footerAccount").onclick=e=>{
-  e.preventDefault();
-  if(!isStoreClosed())openAuth();
 };
 
 document.querySelectorAll("[data-scroll-shop]").forEach(btn=>{
@@ -1488,42 +1131,30 @@ $("clearRecentBtn").onclick=()=>{
 
 $("year").textContent=new Date().getFullYear();
 
-/* =========================================
-   AUTH STATE LISTENER
-========================================= */
-supabaseClient.auth.onAuthStateChange((_event,session)=>{
-  currentUser=session?.user||null;
-  $("accountLabel").textContent=currentUser
-    ?(currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Account")
-    :"";
-  $("accountBtn").textContent=currentUser?"☺":"♙";
-});
-
-/* =========================================
-   REALTIME STORE UPDATES
-========================================= */
+/* REALTIME STORE UPDATES */
 function startProductRealtime(){
   if(productChannel)supabaseClient.removeChannel(productChannel);
 
   productChannel=supabaseClient
     .channel("clothingph-storefront-live")
-    .on("postgres_changes",{event:"*",schema:"public",table:"products"},()=>loadStore())
-    .on("postgres_changes",{event:"*",schema:"public",table:"product_images"},()=>loadStore())
-    .on("postgres_changes",{event:"*",schema:"public",table:"categories"},()=>loadStore())
+    .on("postgres_changes",{
+      event:"*",schema:"public",table:"products"
+    },()=>loadStore())
+    .on("postgres_changes",{
+      event:"*",schema:"public",table:"product_images"
+    },()=>loadStore())
+    .on("postgres_changes",{
+      event:"*",schema:"public",table:"categories"
+    },()=>loadStore())
     .subscribe(status=>{
       console.log("Storefront realtime:",status);
     });
 }
 
-/* =========================================
-   START APP
-========================================= */
+/* START APP */
 async function start(){
-  renderCartCount();
-  renderCart();
   showProductSkeletons();
 
-  await refreshUser();
   await loadStoreSettings(true);
   await loadStore();
 

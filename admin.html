@@ -6,110 +6,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#21182f">
 <title>Clothingph | Admin Dashboard</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
-
 <style>
-:root{
-  --bg:#f6f4f8;--panel:#fff;--purple:#6d45a5;--purple2:#8d67c2;
-  --dark:#21182f;--muted:#898296;--border:#eeeaf2;
-  --green:#16845a;--red:#dc5555;--orange:#df963d;
-  --shadow:0 8px 28px rgba(36,20,54,.06);
-}
+:root{--bg:#f6f4f8;--panel:#fff;--purple:#6d45a5;--dark:#21182f;--muted:#898296;--border:#eeeaf2;--green:#16845a;--red:#dc5555;--orange:#df963d;--shadow:0 8px 28px rgba(36,20,54,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh}
-.sidebar{
- position:fixed;z-index:50;left:0;top:0;bottom:0;width:255px;
- background:var(--dark);color:white;padding:22px 16px;
- display:flex;flex-direction:column;transition:.28s;overflow-y:auto
-}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.sidebar{position:fixed;z-index:50;left:0;top:0;bottom:0;width:255px;background:var(--dark);color:white;padding:22px 16px;display:flex;flex-direction:column;transition:.28s;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:12px;padding:8px 9px 27px}
 .brand-logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#a27bd2,#68459b);display:grid;place-items:center;font-weight:800;font-size:17px}
-.brand strong{font-size:17px;display:block}
-.brand small{color:#b9adc8;font-size:11px}
+.brand strong{font-size:17px;display:block}.brand small{color:#b9adc8;font-size:11px}
 .nav-label{font-size:10px;color:#8e829c;font-weight:800;letter-spacing:1.5px;padding:14px 12px 8px}
-.nav-btn{
- border:0;background:transparent;color:#c5bdcf;width:100%;padding:12px;
- display:flex;align-items:center;gap:13px;border-radius:11px;text-align:left;
- margin:3px 0;font-size:13px;font-weight:600;transition:.2s
-}
-.nav-btn svg{width:18px;height:18px}
-.nav-btn:hover,.nav-btn.active{background:#49345f;color:white}
-.nav-btn.active{box-shadow:inset 3px 0 #b18be0}
+.nav-btn{border:0;background:transparent;color:#c5bdcf;width:100%;padding:12px;display:flex;align-items:center;gap:13px;border-radius:11px;text-align:left;margin:3px 0;font-size:13px;font-weight:600;transition:.2s}
+.nav-btn svg{width:18px;height:18px}.nav-btn:hover,.nav-btn.active{background:#49345f;color:white}.nav-btn.active{box-shadow:inset 3px 0 #b18be0}
 .sidebar-bottom{margin-top:auto;border-top:1px solid #453951;padding-top:15px}
 .user-mini{padding:12px;display:flex;align-items:center;gap:10px}
 .avatar{width:36px;height:36px;border-radius:50%;background:#7955a3;display:grid;place-items:center;font-weight:800}
-.user-mini strong{font-size:12px;display:block}
-.user-mini small{font-size:10px;color:#b9adc8}
+.user-mini strong{font-size:12px;display:block}.user-mini small{font-size:10px;color:#b9adc8}
 .main{margin-left:255px;min-height:100vh;transition:.28s}
-.topbar{
- height:76px;background:white;border-bottom:1px solid var(--border);
- display:flex;align-items:center;gap:16px;padding:0 28px;position:sticky;top:0;z-index:30
-}
+.topbar{height:76px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:0 28px;position:sticky;top:0;z-index:30}
 .icon-btn{border:1px solid var(--border);background:white;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--dark)}
-.icon-btn svg{width:19px}
-.top-title{font-size:16px;font-weight:800}
-.top-subtitle{font-size:11px;color:var(--muted);margin-top:2px}
-.top-spacer{flex:1}
-.quick-nav{display:flex;gap:7px}
+.icon-btn svg{width:19px}.top-title{font-size:16px;font-weight:800}.top-subtitle{font-size:11px;color:var(--muted);margin-top:2px}
+.top-spacer{flex:1}.quick-nav{display:flex;gap:7px}
 .quick-nav button{border:0;background:#f5f1f9;color:#685080;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:700}
 .quick-nav button:hover{background:#e9def4}
 .page{padding:27px;max-width:1500px;margin:auto}
 .page-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:23px;flex-wrap:wrap}
-.page-head h1{font-size:23px;margin:0 0 5px;font-weight:800}
-.page-head p{font-size:12px;color:var(--muted);margin:0}
+.page-head h1{font-size:23px;margin:0 0 5px;font-weight:800}.page-head p{font-size:12px;color:var(--muted);margin:0}
 .btn{border:0;border-radius:10px;padding:11px 16px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
-.btn-primary{background:var(--purple);color:white}
-.btn-primary:hover{background:#57358b}
-.btn-light{background:#f1edf5;color:#59436f}
-.btn-danger{background:#fff0f0;color:var(--red)}
-.btn svg{width:15px;height:15px}
-.grid{display:grid;gap:16px}
+.btn-primary{background:var(--purple);color:white}.btn-primary:hover{background:#57358b}
+.btn-light{background:#f1edf5;color:#59436f}.btn-danger{background:#fff0f0;color:var(--red)}
+.btn svg{width:15px;height:15px}.grid{display:grid;gap:16px}
 .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
 .card{background:white;border:1px solid var(--border);border-radius:16px;padding:19px;box-shadow:var(--shadow)}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
 .stat-icon{width:39px;height:39px;border-radius:12px;background:#f2eafa;color:var(--purple);display:grid;place-items:center}
-.stat-icon svg{width:19px}
-.stat-label{font-size:11px;color:var(--muted);font-weight:700}
-.stat-value{font-size:25px;font-weight:800;margin-top:13px}
-.stat-note{font-size:10px;color:var(--muted);margin-top:5px}
-.two-col{grid-template-columns:1.5fr 1fr}
-.card-title{font-size:14px;font-weight:800;margin:0 0 16px}
-.chart-wrap{height:270px;position:relative}
-.table-card{padding:0;overflow:hidden}
+.stat-icon svg{width:19px}.stat-label{font-size:11px;color:var(--muted);font-weight:700}
+.stat-value{font-size:25px;font-weight:800;margin-top:13px}.stat-note{font-size:10px;color:var(--muted);margin-top:5px}
+.two-col{grid-template-columns:1.5fr 1fr}.card-title{font-size:14px;font-weight:800;margin:0 0 16px}
+.chart-wrap{height:270px;position:relative}.table-card{padding:0;overflow:hidden}
 .table-head{padding:18px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
-.table-head h3{margin:0;font-size:14px}
-.table-wrap{overflow-x:auto}
+.table-head h3{margin:0;font-size:14px}.table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:680px}
 th{text-align:left;padding:13px 17px;background:#fbfafc;color:#8c8494;font-size:10px;text-transform:uppercase;letter-spacing:.6px}
 td{padding:13px 17px;border-top:1px solid #f1eef3;font-size:12px;vertical-align:middle}
-td strong{font-size:12px}
-.muted{color:var(--muted)}
+td strong{font-size:12px}.muted{color:var(--muted)}
 .product-cell{display:flex;align-items:center;gap:10px;min-width:160px}
 .product-img{width:42px;height:42px;border-radius:10px;background:#f2edf6;object-fit:cover}
 .badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800;background:#f0edf4;color:#69557e}
-.badge.green{background:#e8f7ef;color:#16845a}
-.badge.red{background:#fff0f0;color:#cf4c4c}
-.badge.orange{background:#fff5e8;color:#bd7b24}
-.actions{display:flex;gap:6px}
-.small-btn{border:0;background:#f4f0f7;color:#60477c;width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
+.badge.green{background:#e8f7ef;color:#16845a}.badge.red{background:#fff0f0;color:#cf4c4c}.badge.orange{background:#fff5e8;color:#bd7b24}
+.actions{display:flex;gap:6px}.small-btn{border:0;background:#f4f0f7;color:#60477c;width:30px;height:30px;border-radius:8px;display:grid;place-items:center}
 .small-btn svg{width:14px}
 input,select,textarea{width:100%;padding:11px 12px;border:1px solid #e8e2ed;border-radius:9px;background:white;color:var(--dark);outline:none;font-size:12px}
 input:focus,select:focus,textarea:focus{border-color:#9b79bf;box-shadow:0 0 0 3px #9b79bf20}
 textarea{resize:vertical;min-height:85px}
 label{font-size:11px;font-weight:800;display:block;margin-bottom:7px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.field{margin-bottom:14px}
-.field.full{grid-column:1/-1}
-.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.search{max-width:250px}
+.field{margin-bottom:14px}.field.full{grid-column:1/-1}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.search{max-width:250px}
 .tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}
 .tab{border:1px solid var(--border);background:white;color:#766b80;border-radius:9px;padding:9px 13px;font-size:11px;font-weight:800}
 .tab.active{background:var(--purple);color:white;border-color:var(--purple)}
@@ -117,1035 +75,457 @@ label{font-size:11px;font-weight:800;display:block;margin-bottom:7px}
 .modal-backdrop{display:none;position:fixed;inset:0;background:#160d20a6;z-index:100;align-items:center;justify-content:center;padding:15px}
 .modal{background:white;width:min(620px,100%);max-height:90vh;overflow:auto;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0003}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.modal-head h2{font-size:17px;margin:0}
-.close-btn{border:0;background:#f2eef5;width:33px;height:33px;border-radius:9px}
+.modal-head h2{font-size:17px;margin:0}.close-btn{border:0;background:#f2eef5;width:33px;height:33px;border-radius:9px}
 .modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
 .preview{width:90px;height:90px;border-radius:12px;object-fit:cover;background:#f2edf6;display:block;margin-top:9px}
 .schedule-row{display:grid;grid-template-columns:100px 75px 1fr 1fr;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border)}
 .schedule-row:last-child{border:0}
 .schedule-row strong{font-size:12px}
 .switch{width:40px;height:22px;appearance:none;background:#ddd;border-radius:30px;position:relative;cursor:pointer;padding:0}
-.switch:checked{background:var(--purple)}
-.switch:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}
+.switch:checked{background:var(--purple)}.switch:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}
 .switch:checked:before{left:21px}
 .empty{text-align:center;padding:35px;color:var(--muted);font-size:12px}
 .toast{position:fixed;right:20px;bottom:20px;background:#21182f;color:white;padding:13px 18px;border-radius:12px;font-size:12px;z-index:200;box-shadow:var(--shadow);display:none}
-.loading{padding:30px;text-align:center;color:var(--muted);font-size:12px}
-.hidden{display:none!important}
-.mobile-only{display:none}
-
-/* SKELETON SHIMMER LOADING */
-.skeleton{
-  position:relative;
-  overflow:hidden;
-  background:#eeeaf2;
-  border-radius:9px;
-}
-.skeleton::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  transform:translateX(-100%);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
-  animation:shimmer 1.4s infinite;
-}
-@keyframes shimmer{
-  100%{transform:translateX(100%)}
-}
-.skeleton-page{animation:fadeSkeleton .35s ease}
-.skeleton-title{height:25px;width:190px;margin-bottom:10px}
-.skeleton-subtitle{height:12px;width:260px}
-.skeleton-button{height:40px;width:125px;border-radius:10px}
-.skeleton-stat{height:125px;padding:18px}
-.skeleton-small{height:12px;width:90px;margin-bottom:18px}
-.skeleton-number{height:27px;width:115px;margin-bottom:12px}
-.skeleton-line{height:12px;width:75%;margin-bottom:12px}
-.skeleton-chart{height:270px;margin-top:15px}
-.skeleton-table{height:55px;margin:10px 0}
-@keyframes fadeSkeleton{
-  from{opacity:.5}
-  to{opacity:1}
-}
-
-@media(max-width:1050px){
- .sidebar{transform:translateX(-100%)}
- .sidebar.open{transform:translateX(0)}
- .main{margin-left:0}
- .drawer-backdrop.show{display:block}
- .mobile-only{display:grid}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:650px){
- .topbar{height:65px;padding:0 14px;gap:10px}
- .quick-nav{display:none}
- .page{padding:18px 13px}
- .page-head h1{font-size:20px}
- .stats{gap:10px}
- .card{padding:14px}
- .stat-value{font-size:21px}
- .two-col{grid-template-columns:1fr}
- .form-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .schedule-row{grid-template-columns:75px 45px 1fr 1fr;gap:6px}
- .schedule-row input[type=time]{padding:9px 5px}
-}
+.loading{padding:30px;text-align:center;color:var(--muted);font-size:12px}.hidden{display:none!important}.mobile-only{display:none}
+.skeleton{position:relative;overflow:hidden;background:#eeeaf2;border-radius:9px}
+.skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:shimmer 1.4s infinite}
+@keyframes shimmer{100%{transform:translateX(100%)}}
+.skeleton-page{animation:fadeSkeleton .35s ease}.skeleton-title{height:25px;width:190px;margin-bottom:10px}
+.skeleton-subtitle{height:12px;width:260px}.skeleton-button{height:40px;width:125px;border-radius:10px}
+.skeleton-stat{height:125px;padding:18px}.skeleton-small{height:12px;width:90px;margin-bottom:18px}
+.skeleton-number{height:27px;width:115px;margin-bottom:12px}.skeleton-line{height:12px;width:75%;margin-bottom:12px}
+.skeleton-chart{height:270px;margin-top:15px}.skeleton-table{height:55px;margin:10px 0}
+@keyframes fadeSkeleton{from{opacity:.5}to{opacity:1}}
+@media(max-width:1050px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.drawer-backdrop.show{display:block}.mobile-only{display:grid}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.topbar{height:65px;padding:0 14px;gap:10px}.quick-nav{display:none}.page{padding:18px 13px}.page-head h1{font-size:20px}.stats{gap:10px}.card{padding:14px}.stat-value{font-size:21px}.two-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.schedule-row{grid-template-columns:75px 45px 1fr 1fr;gap:6px}.schedule-row input[type=time]{padding:9px 5px}}
 </style>
 </head>
-
 <body>
 <div class="app">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand-logo">C</div>
-      <div><strong>Clothingph</strong><small>ADMIN CONTROL PANEL</small></div>
-    </div>
-
-    <div class="nav-label">MAIN MENU</div>
-    <button class="nav-btn active" data-page="overview"><i data-lucide="layout-dashboard"></i> Overview</button>
-    <button class="nav-btn" data-page="orders"><i data-lucide="shopping-bag"></i> Orders</button>
-    <button class="nav-btn" data-page="products"><i data-lucide="package"></i> Products</button>
-    <button class="nav-btn" data-page="categories"><i data-lucide="layers"></i> Categories</button>
-
-    <div class="nav-label">INVENTORY & SALES</div>
-    <button class="nav-btn" data-page="inventory"><i data-lucide="boxes"></i> Stock Inventory</button>
-    <button class="nav-btn" data-page="reports"><i data-lucide="chart-no-axes-combined"></i> Sales Reports</button>
-
-    <div class="nav-label">STORE MANAGEMENT</div>
-    <button class="nav-btn" data-page="schedule"><i data-lucide="calendar-clock"></i> Store Schedule</button>
-    <button class="nav-btn" data-page="settings"><i data-lucide="settings"></i> Store Settings</button>
-
-    <div class="sidebar-bottom">
-      <div class="user-mini">
-        <div class="avatar">A</div>
-        <div><strong id="adminEmail">Administrator</strong><small>Store Admin</small></div>
-      </div>
-      <button class="nav-btn" id="signOutBtn"><i data-lucide="log-out"></i> Sign Out</button>
-    </div>
-  </aside>
-
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-  <main class="main">
-    <header class="topbar">
-      <button class="icon-btn mobile-only" id="menuBtn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
-      <div>
-        <div class="top-title" id="topTitle">Overview</div>
-        <div class="top-subtitle">Clothingph Store Management</div>
-      </div>
-      <div class="top-spacer"></div>
-      <div class="quick-nav">
-        <button data-go="overview">Overview</button>
-        <button data-go="orders">Orders</button>
-        <button data-go="products">Products</button>
-        <button data-go="inventory">Stock</button>
-      </div>
-      <button class="icon-btn" id="refreshBtn" title="Refresh"><i data-lucide="refresh-cw"></i></button>
-    </header>
-
-    <section class="page" id="pageContent">
-      <div class="page skeleton-page">
-        <div class="page-head">
-          <div>
-            <div class="skeleton skeleton-title"></div>
-            <div class="skeleton skeleton-subtitle"></div>
-          </div>
-          <div class="skeleton skeleton-button"></div>
-        </div>
-
-        <div class="grid stats">
-          <div class="card skeleton-stat">
-            <div class="skeleton skeleton-small"></div>
-            <div class="skeleton skeleton-number"></div>
-            <div class="skeleton skeleton-line"></div>
-          </div>
-          <div class="card skeleton-stat">
-            <div class="skeleton skeleton-small"></div>
-            <div class="skeleton skeleton-number"></div>
-            <div class="skeleton skeleton-line"></div>
-          </div>
-          <div class="card skeleton-stat">
-            <div class="skeleton skeleton-small"></div>
-            <div class="skeleton skeleton-number"></div>
-            <div class="skeleton skeleton-line"></div>
-          </div>
-          <div class="card skeleton-stat">
-            <div class="skeleton skeleton-small"></div>
-            <div class="skeleton skeleton-number"></div>
-            <div class="skeleton skeleton-line"></div>
-          </div>
-        </div>
-
-        <div class="grid two-col">
-          <div class="card">
-            <div class="skeleton skeleton-small"></div>
-            <div class="skeleton skeleton-chart"></div>
-          </div>
-          <div class="card">
-            <div class="skeleton skeleton-small"></div>
-            <div class="skeleton skeleton-chart"></div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:17px">
-          <div class="skeleton skeleton-small"></div>
-          <div class="skeleton skeleton-table"></div>
-          <div class="skeleton skeleton-table"></div>
-          <div class="skeleton skeleton-table"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-</div>
-
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 id="modalTitle">Add Product</h2>
-      <button class="close-btn" id="modalClose"><i data-lucide="x"></i></button>
-    </div>
-    <div id="modalContent"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-logo">C</div><div><strong>Clothingph</strong><small>ADMIN CONTROL PANEL</small></div></div>
+  <div class="nav-label">MAIN MENU</div>
+  <button class="nav-btn active" data-page="overview"><i data-lucide="layout-dashboard"></i> Overview</button>
+  <button class="nav-btn" data-page="orders"><i data-lucide="shopping-bag"></i> Orders</button>
+  <button class="nav-btn" data-page="products"><i data-lucide="package"></i> Products</button>
+  <button class="nav-btn" data-page="categories"><i data-lucide="layers"></i> Categories</button>
+  <div class="nav-label">INVENTORY & SALES</div>
+  <button class="nav-btn" data-page="inventory"><i data-lucide="boxes"></i> Stock Inventory</button>
+  <button class="nav-btn" data-page="reports"><i data-lucide="chart-no-axes-combined"></i> Sales Reports</button>
+  <div class="nav-label">STORE MANAGEMENT</div>
+  <button class="nav-btn" data-page="schedule"><i data-lucide="calendar-clock"></i> Store Schedule</button>
+  <button class="nav-btn" data-page="settings"><i data-lucide="settings"></i> Store Settings</button>
+  <div class="sidebar-bottom">
+    <div class="user-mini"><div class="avatar">A</div><div><strong id="adminEmail">Administrator</strong><small>Store Admin</small></div></div>
+    <button class="nav-btn" id="signOutBtn"><i data-lucide="log-out"></i> Sign Out</button>
   </div>
+</aside>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<main class="main">
+<header class="topbar">
+  <button class="icon-btn mobile-only" id="menuBtn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+  <div><div class="top-title" id="topTitle">Overview</div><div class="top-subtitle">Clothingph Store Management</div></div>
+  <div class="top-spacer"></div>
+  <div class="quick-nav"><button data-go="overview">Overview</button><button data-go="orders">Orders</button><button data-go="products">Products</button><button data-go="inventory">Stock</button></div>
+  <button class="icon-btn" id="refreshBtn" title="Refresh"><i data-lucide="refresh-cw"></i></button>
+</header>
+<section class="page" id="pageContent">
+  <div class="page skeleton-page">
+    <div class="page-head"><div><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-subtitle"></div></div><div class="skeleton skeleton-button"></div></div>
+    <div class="grid stats">
+      <div class="card skeleton-stat"><div class="skeleton skeleton-small"></div><div class="skeleton skeleton-number"></div><div class="skeleton skeleton-line"></div></div>
+      <div class="card skeleton-stat"><div class="skeleton skeleton-small"></div><div class="skeleton skeleton-number"></div><div class="skeleton skeleton-line"></div></div>
+      <div class="card skeleton-stat"><div class="skeleton skeleton-small"></div><div class="skeleton skeleton-number"></div><div class="skeleton skeleton-line"></div></div>
+      <div class="card skeleton-stat"><div class="skeleton skeleton-small"></div><div class="skeleton skeleton-number"></div><div class="skeleton skeleton-line"></div></div>
+    </div>
+    <div class="grid two-col"><div class="card"><div class="skeleton skeleton-small"></div><div class="skeleton skeleton-chart"></div></div><div class="card"><div class="skeleton skeleton-small"></div><div class="skeleton skeleton-chart"></div></div></div>
+    <div class="card" style="margin-top:17px"><div class="skeleton skeleton-small"></div><div class="skeleton skeleton-table"></div><div class="skeleton skeleton-table"></div><div class="skeleton skeleton-table"></div></div>
+  </div>
+</section>
+</main>
 </div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Add Product</h2><button class="close-btn" id="modalClose"><i data-lucide="x"></i></button></div><div id="modalContent"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
-/* SUPABASE CONFIGURATION */
-const SUPABASE_URL = "https://jhxfniwxgetqemwrejcs.supabase.co";
-const SUPABASE_KEY = "sb_publishable_78_FzN0cwoJewQRSTB5DNQ_QGYyE3sP";
+const SUPABASE_URL="https://jhxfniwxgetqemwrejcs.supabase.co";
+const SUPABASE_KEY="sb_publishable_78_FzN0cwoJewQRSTB5DNQ_QGYyE3sP";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-let currentUser = null;
-let currentPage = "overview";
-let products = [];
-let categories = [];
-let orders = [];
-let orderItems = [];
-let storeSettings = null;
-let salesChart = null;
-let statusChart = null;
-let reportChart = null;
-let inventoryTab = "all";
-let orderTab = "all";
-let productSearch = "";
-let inventorySearch = "";
-let realtimeChannels = [];
-let selectedImageFile = null;
-
-const LOW_STOCK_LIMIT = 5;
-const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
-
-const defaultSchedule = {
-  Monday:{enabled:true,start:"09:00",end:"18:00"},
-  Tuesday:{enabled:true,start:"09:00",end:"18:00"},
-  Wednesday:{enabled:true,start:"09:00",end:"18:00"},
-  Thursday:{enabled:true,start:"09:00",end:"18:00"},
-  Friday:{enabled:true,start:"09:00",end:"18:00"},
-  Saturday:{enabled:true,start:"09:00",end:"18:00"},
-  Sunday:{enabled:false,start:"09:00",end:"18:00"}
+let currentUser=null,currentPage="overview",products=[],categories=[],orders=[],orderItems=[],storeSettings=null;
+let salesChart=null,statusChart=null,reportChart=null,inventoryTab="all",orderTab="all",productSearch="",inventorySearch="",realtimeChannels=[],selectedImageFile=null;
+const LOW_STOCK_LIMIT=5;
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const defaultSchedule={
+ Monday:{enabled:true,start:"09:00",end:"18:00"},Tuesday:{enabled:true,start:"09:00",end:"18:00"},
+ Wednesday:{enabled:true,start:"09:00",end:"18:00"},Thursday:{enabled:true,start:"09:00",end:"18:00"},
+ Friday:{enabled:true,start:"09:00",end:"18:00"},Saturday:{enabled:true,start:"09:00",end:"18:00"},
+ Sunday:{enabled:false,start:"09:00",end:"18:00"}
 };
+const $=id=>document.getElementById(id);
+const money=v=>"₱"+Number(v||0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
+const dateText=v=>v?new Date(v).toLocaleDateString("en-PH",{year:"numeric",month:"short",day:"numeric"}):"—";
+const dateTimeText=v=>v?new Date(v).toLocaleString("en-PH",{dateStyle:"medium",timeStyle:"short"}):"—";
+const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slugify=v=>String(v||"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
-const $ = id => document.getElementById(id);
-const money = value => "₱" + Number(value || 0).toLocaleString("en-PH",{minimumFractionDigits:2,maximumFractionDigits:2});
-const dateText = value => value ? new Date(value).toLocaleDateString("en-PH",{year:"numeric",month:"short",day:"numeric"}) : "—";
-const dateTimeText = value => value ? new Date(value).toLocaleString("en-PH",{dateStyle:"medium",timeStyle:"short"}) : "—";
-const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const slugify = value => String(value||"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-
-function toast(message){
-  $("toast").textContent=message;
-  $("toast").style.display="block";
-  clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>$("toast").style.display="none",3000);
-}
+function toast(message){$("toast").textContent=message;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",3000)}
 function icon(name){return `<i data-lucide="${name}"></i>`}
-function refreshIcons(){if(window.lucide)lucide.createIcons();}
-
-function statusBadge(status){
-  const s=String(status||"pending").toLowerCase();
-  let cls="orange";
-  if(["confirmed","processing","shipped","delivered","completed"].includes(s))cls="green";
-  if(["cancelled","refunded"].includes(s))cls="red";
-  return `<span class="badge ${cls}">${escapeHTML(s.toUpperCase())}</span>`;
-}
-function stockBadge(qty){
-  qty=Number(qty||0);
-  if(qty<=0)return '<span class="badge red">OUT OF STOCK</span>';
-  if(qty<=LOW_STOCK_LIMIT)return '<span class="badge orange">LOW STOCK</span>';
-  return '<span class="badge green">HEALTHY</span>';
-}
-function closeDrawer(){
-  $("sidebar").classList.remove("open");
-  $("drawerBackdrop").classList.remove("show");
-}
+function refreshIcons(){if(window.lucide)lucide.createIcons()}
+function statusBadge(status){const s=String(status||"pending").toLowerCase();let cls="orange";if(["confirmed","processing","shipped","delivered","completed"].includes(s))cls="green";if(["cancelled","refunded"].includes(s))cls="red";return `<span class="badge ${cls}">${escapeHTML(s.toUpperCase())}</span>`}
+function stockBadge(qty){qty=Number(qty||0);if(qty<=0)return '<span class="badge red">OUT OF STOCK</span>';if(qty<=LOW_STOCK_LIMIT)return '<span class="badge orange">LOW STOCK</span>';return '<span class="badge green">HEALTHY</span>'}
+function closeDrawer(){$("sidebar").classList.remove("open");$("drawerBackdrop").classList.remove("show")}
 function navigate(page){
-  currentPage=page;
-  closeDrawer();
-  document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  const titles={overview:"Overview",orders:"Orders",products:"Products",categories:"Categories",inventory:"Stock Inventory",reports:"Sales Reports",schedule:"Store Schedule",settings:"Store Settings"};
-  $("topTitle").textContent=titles[page]||"Dashboard";
-  renderPage();
+ currentPage=page;closeDrawer();
+ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const titles={overview:"Overview",orders:"Orders",products:"Products",categories:"Categories",inventory:"Stock Inventory",reports:"Sales Reports",schedule:"Store Schedule",settings:"Store Settings"};
+ $("topTitle").textContent=titles[page]||"Dashboard";renderPage();
 }
-$("menuBtn").addEventListener("click",()=>{
-  $("sidebar").classList.add("open");
-  $("drawerBackdrop").classList.add("show");
-});
+$("menuBtn").addEventListener("click",()=>{$("sidebar").classList.add("open");$("drawerBackdrop").classList.add("show")});
 $("drawerBackdrop").addEventListener("click",closeDrawer);
 document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
-$("refreshBtn").addEventListener("click",async()=>{
-  await loadAll();
-  renderPage();
-  toast("Dashboard refreshed");
-});
+$("refreshBtn").addEventListener("click",async()=>{await loadAll();renderPage();toast("Dashboard refreshed")});
 $("modalClose").addEventListener("click",closeModal);
-$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
-$("signOutBtn").addEventListener("click",async()=>{
-  await db.auth.signOut();
-  location.href="login.html";
-});
+$("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal()});
+$("signOutBtn").addEventListener("click",async()=>{await db.auth.signOut();location.href="login.html"});
 
-function openModal(title,html){
-  $("modalTitle").textContent=title;
-  $("modalContent").innerHTML=html;
-  $("modalBackdrop").style.display="flex";
-  refreshIcons();
-}
-function closeModal(){
-  $("modalBackdrop").style.display="none";
-  $("modalContent").innerHTML="";
-  selectedImageFile=null;
-}
+function openModal(title,html){$("modalTitle").textContent=title;$("modalContent").innerHTML=html;$("modalBackdrop").style.display="flex";refreshIcons()}
+function closeModal(){$("modalBackdrop").style.display="none";$("modalContent").innerHTML="";selectedImageFile=null}
 
 /* AUTHENTICATION */
 async function checkAdmin(){
-  const {data:{session},error}=await db.auth.getSession();
-  if(error||!session){
-    location.href="login.html";
-    return false;
-  }
-  currentUser=session.user;
-  $("adminEmail").textContent=currentUser.email||"Administrator";
-
-  const {data:profile,error:profileError}=await db
-    .from("profiles")
-    .select("role,full_name")
-    .eq("id",currentUser.id)
-    .maybeSingle();
-
-  if(profileError||!profile||profile.role!=="admin"){
-    await db.auth.signOut();
-    alert("Admin access only.");
-    location.href="login.html";
-    return false;
-  }
-  if(profile.full_name)$("adminEmail").textContent=profile.full_name;
-  return true;
+ const {data:{session},error}=await db.auth.getSession();
+ if(error||!session){location.href="login.html";return false}
+ currentUser=session.user;$("adminEmail").textContent=currentUser.email||"Administrator";
+ const {data:profile,error:profileError}=await db.from("profiles").select("role,full_name").eq("id",currentUser.id).maybeSingle();
+ if(profileError||!profile||profile.role!=="admin"){await db.auth.signOut();alert("Admin access only.");location.href="login.html";return false}
+ if(profile.full_name)$("adminEmail").textContent=profile.full_name;
+ return true;
 }
 
 /* LOAD DATA */
 async function loadAll(){
-  const results=await Promise.all([
-    db.from("products").select("*,categories(name)").order("created_at",{ascending:false}),
-    db.from("categories").select("*").order("sort_order",{ascending:true}),
-    db.from("orders").select("*").order("created_at",{ascending:false}),
-    db.from("order_items").select("*"),
-    db.from("store_settings").select("*").order("updated_at",{ascending:false}).limit(1)
-  ]);
-
-  if(results[0].error)console.error("Products:",results[0].error);
-  if(results[1].error)console.error("Categories:",results[1].error);
-  if(results[2].error)console.error("Orders:",results[2].error);
-  if(results[3].error)console.error("Order items:",results[3].error);
-  if(results[4].error)console.error("Store settings:",results[4].error);
-
-  products=results[0].data||[];
-  categories=results[1].data||[];
-  orders=results[2].data||[];
-  orderItems=results[3].data||[];
-  storeSettings=results[4].data?.[0]||null;
-
-  if(products.length){
-    const ids=products.map(p=>p.id);
-    const {data:images,error}=await db.from("product_images")
-      .select("id,product_id,image_url,sort_order")
-      .in("product_id",ids)
-      .order("sort_order",{ascending:true});
-    if(!error){
-      products=products.map(p=>({
-        ...p,
-        image_url:images?.find(i=>i.product_id===p.id)?.image_url||p.image_url||""
-      }));
-    }
-  }
+ const results=await Promise.all([
+  db.from("products").select("*,categories(name)").order("created_at",{ascending:false}),
+  db.from("categories").select("*").order("sort_order",{ascending:true}),
+  db.from("orders").select("*").order("created_at",{ascending:false}),
+  db.from("order_items").select("*"),
+  db.from("store_settings").select("*").order("updated_at",{ascending:false}).limit(1)
+ ]);
+ results.forEach((r,i)=>{if(r.error)console.error("Load error",i,r.error)});
+ products=results[0].data||[];categories=results[1].data||[];orders=results[2].data||[];orderItems=results[3].data||[];storeSettings=results[4].data?.[0]||null;
+ if(products.length){
+  const ids=products.map(p=>p.id);
+  const {data:images,error}=await db.from("product_images").select("id,product_id,image_url,sort_order").in("product_id",ids).order("sort_order",{ascending:true});
+  if(!error)products=products.map(p=>({...p,image_url:images?.find(i=>i.product_id===p.id)?.image_url||p.image_url||""}));
+ }
 }
-
 function setupRealtime(){
-  realtimeChannels.forEach(c=>db.removeChannel(c));
-  realtimeChannels=[];
-  ["products","categories","orders","order_items"].forEach(table=>{
-    const channel=db.channel("clothingph-"+table+"-"+Date.now()+"-"+Math.random())
-      .on("postgres_changes",{event:"*",schema:"public",table},async()=>{
-        await loadAll();
-        renderPage();
-      }).subscribe();
-    realtimeChannels.push(channel);
-  });
+ realtimeChannels.forEach(c=>db.removeChannel(c));realtimeChannels=[];
+ ["products","categories","orders","order_items","store_settings"].forEach(table=>{
+  const channel=db.channel("clothingph-"+table+"-"+Date.now()+"-"+Math.random())
+   .on("postgres_changes",{event:"*",schema:"public",table},async()=>{await loadAll();renderPage()}).subscribe();
+  realtimeChannels.push(channel);
+ });
 }
 
 /* PAGE RENDERER */
 function renderPage(){
-  const pages={
-    overview:renderOverview,
-    products:renderProducts,
-    categories:renderCategories,
-    orders:renderOrders,
-    inventory:renderInventory,
-    reports:renderReports,
-    schedule:renderSchedule,
-    settings:renderSettings
-  };
-  (pages[currentPage]||renderOverview)();
-  refreshIcons();
+ const pages={overview:renderOverview,products:renderProducts,categories:renderCategories,orders:renderOrders,inventory:renderInventory,reports:renderReports,schedule:renderSchedule,settings:renderSettings};
+ (pages[currentPage]||renderOverview)();refreshIcons();
 }
-
 function renderOverview(){
-  const today=new Date();
-  const start=new Date(today.getFullYear(),today.getMonth(),today.getDate()).toISOString();
-  const todayOrders=orders.filter(o=>new Date(o.created_at||o.placed_at)>=new Date(start));
-  const sales=todayOrders.filter(o=>!["cancelled","refunded"].includes(o.status)).reduce((s,o)=>s+Number(o.total_amount||0),0);
-  const low=products.filter(p=>Number(p.stock_quantity||0)<=LOW_STOCK_LIMIT).length;
-  const active=products.filter(p=>p.is_active).length;
-
-  $("pageContent").innerHTML=`
-    <div class="page-head">
-      <div><h1>Good day, ${escapeHTML($("adminEmail").textContent)} 👋</h1><p>Here's what's happening in your store today.</p></div>
-      <button class="btn btn-primary" onclick="navigate('products')">${icon("plus")} Add Product</button>
-    </div>
-    <div class="grid stats">
-      <div class="card"><div class="stat-top"><span class="stat-label">TODAY'S SALES</span><span class="stat-icon">${icon("wallet")}</span></div><div class="stat-value">${money(sales)}</div><div class="stat-note">${todayOrders.length} orders today</div></div>
-      <div class="card"><div class="stat-top"><span class="stat-label">TOTAL ORDERS</span><span class="stat-icon">${icon("shopping-bag")}</span></div><div class="stat-value">${orders.length}</div><div class="stat-note">All recorded orders</div></div>
-      <div class="card"><div class="stat-top"><span class="stat-label">ACTIVE PRODUCTS</span><span class="stat-icon">${icon("package")}</span></div><div class="stat-value">${active}</div><div class="stat-note">${products.length} total products</div></div>
-      <div class="card"><div class="stat-top"><span class="stat-label">LOW / OUT OF STOCK</span><span class="stat-icon">${icon("alert-triangle")}</span></div><div class="stat-value">${low}</div><div class="stat-note">Needs inventory attention</div></div>
-    </div>
-    <div class="grid two-col">
-      <div class="card"><h3 class="card-title">Sales Overview · Last 7 Days</h3><div class="chart-wrap"><canvas id="salesChart"></canvas></div></div>
-      <div class="card"><h3 class="card-title">Order Status</h3><div class="chart-wrap"><canvas id="statusChart"></canvas></div></div>
-    </div>
-    <div class="card table-card" style="margin-top:17px">
-      <div class="table-head"><h3>Recent Orders</h3><button class="btn btn-light" onclick="navigate('orders')">View All</button></div>
-      <div class="table-wrap">${ordersTable(orders.slice(0,6),false)}</div>
-    </div>`;
-
-  drawOverviewCharts();
+ const today=new Date(),start=new Date(today.getFullYear(),today.getMonth(),today.getDate()).toISOString();
+ const todayOrders=orders.filter(o=>new Date(o.created_at||o.placed_at)>=new Date(start));
+ const sales=todayOrders.filter(o=>!["cancelled","refunded"].includes(o.status)).reduce((s,o)=>s+Number(o.total_amount||0),0);
+ const low=products.filter(p=>Number(p.stock_quantity||0)<=LOW_STOCK_LIMIT).length;
+ const active=products.filter(p=>p.is_active).length;
+ $("pageContent").innerHTML=`
+ <div class="page-head"><div><h1>Good day, ${escapeHTML($("adminEmail").textContent)} 👋</h1><p>Here's what's happening in your store today.</p></div><button class="btn btn-primary" onclick="navigate('products')">${icon("plus")} Add Product</button></div>
+ <div class="grid stats">
+ <div class="card"><div class="stat-top"><span class="stat-label">TODAY'S SALES</span><span class="stat-icon">${icon("wallet")}</span></div><div class="stat-value">${money(sales)}</div><div class="stat-note">${todayOrders.length} orders today</div></div>
+ <div class="card"><div class="stat-top"><span class="stat-label">TOTAL ORDERS</span><span class="stat-icon">${icon("shopping-bag")}</span></div><div class="stat-value">${orders.length}</div><div class="stat-note">All recorded orders</div></div>
+ <div class="card"><div class="stat-top"><span class="stat-label">ACTIVE PRODUCTS</span><span class="stat-icon">${icon("package")}</span></div><div class="stat-value">${active}</div><div class="stat-note">${products.length} total products</div></div>
+ <div class="card"><div class="stat-top"><span class="stat-label">LOW / OUT OF STOCK</span><span class="stat-icon">${icon("alert-triangle")}</span></div><div class="stat-value">${low}</div><div class="stat-note">Needs inventory attention</div></div></div>
+ <div class="grid two-col"><div class="card"><h3 class="card-title">Sales Overview · Last 7 Days</h3><div class="chart-wrap"><canvas id="salesChart"></canvas></div></div><div class="card"><h3 class="card-title">Order Status</h3><div class="chart-wrap"><canvas id="statusChart"></canvas></div></div></div>
+ <div class="card table-card" style="margin-top:17px"><div class="table-head"><h3>Recent Orders</h3><button class="btn btn-light" onclick="navigate('orders')">View All</button></div><div class="table-wrap">${ordersTable(orders.slice(0,6),false)}</div></div>`;
+ drawOverviewCharts();
 }
-
 function drawOverviewCharts(){
-  if(salesChart)salesChart.destroy();
-  if(statusChart)statusChart.destroy();
-  const labels=[],values=[];
-  for(let i=6;i>=0;i--){
-    const d=new Date();d.setDate(d.getDate()-i);
-    labels.push(d.toLocaleDateString("en-PH",{month:"short",day:"numeric"}));
-    const key=d.toDateString();
-    values.push(orders.filter(o=>new Date(o.created_at||o.placed_at).toDateString()===key&&!["cancelled","refunded"].includes(o.status)).reduce((s,o)=>s+Number(o.total_amount||0),0));
-  }
-  salesChart=new Chart($("salesChart"),{
-    type:"line",
-    data:{labels,datasets:[{label:"Sales",data:values,borderColor:"#7953a6",backgroundColor:"rgba(121,83,166,.12)",fill:true,tension:.4,pointRadius:3}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{font:{size:10}}},x:{ticks:{font:{size:10}}}}}
-  });
-  const statusNames=["pending","confirmed","processing","shipped","delivered","cancelled","refunded"];
-  statusChart=new Chart($("statusChart"),{
-    type:"doughnut",
-    data:{labels:statusNames,datasets:[{data:statusNames.map(s=>orders.filter(o=>o.status===s).length),backgroundColor:["#dfa14d","#5b9e83","#8b68b3","#5a91b7","#2caa70","#d65c5c","#999"]}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{font:{size:10},boxWidth:10}}}}
-  });
+ if(salesChart)salesChart.destroy();if(statusChart)statusChart.destroy();
+ const labels=[],values=[];
+ for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);labels.push(d.toLocaleDateString("en-PH",{month:"short",day:"numeric"}));values.push(orders.filter(o=>new Date(o.created_at||o.placed_at).toDateString()===d.toDateString()&&!["cancelled","refunded"].includes(o.status)).reduce((s,o)=>s+Number(o.total_amount||0),0))}
+ salesChart=new Chart($("salesChart"),{type:"line",data:{labels,datasets:[{label:"Sales",data:values,borderColor:"#7953a6",backgroundColor:"rgba(121,83,166,.12)",fill:true,tension:.4,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{font:{size:10}}},x:{ticks:{font:{size:10}}}}}});
+ const names=["pending","confirmed","processing","shipped","delivered","cancelled","refunded"];
+ statusChart=new Chart($("statusChart"),{type:"doughnut",data:{labels:names,datasets:[{data:names.map(s=>orders.filter(o=>o.status===s).length),backgroundColor:["#dfa14d","#5b9e83","#8b68b3","#5a91b7","#2caa70","#d65c5c","#999"]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{font:{size:10},boxWidth:10}}}}});
 }
 
 /* PRODUCTS */
 function renderProducts(){
-  $("pageContent").innerHTML=`
-    <div class="page-head"><div><h1>Products</h1><p>Add, edit and manage your store products.</p></div><button class="btn btn-primary" onclick="openProductModal()">${icon("plus")} Add Product</button></div>
-    <div class="card table-card">
-      <div class="table-head"><h3>All Products (${products.length})</h3><div class="toolbar"><input class="search" id="productSearch" placeholder="Search products..." value="${escapeHTML(productSearch)}"><select id="productFilter" style="width:130px"><option value="all">All Products</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div></div>
-      <div class="table-wrap" id="productsTable">${productsTable(products)}</div>
-    </div>`;
-  $("productSearch").addEventListener("input",e=>{productSearch=e.target.value;filterProducts();});
-  $("productFilter").addEventListener("change",filterProducts);
+ $("pageContent").innerHTML=`<div class="page-head"><div><h1>Products</h1><p>Add, edit and manage your store products.</p></div><button class="btn btn-primary" onclick="openProductModal()">${icon("plus")} Add Product</button></div>
+ <div class="card table-card"><div class="table-head"><h3>All Products (${products.length})</h3><div class="toolbar"><input class="search" id="productSearch" placeholder="Search products..." value="${escapeHTML(productSearch)}"><select id="productFilter" style="width:130px"><option value="all">All Products</option><option value="active">Active</option><option value="inactive">Inactive</option></select></div></div><div class="table-wrap" id="productsTable">${productsTable(products)}</div></div>`;
+ $("productSearch").addEventListener("input",e=>{productSearch=e.target.value;filterProducts()});$("productFilter").addEventListener("change",filterProducts);
 }
 function productsTable(list){
-  if(!list.length)return '<div class="empty">No products found.</div>';
-  return `<table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-  ${list.map(p=>`<tr>
-    <td><div class="product-cell"><img class="product-img" src="${escapeHTML(p.image_url||"https://placehold.co/80x80?text=Item")}" onerror="this.src='https://placehold.co/80x80?text=Item'"><div><strong>${escapeHTML(p.name)}</strong><div class="muted">${escapeHTML(p.sku||"No SKU")}</div></div></div></td>
-    <td>${escapeHTML(p.categories?.name||"Uncategorized")}</td>
-    <td><strong>${money(p.price)}</strong></td>
-    <td>${Number(p.stock_quantity||0)}</td>
-    <td>${p.is_active?'<span class="badge green">ACTIVE</span>':'<span class="badge red">INACTIVE</span>'}</td>
-    <td><div class="actions"><button class="small-btn" title="Edit" onclick="openProductModal('${p.id}')">${icon("pencil")}</button><button class="small-btn" title="Delete" onclick="deleteProduct('${p.id}')">${icon("trash-2")}</button></div></td>
-  </tr>`).join("")}</tbody></table>`;
+ if(!list.length)return '<div class="empty">No products found.</div>';
+ return `<table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody>${list.map(p=>`<tr>
+ <td><div class="product-cell"><img class="product-img" src="${escapeHTML(p.image_url||"https://placehold.co/80x80?text=Item")}" onerror="this.src='https://placehold.co/80x80?text=Item'"><div><strong>${escapeHTML(p.name)}</strong><div class="muted">${escapeHTML(p.sku||"No SKU")}</div></div></div></td>
+ <td>${escapeHTML(p.categories?.name||"Uncategorized")}</td><td><strong>${money(p.price)}</strong></td><td>${Number(p.stock_quantity||0)}</td>
+ <td>${p.is_active?'<span class="badge green">ACTIVE</span>':'<span class="badge red">INACTIVE</span>'}</td>
+ <td><div class="actions"><button class="small-btn" title="Edit" onclick="openProductModal('${p.id}')">${icon("pencil")}</button><button class="small-btn" title="Delete" onclick="deleteProduct('${p.id}')">${icon("trash-2")}</button></div></td></tr>`).join("")}</tbody></table>`;
 }
 function filterProducts(){
-  const q=productSearch.toLowerCase();
-  const filter=$("productFilter").value;
-  const list=products.filter(p=>(p.name||"").toLowerCase().includes(q)||(p.sku||"").toLowerCase().includes(q))
-    .filter(p=>filter==="all"||(filter==="active"?p.is_active:!p.is_active));
-  $("productsTable").innerHTML=productsTable(list);refreshIcons();
+ const q=productSearch.toLowerCase(),filter=$("productFilter").value;
+ const list=products.filter(p=>(p.name||"").toLowerCase().includes(q)||(p.sku||"").toLowerCase().includes(q)).filter(p=>filter==="all"||(filter==="active"?p.is_active:!p.is_active));
+ $("productsTable").innerHTML=productsTable(list);refreshIcons();
 }
 function openProductModal(id=null){
-  const p=id?products.find(x=>x.id===id):null;
-  selectedImageFile=null;
-  openModal(p?"Edit Product":"Add Product",`
-    <form id="productForm">
-      <div class="form-grid">
-        <div class="field full"><label>Product Name *</label><input name="name" required value="${escapeHTML(p?.name||"")}" placeholder="e.g. Classic T-Shirt"></div>
-        <div class="field"><label>Price (₱) *</label><input name="price" type="number" min="0" step=".01" required value="${p?.price??""}"></div>
-        <div class="field"><label>Compare At Price (₱)</label><input name="compare_at_price" type="number" min="0" step=".01" value="${p?.compare_at_price??""}"></div>
-        <div class="field"><label>Category</label><select name="category_id"><option value="">Uncategorized</option>${categories.map(c=>`<option value="${c.id}" ${p?.category_id===c.id?"selected":""}>${escapeHTML(c.name)}</option>`).join("")}</select></div>
-        <div class="field"><label>SKU</label><input name="sku" value="${escapeHTML(p?.sku||"")}"></div>
-        <div class="field"><label>Stock Quantity</label><input name="stock_quantity" type="number" min="0" value="${p?.stock_quantity??0}"></div>
-        <div class="field"><label>Product Slug</label><input name="slug" value="${escapeHTML(p?.slug||"")}" placeholder="auto-generated if blank"></div>
-        <div class="field full"><label>Description</label><textarea name="description">${escapeHTML(p?.description||"")}</textarea></div>
-        <div class="field full"><label>Product Photo</label><input type="file" id="pImageFile" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG or WebP · Maximum 5MB</small><img id="pImagePreview" class="preview" src="${escapeHTML(p?.image_url||"https://placehold.co/100x100?text=Photo")}" onerror="this.src='https://placehold.co/100x100?text=Photo'"></div>
-        <div class="field"><label><input type="checkbox" name="is_active" style="width:auto" ${p?.is_active!==false?"checked":""}> Active product</label></div>
-        <div class="field"><label><input type="checkbox" name="is_featured" style="width:auto" ${p?.is_featured?"checked":""}> Featured product</label></div>
-      </div>
-      <div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="submit">${p?"Save Changes":"Add Product"}</button></div>
-    </form>`);
-  $("pImageFile").addEventListener("change",e=>{
-    const file=e.target.files[0];
-    if(!file)return;
-    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){toast("Please select a JPG, PNG or WebP image.");e.target.value="";return;}
-    if(file.size>5*1024*1024){toast("Image must be 5MB or smaller.");e.target.value="";return;}
-    selectedImageFile=file;
-    $("pImagePreview").src=URL.createObjectURL(file);
-  });
-  $("productForm").addEventListener("submit",async e=>{
-    e.preventDefault();
-    const fd=new FormData(e.target);
-    const name=fd.get("name").trim();
-    const payload={
-      name,
-      slug:fd.get("slug").trim()||slugify(name),
-      price:Number(fd.get("price")),
-      compare_at_price:fd.get("compare_at_price")?Number(fd.get("compare_at_price")):null,
-      category_id:fd.get("category_id")||null,
-      sku:fd.get("sku").trim()||null,
-      stock_quantity:Math.max(0,Number(fd.get("stock_quantity")||0)),
-      description:fd.get("description").trim()||null,
-      is_active:fd.get("is_active")==="on",
-      is_featured:fd.get("is_featured")==="on",
-      updated_at:new Date().toISOString()
-    };
-    const submit=e.target.querySelector('[type="submit"]');
-    submit.disabled=true;submit.textContent="Saving...";
-    try{
-      let productId=id;
-      if(id){
-        const {error}=await db.from("products").update(payload).eq("id",id);
-        if(error)throw error;
-      }else{
-        const {data,error}=await db.from("products").insert(payload).select("id").single();
-        if(error)throw error;
-        productId=data.id;
-      }
-
-      if(selectedImageFile){
-        const ext=selectedImageFile.name.split(".").pop().toLowerCase();
-        const path=`${productId}/${Date.now()}.${ext}`;
-        const {error:uploadError}=await db.storage.from("product-images").upload(path,selectedImageFile,{
-          cacheControl:"3600",upsert:false,contentType:selectedImageFile.type
-        });
-        if(uploadError)throw uploadError;
-        const {data:publicData}=db.storage.from("product-images").getPublicUrl(path);
-        const {error:imageError}=await db.from("product_images").insert({
-          product_id:productId,image_url:publicData.publicUrl,alt_text:name,sort_order:0
-        });
-        if(imageError)throw imageError;
-      }
-      closeModal();await loadAll();renderPage();toast(id?"Product updated!":"Product added!");
-    }catch(err){
-      console.error(err);toast("Could not save product: "+(err.message||"Please check your settings."));
-      submit.disabled=false;submit.textContent="Try Again";
-    }
-  });
+ const p=id?products.find(x=>x.id===id):null;selectedImageFile=null;
+ openModal(p?"Edit Product":"Add Product",`
+ <form id="productForm"><div class="form-grid">
+ <div class="field full"><label>Product Name *</label><input name="name" required value="${escapeHTML(p?.name||"")}" placeholder="e.g. Classic T-Shirt"></div>
+ <div class="field"><label>Price (₱) *</label><input name="price" type="number" min="0" step=".01" required value="${p?.price??""}"></div>
+ <div class="field"><label>Compare At Price (₱)</label><input name="compare_at_price" type="number" min="0" step=".01" value="${p?.compare_at_price??""}"></div>
+ <div class="field"><label>Category</label><select name="category_id"><option value="">Uncategorized</option>${categories.map(c=>`<option value="${c.id}" ${p?.category_id===c.id?"selected":""}>${escapeHTML(c.name)}</option>`).join("")}</select></div>
+ <div class="field"><label>SKU</label><input name="sku" value="${escapeHTML(p?.sku||"")}"></div>
+ <div class="field"><label>Stock Quantity</label><input name="stock_quantity" type="number" min="0" value="${p?.stock_quantity??0}"></div>
+ <div class="field"><label>Product Slug</label><input name="slug" value="${escapeHTML(p?.slug||"")}" placeholder="auto-generated if blank"></div>
+ <div class="field full"><label>Description</label><textarea name="description">${escapeHTML(p?.description||"")}</textarea></div>
+ <div class="field full"><label>Product Photo</label><input type="file" id="pImageFile" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG or WebP · Maximum 5MB</small><img id="pImagePreview" class="preview" src="${escapeHTML(p?.image_url||"https://placehold.co/100x100?text=Photo")}" onerror="this.src='https://placehold.co/100x100?text=Photo'"></div>
+ <div class="field"><label><input type="checkbox" name="is_active" style="width:auto" ${p?.is_active!==false?"checked":""}> Active product</label></div>
+ <div class="field"><label><input type="checkbox" name="is_featured" style="width:auto" ${p?.is_featured?"checked":""}> Featured product</label></div>
+ </div><div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="submit">${p?"Save Changes":"Add Product"}</button></div></form>`);
+ $("pImageFile").addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){toast("Please select a JPG, PNG or WebP image.");e.target.value="";return}
+  if(file.size>5*1024*1024){toast("Image must be 5MB or smaller.");e.target.value="";return}
+  selectedImageFile=file;$("pImagePreview").src=URL.createObjectURL(file);
+ });
+ $("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();const fd=new FormData(e.target),name=fd.get("name").trim();
+  const payload={name,slug:fd.get("slug").trim()||slugify(name),price:Number(fd.get("price")),compare_at_price:fd.get("compare_at_price")?Number(fd.get("compare_at_price")):null,category_id:fd.get("category_id")||null,sku:fd.get("sku").trim()||null,stock_quantity:Math.max(0,Number(fd.get("stock_quantity")||0)),description:fd.get("description").trim()||null,is_active:fd.get("is_active")==="on",is_featured:fd.get("is_featured")==="on",updated_at:new Date().toISOString()};
+  const submit=e.target.querySelector('[type="submit"]');submit.disabled=true;submit.textContent="Saving...";
+  try{
+   let productId=id;
+   if(id){const {error}=await db.from("products").update(payload).eq("id",id);if(error)throw error}
+   else{const {data,error}=await db.from("products").insert(payload).select("id").single();if(error)throw error;productId=data.id}
+   if(selectedImageFile){
+    const ext=selectedImageFile.name.split(".").pop().toLowerCase(),path=`${productId}/${Date.now()}.${ext}`;
+    const {error:uploadError}=await db.storage.from("product-images").upload(path,selectedImageFile,{cacheControl:"3600",upsert:false,contentType:selectedImageFile.type});if(uploadError)throw uploadError;
+    const {data:publicData}=db.storage.from("product-images").getPublicUrl(path);
+    const {error:imageError}=await db.from("product_images").insert({product_id:productId,image_url:publicData.publicUrl,alt_text:name,sort_order:0});if(imageError)throw imageError;
+   }
+   closeModal();await loadAll();renderPage();toast(id?"Product updated!":"Product added!");
+  }catch(err){console.error(err);toast("Could not save product: "+(err.message||"Please check your settings."));submit.disabled=false;submit.textContent="Try Again"}
+ });
 }
 async function deleteProduct(id){
-  const p=products.find(x=>x.id===id);
-  if(!confirm(`Delete "${p?.name||"this product"}"? This cannot be undone.`))return;
-  const {error}=await db.from("products").delete().eq("id",id);
-  if(error){toast("Delete failed: "+error.message);return;}
-  await loadAll();renderPage();toast("Product deleted.");
+ const p=products.find(x=>x.id===id);if(!confirm(`Delete "${p?.name||"this product"}"? This cannot be undone.`))return;
+ const {error}=await db.from("products").delete().eq("id",id);if(error){toast("Delete failed: "+error.message);return}
+ await loadAll();renderPage();toast("Product deleted.");
 }
 
 /* CATEGORIES */
 function renderCategories(){
-  $("pageContent").innerHTML=`
-    <div class="page-head"><div><h1>Categories</h1><p>Organize your products by category.</p></div><button class="btn btn-primary" onclick="openCategoryModal()">${icon("plus")} Add Category</button></div>
-    <div class="card table-card"><div class="table-head"><h3>All Categories (${categories.length})</h3></div><div class="table-wrap">
-    ${categories.length?`<table><thead><tr><th>Category</th><th>Slug</th><th>Products</th><th>Status</th><th>Actions</th></tr></thead><tbody>${categories.map(c=>`<tr><td><strong>${escapeHTML(c.name)}</strong><div class="muted">${escapeHTML(c.description||"")}</div></td><td>${escapeHTML(c.slug||"")}</td><td>${products.filter(p=>p.category_id===c.id).length}</td><td>${c.is_active?'<span class="badge green">ACTIVE</span>':'<span class="badge red">INACTIVE</span>'}</td><td><div class="actions"><button class="small-btn" onclick="openCategoryModal('${c.id}')">${icon("pencil")}</button><button class="small-btn" onclick="deleteCategory('${c.id}')">${icon("trash-2")}</button></div></td></tr>`).join("")}</tbody></table>`:'<div class="empty">No categories yet.</div>'}
-    </div></div>`;
+ $("pageContent").innerHTML=`<div class="page-head"><div><h1>Categories</h1><p>Organize your products by category.</p></div><button class="btn btn-primary" onclick="openCategoryModal()">${icon("plus")} Add Category</button></div>
+ <div class="card table-card"><div class="table-head"><h3>All Categories (${categories.length})</h3></div><div class="table-wrap">
+ ${categories.length?`<table><thead><tr><th>Category</th><th>Slug</th><th>Products</th><th>Status</th><th>Actions</th></tr></thead><tbody>${categories.map(c=>`<tr><td><strong>${escapeHTML(c.name)}</strong><div class="muted">${escapeHTML(c.description||"")}</div></td><td>${escapeHTML(c.slug||"")}</td><td>${products.filter(p=>p.category_id===c.id).length}</td><td>${c.is_active?'<span class="badge green">ACTIVE</span>':'<span class="badge red">INACTIVE</span>'}</td><td><div class="actions"><button class="small-btn" onclick="openCategoryModal('${c.id}')">${icon("pencil")}</button><button class="small-btn" onclick="deleteCategory('${c.id}')">${icon("trash-2")}</button></div></td></tr>`).join("")}</tbody></table>`:'<div class="empty">No categories yet.</div>'}</div></div>`;
 }
 function openCategoryModal(id=null){
-  const c=id?categories.find(x=>x.id===id):null;
-  openModal(c?"Edit Category":"Add Category",`
-    <form id="categoryForm">
-      <div class="field"><label>Category Name *</label><input name="name" required value="${escapeHTML(c?.name||"")}"></div>
-      <div class="field"><label>Slug</label><input name="slug" value="${escapeHTML(c?.slug||"")}"></div>
-      <div class="field"><label>Description</label><textarea name="description">${escapeHTML(c?.description||"")}</textarea></div>
-      <div class="field"><label>Sort Order</label><input type="number" name="sort_order" value="${c?.sort_order??0}"></div>
-      <div class="field"><label><input type="checkbox" name="is_active" style="width:auto" ${c?.is_active!==false?"checked":""}> Active category</label></div>
-      <div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary">Save Category</button></div>
-    </form>`);
-  $("categoryForm").addEventListener("submit",async e=>{
-    e.preventDefault();const fd=new FormData(e.target);const name=fd.get("name").trim();
-    const payload={name,slug:fd.get("slug").trim()||slugify(name),description:fd.get("description").trim()||null,sort_order:Number(fd.get("sort_order")||0),is_active:fd.get("is_active")==="on",updated_at:new Date().toISOString()};
-    const result=id?await db.from("categories").update(payload).eq("id",id):await db.from("categories").insert(payload);
-    if(result.error){toast(result.error.message);return;}
-    closeModal();await loadAll();renderPage();toast("Category saved!");
-  });
+ const c=id?categories.find(x=>x.id===id):null;
+ openModal(c?"Edit Category":"Add Category",`<form id="categoryForm"><div class="field"><label>Category Name *</label><input name="name" required value="${escapeHTML(c?.name||"")}"></div><div class="field"><label>Slug</label><input name="slug" value="${escapeHTML(c?.slug||"")}"></div><div class="field"><label>Description</label><textarea name="description">${escapeHTML(c?.description||"")}</textarea></div><div class="field"><label>Sort Order</label><input type="number" name="sort_order" value="${c?.sort_order??0}"></div><div class="field"><label><input type="checkbox" name="is_active" style="width:auto" ${c?.is_active!==false?"checked":""}> Active category</label></div><div class="modal-actions"><button type="button" class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary">Save Category</button></div></form>`);
+ $("categoryForm").addEventListener("submit",async e=>{
+  e.preventDefault();const fd=new FormData(e.target),name=fd.get("name").trim();
+  const payload={name,slug:fd.get("slug").trim()||slugify(name),description:fd.get("description").trim()||null,sort_order:Number(fd.get("sort_order")||0),is_active:fd.get("is_active")==="on",updated_at:new Date().toISOString()};
+  const result=id?await db.from("categories").update(payload).eq("id",id):await db.from("categories").insert(payload);
+  if(result.error){toast(result.error.message);return}closeModal();await loadAll();renderPage();toast("Category saved!");
+ });
 }
 async function deleteCategory(id){
-  if(products.some(p=>p.category_id===id)){toast("Move or remove this category's products first.");return;}
-  if(!confirm("Delete this category?"))return;
-  const {error}=await db.from("categories").delete().eq("id",id);
-  if(error){toast(error.message);return;}
-  await loadAll();renderPage();toast("Category deleted.");
+ if(products.some(p=>p.category_id===id)){toast("Move or remove this category's products first.");return}
+ if(!confirm("Delete this category?"))return;
+ const {error}=await db.from("categories").delete().eq("id",id);if(error){toast(error.message);return}
+ await loadAll();renderPage();toast("Category deleted.");
 }
 
 /* ORDERS */
 function ordersTable(list,showActions=true){
-  if(!list.length)return '<div class="empty">No orders found.</div>';
-  return `<table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Payment</th><th>Total</th><th>Status</th>${showActions?'<th>Actions</th>':''}</tr></thead><tbody>
-  ${list.map(o=>`<tr>
-    <td><strong>${escapeHTML(o.order_number||String(o.id).slice(0,8))}</strong></td>
-    <td>${escapeHTML(o.shipping_name||"Customer")}<div class="muted">${escapeHTML(o.shipping_phone||"")}</div></td>
-    <td>${dateTimeText(o.created_at||o.placed_at)}</td>
-    <td>${escapeHTML((o.payment_method||"—").toUpperCase())}<div class="muted">${escapeHTML(o.payment_status||"")}</div></td>
-    <td><strong>${money(o.total_amount)}</strong></td>
-    <td>${statusBadge(o.status)}</td>
-    ${showActions?`<td><div class="actions"><button class="small-btn" title="View" onclick="viewOrder('${o.id}')">${icon("eye")}</button><button class="small-btn" title="Update status" onclick="updateOrderStatus('${o.id}')">${icon("edit")}</button></div></td>`:""}
-  </tr>`).join("")}</tbody></table>`;
+ if(!list.length)return '<div class="empty">No orders found.</div>';
+ return `<table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Payment</th><th>Total</th><th>Status</th>${showActions?'<th>Actions</th>':''}</tr></thead><tbody>${list.map(o=>`<tr>
+ <td><strong>${escapeHTML(o.order_number||String(o.id).slice(0,8))}</strong></td>
+ <td>${escapeHTML(o.shipping_name||"Customer")}<div class="muted">${escapeHTML(o.shipping_phone||"")}</div></td>
+ <td>${dateTimeText(o.created_at||o.placed_at)}</td><td>${escapeHTML((o.payment_method||"—").toUpperCase())}<div class="muted">${escapeHTML(o.payment_status||"")}</div></td>
+ <td><strong>${money(o.total_amount)}</strong></td><td>${statusBadge(o.status)}</td>
+ ${showActions?`<td><div class="actions"><button class="small-btn" title="View" onclick="viewOrder('${o.id}')">${icon("eye")}</button><button class="small-btn" title="Update status" onclick="updateOrderStatus('${o.id}')">${icon("edit")}</button></div></td>`:""}</tr>`).join("")}</tbody></table>`;
 }
 function renderOrders(){
-  const tabs=["all","pending","confirmed","processing","shipped","delivered","cancelled","refunded"];
-  const list=orderTab==="all"?orders:orders.filter(o=>o.status===orderTab);
-  $("pageContent").innerHTML=`
-    <div class="page-head"><div><h1>Customer Orders</h1><p>Manage and track customer purchases.</p></div></div>
-    <div class="tabs">${tabs.map(t=>`<button class="tab ${orderTab===t?"active":""}" data-order-tab="${t}">${t==="all"?"All":t.charAt(0).toUpperCase()+t.slice(1)} ${t==="all"?"("+orders.length+")":""}</button>`).join("")}</div>
-    <div class="card table-card"><div class="table-head"><h3>${list.length} Orders</h3><input class="search" id="orderSearch" placeholder="Search order/customer..."></div><div class="table-wrap" id="ordersTable">${ordersTable(list)}</div></div>`;
-  document.querySelectorAll("[data-order-tab]").forEach(b=>b.addEventListener("click",()=>{orderTab=b.dataset.orderTab;renderOrders();}));
-  $("orderSearch").addEventListener("input",e=>{
-    const q=e.target.value.toLowerCase();
-    const filtered=list.filter(o=>(o.order_number||"").toLowerCase().includes(q)||(o.shipping_name||"").toLowerCase().includes(q)||(o.shipping_phone||"").includes(q));
-    $("ordersTable").innerHTML=ordersTable(filtered);refreshIcons();
-  });
+ const tabs=["all","pending","confirmed","processing","shipped","delivered","cancelled","refunded"],list=orderTab==="all"?orders:orders.filter(o=>o.status===orderTab);
+ $("pageContent").innerHTML=`<div class="page-head"><div><h1>Customer Orders</h1><p>Manage and track customer purchases.</p></div></div>
+ <div class="tabs">${tabs.map(t=>`<button class="tab ${orderTab===t?"active":""}" data-order-tab="${t}">${t==="all"?"All":t.charAt(0).toUpperCase()+t.slice(1)} ${t==="all"?"("+orders.length+")":""}</button>`).join("")}</div>
+ <div class="card table-card"><div class="table-head"><h3>${list.length} Orders</h3><input class="search" id="orderSearch" placeholder="Search order/customer..."></div><div class="table-wrap" id="ordersTable">${ordersTable(list)}</div></div>`;
+ document.querySelectorAll("[data-order-tab]").forEach(b=>b.addEventListener("click",()=>{orderTab=b.dataset.orderTab;renderOrders()}));
+ $("orderSearch").addEventListener("input",e=>{const q=e.target.value.toLowerCase();const filtered=list.filter(o=>(o.order_number||"").toLowerCase().includes(q)||(o.shipping_name||"").toLowerCase().includes(q)||(o.shipping_phone||"").includes(q));$("ordersTable").innerHTML=ordersTable(filtered);refreshIcons()});
 }
 async function updateOrderStatus(id){
-  const o=orders.find(x=>x.id===id);if(!o)return;
-  const statuses=["pending","confirmed","processing","shipped","delivered","cancelled","refunded"];
-  openModal("Update Order Status",`
-    <div class="field"><label>Order: ${escapeHTML(o.order_number||id)}</label><select id="newOrderStatus">${statuses.map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s.toUpperCase()}</option>`).join("")}</select></div>
-    <div class="modal-actions"><button class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="saveOrderStatus">Save Status</button></div>`);
-  $("saveOrderStatus").addEventListener("click",async()=>{
-    const status=$("newOrderStatus").value;
-    const {error}=await db.from("orders").update({status,updated_at:new Date().toISOString()}).eq("id",id);
-    if(error){toast(error.message);return;}
-    closeModal();await loadAll();renderPage();toast("Order status updated.");
-  });
+ const o=orders.find(x=>x.id===id);if(!o)return;
+ const statuses=["pending","confirmed","processing","shipped","delivered","cancelled","refunded"];
+ openModal("Update Order Status",`<div class="field"><label>Order: ${escapeHTML(o.order_number||id)}</label><select id="newOrderStatus">${statuses.map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s.toUpperCase()}</option>`).join("")}</select></div><div class="modal-actions"><button class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="saveOrderStatus">Save Status</button></div>`);
+ $("saveOrderStatus").addEventListener("click",async()=>{const status=$("newOrderStatus").value;const {error}=await db.from("orders").update({status,updated_at:new Date().toISOString()}).eq("id",id);if(error){toast(error.message);return}closeModal();await loadAll();renderPage();toast("Order status updated.")});
 }
 function viewOrder(id){
-  const o=orders.find(x=>x.id===id);if(!o)return;
-  const items=orderItems.filter(i=>i.order_id===id);
-  openModal("Order Details",`
-    <div class="card" style="box-shadow:none;margin-bottom:13px">
-      <strong>${escapeHTML(o.order_number||id)}</strong><div style="margin-top:8px">${statusBadge(o.status)}</div>
-      <p class="muted">${dateTimeText(o.created_at||o.placed_at)}</p>
-      <hr style="border:0;border-top:1px solid var(--border)">
-      <strong>Customer Information</strong>
-      <p style="font-size:12px">${escapeHTML(o.shipping_name||"")}<br>${escapeHTML(o.shipping_phone||"")}<br>${escapeHTML([o.shipping_address,o.shipping_city,o.shipping_province,o.shipping_postal_code].filter(Boolean).join(", "))}</p>
-      <strong>Payment</strong><p class="muted">${escapeHTML(o.payment_method||"")} · ${escapeHTML(o.payment_status||"")}</p>
-    </div>
-    <h3 style="font-size:13px">Order Items</h3>
-    ${items.length?items.map(i=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px"><span>${escapeHTML(i.product_name||i.name||"Product")} × ${Number(i.quantity||1)}</span><strong>${money(Number(i.price||0)*Number(i.quantity||1))}</strong></div>`).join(""):'<p class="muted">No order item details found.</p>'}
-    <div style="margin-top:15px;font-size:12px">
-      <div style="display:flex;justify-content:space-between;padding:5px 0">Subtotal <strong>${money(o.subtotal)}</strong></div>
-      <div style="display:flex;justify-content:space-between;padding:5px 0">Shipping <strong>${money(o.shipping_fee)}</strong></div>
-      <div style="display:flex;justify-content:space-between;padding:5px 0">Discount <strong>${money(o.discount_amount)}</strong></div>
-      <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border);font-size:15px">Total <strong>${money(o.total_amount)}</strong></div>
-    </div>
-    ${o.customer_note?`<p class="muted">Customer note: ${escapeHTML(o.customer_note)}</p>`:""}
-    <div class="modal-actions"><button class="btn btn-light" onclick="closeModal()">Close</button><button class="btn btn-primary" onclick="closeModal();updateOrderStatus('${id}')">Update Status</button></div>`);
+ const o=orders.find(x=>x.id===id);if(!o)return;const items=orderItems.filter(i=>i.order_id===id);
+ openModal("Order Details",`<div class="card" style="box-shadow:none;margin-bottom:13px"><strong>${escapeHTML(o.order_number||id)}</strong><div style="margin-top:8px">${statusBadge(o.status)}</div><p class="muted">${dateTimeText(o.created_at||o.placed_at)}</p><hr style="border:0;border-top:1px solid var(--border)"><strong>Customer Information</strong><p style="font-size:12px">${escapeHTML(o.shipping_name||"")}<br>${escapeHTML(o.shipping_phone||"")}<br>${escapeHTML([o.shipping_address,o.shipping_city,o.shipping_province,o.shipping_postal_code].filter(Boolean).join(", "))}</p><strong>Payment</strong><p class="muted">${escapeHTML(o.payment_method||"")} · ${escapeHTML(o.payment_status||"")}</p></div>
+ <h3 style="font-size:13px">Order Items</h3>${items.length?items.map(i=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px"><span>${escapeHTML(i.product_name||i.name||"Product")} × ${Number(i.quantity||1)}</span><strong>${money(Number(i.price||0)*Number(i.quantity||1))}</strong></div>`).join(""):'<p class="muted">No order item details found.</p>'}
+ <div style="margin-top:15px;font-size:12px"><div style="display:flex;justify-content:space-between;padding:5px 0">Subtotal <strong>${money(o.subtotal)}</strong></div><div style="display:flex;justify-content:space-between;padding:5px 0">Shipping <strong>${money(o.shipping_fee)}</strong></div><div style="display:flex;justify-content:space-between;padding:5px 0">Discount <strong>${money(o.discount_amount)}</strong></div><div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--border);font-size:15px">Total <strong>${money(o.total_amount)}</strong></div></div>
+ ${o.customer_note?`<p class="muted">Customer note: ${escapeHTML(o.customer_note)}</p>`:""}<div class="modal-actions"><button class="btn btn-light" onclick="closeModal()">Close</button><button class="btn btn-primary" onclick="closeModal();updateOrderStatus('${id}')">Update Status</button></div>`);
 }
 
 /* INVENTORY */
 function renderInventory(){
-  const low=products.filter(p=>Number(p.stock_quantity||0)>0&&Number(p.stock_quantity||0)<=LOW_STOCK_LIMIT).length;
-  const out=products.filter(p=>Number(p.stock_quantity||0)<=0).length;
-  const healthy=products.filter(p=>Number(p.stock_quantity||0)>LOW_STOCK_LIMIT).length;
-  $("pageContent").innerHTML=`
-    <div class="page-head"><div><h1>Stock Inventory</h1><p>Monitor product stock and adjust quantities.</p></div><button class="btn btn-primary" onclick="navigate('products')">${icon("plus")} Add Product</button></div>
-    <div class="grid stats">
-      <div class="card"><div class="stat-label">ALL PRODUCTS</div><div class="stat-value">${products.length}</div></div>
-      <div class="card"><div class="stat-label">LOW STOCK</div><div class="stat-value">${low}</div></div>
-      <div class="card"><div class="stat-label">OUT OF STOCK</div><div class="stat-value">${out}</div></div>
-      <div class="card"><div class="stat-label">HEALTHY STOCK</div><div class="stat-value">${healthy}</div></div>
-    </div>
-    <div class="tabs">
-      ${[["all","All Stock"],["low","Low Stock"],["out","Out of Stock"],["healthy","Healthy"]].map(([k,t])=>`<button class="tab ${inventoryTab===k?"active":""}" data-stock-tab="${k}">${t}</button>`).join("")}
-    </div>
-    <div class="card table-card"><div class="table-head"><h3>Inventory List</h3><input class="search" id="inventorySearch" placeholder="Search product..." value="${escapeHTML(inventorySearch)}"></div><div class="table-wrap" id="inventoryTable">${inventoryTable(getInventoryProducts())}</div></div>`;
-  document.querySelectorAll("[data-stock-tab]").forEach(b=>b.addEventListener("click",()=>{inventoryTab=b.dataset.stockTab;renderInventory();}));
-  $("inventorySearch").addEventListener("input",e=>{inventorySearch=e.target.value;refreshInventoryTable();});
+ const low=products.filter(p=>Number(p.stock_quantity||0)>0&&Number(p.stock_quantity||0)<=LOW_STOCK_LIMIT).length,out=products.filter(p=>Number(p.stock_quantity||0)<=0).length,healthy=products.filter(p=>Number(p.stock_quantity||0)>LOW_STOCK_LIMIT).length;
+ $("pageContent").innerHTML=`<div class="page-head"><div><h1>Stock Inventory</h1><p>Monitor product stock and adjust quantities.</p></div><button class="btn btn-primary" onclick="navigate('products')">${icon("plus")} Add Product</button></div>
+ <div class="grid stats"><div class="card"><div class="stat-label">ALL PRODUCTS</div><div class="stat-value">${products.length}</div></div><div class="card"><div class="stat-label">LOW STOCK</div><div class="stat-value">${low}</div></div><div class="card"><div class="stat-label">OUT OF STOCK</div><div class="stat-value">${out}</div></div><div class="card"><div class="stat-label">HEALTHY STOCK</div><div class="stat-value">${healthy}</div></div></div>
+ <div class="tabs">${[["all","All Stock"],["low","Low Stock"],["out","Out of Stock"],["healthy","Healthy"]].map(([k,t])=>`<button class="tab ${inventoryTab===k?"active":""}" data-stock-tab="${k}">${t}</button>`).join("")}</div>
+ <div class="card table-card"><div class="table-head"><h3>Inventory List</h3><input class="search" id="inventorySearch" placeholder="Search product..." value="${escapeHTML(inventorySearch)}"></div><div class="table-wrap" id="inventoryTable">${inventoryTable(getInventoryProducts())}</div></div>`;
+ document.querySelectorAll("[data-stock-tab]").forEach(b=>b.addEventListener("click",()=>{inventoryTab=b.dataset.stockTab;renderInventory()}));
+ $("inventorySearch").addEventListener("input",e=>{inventorySearch=e.target.value;refreshInventoryTable()});
 }
 function getInventoryProducts(){
-  const q=inventorySearch.toLowerCase();
-  return products.filter(p=>(p.name||"").toLowerCase().includes(q)||(p.sku||"").toLowerCase().includes(q))
-    .filter(p=>{
-      const n=Number(p.stock_quantity||0);
-      if(inventoryTab==="low")return n>0&&n<=LOW_STOCK_LIMIT;
-      if(inventoryTab==="out")return n<=0;
-      if(inventoryTab==="healthy")return n>LOW_STOCK_LIMIT;
-      return true;
-    });
+ const q=inventorySearch.toLowerCase();
+ return products.filter(p=>(p.name||"").toLowerCase().includes(q)||(p.sku||"").toLowerCase().includes(q)).filter(p=>{const n=Number(p.stock_quantity||0);if(inventoryTab==="low")return n>0&&n<=LOW_STOCK_LIMIT;if(inventoryTab==="out")return n<=0;if(inventoryTab==="healthy")return n>LOW_STOCK_LIMIT;return true});
 }
 function inventoryTable(list){
-  if(!list.length)return '<div class="empty">No products in this stock category.</div>';
-  return `<table><thead><tr><th>Product</th><th>SKU</th><th>Stock Quantity</th><th>Stock Status</th><th>Quick Action</th></tr></thead><tbody>${list.map(p=>`<tr>
-    <td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.sku||"—")}</td>
-    <td><strong>${Number(p.stock_quantity||0)}</strong></td><td>${stockBadge(p.stock_quantity)}</td>
-    <td><button class="btn btn-light" onclick="adjustStock('${p.id}')">${icon("sliders-horizontal")} Adjust Stock</button></td>
-  </tr>`).join("")}</tbody></table>`;
+ if(!list.length)return '<div class="empty">No products in this stock category.</div>';
+ return `<table><thead><tr><th>Product</th><th>SKU</th><th>Stock Quantity</th><th>Stock Status</th><th>Quick Action</th></tr></thead><tbody>${list.map(p=>`<tr><td><strong>${escapeHTML(p.name)}</strong></td><td>${escapeHTML(p.sku||"—")}</td><td><strong>${Number(p.stock_quantity||0)}</strong></td><td>${stockBadge(p.stock_quantity)}</td><td><button class="btn btn-light" onclick="adjustStock('${p.id}')">${icon("sliders-horizontal")} Adjust Stock</button></td></tr>`).join("")}</tbody></table>`;
 }
-function refreshInventoryTable(){
-  $("inventoryTable").innerHTML=inventoryTable(getInventoryProducts());refreshIcons();
-}
+function refreshInventoryTable(){$("inventoryTable").innerHTML=inventoryTable(getInventoryProducts());refreshIcons()}
 function adjustStock(id){
-  const p=products.find(x=>x.id===id);if(!p)return;
-  openModal("Adjust Stock",`
-    <p class="muted">${escapeHTML(p.name)} · Current stock: <strong>${Number(p.stock_quantity||0)}</strong></p>
-    <div class="field"><label>New Stock Quantity</label><input id="adjustedStock" type="number" min="0" value="${Number(p.stock_quantity||0)}"></div>
-    <div class="modal-actions"><button class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="saveStock">Save Stock</button></div>`);
-  $("saveStock").addEventListener("click",async()=>{
-    const qty=Number($("adjustedStock").value);
-    if(!Number.isInteger(qty)||qty<0){toast("Enter a valid stock quantity.");return;}
-    const {error}=await db.from("products").update({stock_quantity:qty,updated_at:new Date().toISOString()}).eq("id",id);
-    if(error){toast(error.message);return;}
-    closeModal();await loadAll();renderInventory();toast("Stock quantity updated.");
-  });
+ const p=products.find(x=>x.id===id);if(!p)return;
+ openModal("Adjust Stock",`<p class="muted">${escapeHTML(p.name)} · Current stock: <strong>${Number(p.stock_quantity||0)}</strong></p><div class="field"><label>New Stock Quantity</label><input id="adjustedStock" type="number" min="0" value="${Number(p.stock_quantity||0)}"></div><div class="modal-actions"><button class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="saveStock">Save Stock</button></div>`);
+ $("saveStock").addEventListener("click",async()=>{const qty=Number($("adjustedStock").value);if(!Number.isInteger(qty)||qty<0){toast("Enter a valid stock quantity.");return}const {error}=await db.from("products").update({stock_quantity:qty,updated_at:new Date().toISOString()}).eq("id",id);if(error){toast(error.message);return}closeModal();await loadAll();renderInventory();toast("Stock quantity updated.")});
 }
 
 /* SALES REPORTS */
 function renderReports(){
-  const valid=orders.filter(o=>!["cancelled","refunded"].includes(o.status));
-  const revenue=valid.reduce((s,o)=>s+Number(o.total_amount||0),0);
-  const paymentGroups={};
-  valid.forEach(o=>{const k=o.payment_method||"unknown";paymentGroups[k]=(paymentGroups[k]||0)+1;});
-  const itemGroups={};
-  orderItems.forEach(i=>{
-    const name=i.product_name||i.name||"Product";
-    itemGroups[name]=(itemGroups[name]||0)+Number(i.quantity||0);
-  });
-  const best=Object.entries(itemGroups).sort((a,b)=>b[1]-a[1]).slice(0,7);
-
-  $("pageContent").innerHTML=`
-    <div class="page-head"><div><h1>Sales Reports</h1><p>Review store revenue, orders and product performance.</p></div><button class="btn btn-light" onclick="window.print()">${icon("printer")} Print Report</button></div>
-    <div class="grid stats">
-      <div class="card"><div class="stat-label">TOTAL REVENUE</div><div class="stat-value">${money(revenue)}</div></div>
-      <div class="card"><div class="stat-label">VALID ORDERS</div><div class="stat-value">${valid.length}</div></div>
-      <div class="card"><div class="stat-label">AVERAGE ORDER</div><div class="stat-value">${money(valid.length?revenue/valid.length:0)}</div></div>
-      <div class="card"><div class="stat-label">PRODUCTS SOLD</div><div class="stat-value">${orderItems.reduce((s,i)=>s+Number(i.quantity||0),0)}</div></div>
-    </div>
-    <div class="grid two-col">
-      <div class="card"><h3 class="card-title">Revenue · Last 30 Days</h3><div class="chart-wrap"><canvas id="reportChart"></canvas></div></div>
-      <div class="card"><h3 class="card-title">Payment Methods</h3>${Object.entries(paymentGroups).length?Object.entries(paymentGroups).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px"><span>${escapeHTML(k.toUpperCase())}</span><strong>${v} orders</strong></div>`).join(""):'<div class="empty">No payment records.</div>'}</div>
-    </div>
-    <div class="card" style="margin-top:17px"><h3 class="card-title">Best Selling Products</h3>${best.length?`<table><thead><tr><th>Product</th><th>Quantity Sold</th></tr></thead><tbody>${best.map(([name,count])=>`<tr><td>${escapeHTML(name)}</td><td><strong>${count}</strong></td></tr>`).join("")}</tbody></table>`:'<div class="empty">No product sales data available.</div>'}</div>`;
-  if(reportChart)reportChart.destroy();
-  const labels=[],values=[];
-  for(let i=29;i>=0;i--){
-    const d=new Date();d.setDate(d.getDate()-i);
-    labels.push(d.toLocaleDateString("en-PH",{month:"short",day:"numeric"}));
-    values.push(valid.filter(o=>new Date(o.created_at||o.placed_at).toDateString()===d.toDateString()).reduce((s,o)=>s+Number(o.total_amount||0),0));
-  }
-  reportChart=new Chart($("reportChart"),{
-    type:"bar",data:{labels,datasets:[{label:"Revenue",data:values,backgroundColor:"#8964b2",borderRadius:5}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true},x:{ticks:{maxTicksLimit:10}}}}
-  });
+ const valid=orders.filter(o=>!["cancelled","refunded"].includes(o.status)),revenue=valid.reduce((s,o)=>s+Number(o.total_amount||0),0),paymentGroups={},itemGroups={};
+ valid.forEach(o=>{const k=o.payment_method||"unknown";paymentGroups[k]=(paymentGroups[k]||0)+1});
+ orderItems.forEach(i=>{const name=i.product_name||i.name||"Product";itemGroups[name]=(itemGroups[name]||0)+Number(i.quantity||0)});
+ const best=Object.entries(itemGroups).sort((a,b)=>b[1]-a[1]).slice(0,7);
+ $("pageContent").innerHTML=`<div class="page-head"><div><h1>Sales Reports</h1><p>Review store revenue, orders and product performance.</p></div><button class="btn btn-light" onclick="window.print()">${icon("printer")} Print Report</button></div>
+ <div class="grid stats"><div class="card"><div class="stat-label">TOTAL REVENUE</div><div class="stat-value">${money(revenue)}</div></div><div class="card"><div class="stat-label">VALID ORDERS</div><div class="stat-value">${valid.length}</div></div><div class="card"><div class="stat-label">AVERAGE ORDER</div><div class="stat-value">${money(valid.length?revenue/valid.length:0)}</div></div><div class="card"><div class="stat-label">PRODUCTS SOLD</div><div class="stat-value">${orderItems.reduce((s,i)=>s+Number(i.quantity||0),0)}</div></div></div>
+ <div class="grid two-col"><div class="card"><h3 class="card-title">Revenue · Last 30 Days</h3><div class="chart-wrap"><canvas id="reportChart"></canvas></div></div><div class="card"><h3 class="card-title">Payment Methods</h3>${Object.entries(paymentGroups).length?Object.entries(paymentGroups).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border);font-size:12px"><span>${escapeHTML(k.toUpperCase())}</span><strong>${v} orders</strong></div>`).join(""):'<div class="empty">No payment records.</div>'}</div></div>
+ <div class="card" style="margin-top:17px"><h3 class="card-title">Best Selling Products</h3>${best.length?`<table><thead><tr><th>Product</th><th>Quantity Sold</th></tr></thead><tbody>${best.map(([name,count])=>`<tr><td>${escapeHTML(name)}</td><td><strong>${count}</strong></td></tr>`).join("")}</tbody></table>`:'<div class="empty">No product sales data available.</div>'}</div>`;
+ if(reportChart)reportChart.destroy();const labels=[],values=[];
+ for(let i=29;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);labels.push(d.toLocaleDateString("en-PH",{month:"short",day:"numeric"}));values.push(valid.filter(o=>new Date(o.created_at||o.placed_at).toDateString()===d.toDateString()).reduce((s,o)=>s+Number(o.total_amount||0),0))}
+ reportChart=new Chart($("reportChart"),{type:"bar",data:{labels,datasets:[{label:"Revenue",data:values,backgroundColor:"#8964b2",borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true},x:{ticks:{maxTicksLimit:10}}}}});
 }
 
 /* STORE SCHEDULE */
-function getSchedule(){
-  return {...defaultSchedule,...(storeSettings?.schedule||{})};
-}
+function getSchedule(){return {...defaultSchedule,...(storeSettings?.schedule||{})}}
 function renderSchedule(){
-  const schedule=getSchedule();
-  $("pageContent").innerHTML=`
-    <div class="page-head"><div><h1>Store Schedule</h1><p>Set the regular opening hours for your store.</p></div><button class="btn btn-primary" id="saveSchedule">${icon("save")} Save Schedule</button></div>
-    <div class="card">
-      <h3 class="card-title">Weekly Opening Hours</h3>
-      <p class="muted" style="font-size:11px;margin-bottom:18px">Enable the days your store accepts orders and set opening and closing times.</p>
-      ${DAYS.map(day=>{
-        const d=schedule[day]||defaultSchedule[day];
-        return `<div class="schedule-row">
-          <strong>${day}</strong>
-          <input class="switch" type="checkbox" data-day="${day}" data-part="enabled" ${d.enabled?"checked":""} aria-label="${day} enabled">
-          <div><label>Opens</label><input type="time" data-day="${day}" data-part="start" value="${escapeHTML(d.start||"09:00")}"></div>
-          <div><label>Closes</label><input type="time" data-day="${day}" data-part="end" value="${escapeHTML(d.end||"18:00")}"></div>
-        </div>`;
-      }).join("")}
-      <div style="margin-top:20px"><label><input type="checkbox" id="temporaryClosed" style="width:auto" ${storeSettings?.temporary_closed?"checked":""}> Temporarily close store (overrides regular schedule)</label></div>
-    </div>`;
-  $("saveSchedule").addEventListener("click",saveSchedule);
+ const schedule=getSchedule();
+ $("pageContent").innerHTML=`<div class="page-head"><div><h1>Store Schedule</h1><p>Set the regular opening hours for your store.</p></div><button class="btn btn-primary" id="saveSchedule">${icon("save")} Save Schedule</button></div>
+ <div class="card"><h3 class="card-title">Weekly Opening Hours</h3><p class="muted" style="font-size:11px;margin-bottom:18px">Enable the days your store accepts inquiries and set opening and closing times.</p>
+ ${DAYS.map(day=>{const d=schedule[day]||defaultSchedule[day];return `<div class="schedule-row"><strong>${day}</strong><input class="switch" type="checkbox" data-day="${day}" data-part="enabled" ${d.enabled?"checked":""} aria-label="${day} enabled"><div><label>Opens</label><input type="time" data-day="${day}" data-part="start" value="${escapeHTML(d.start||"09:00")}"></div><div><label>Closes</label><input type="time" data-day="${day}" data-part="end" value="${escapeHTML(d.end||"18:00")}"></div></div>`}).join("")}
+ <div style="margin-top:20px"><label><input type="checkbox" id="temporaryClosed" style="width:auto" ${storeSettings?.temporary_closed?"checked":""}> Temporarily close store (overrides regular schedule)</label></div></div>`;
+ $("saveSchedule").addEventListener("click",saveSchedule);
 }
 async function saveSchedule(){
-  const schedule={};
-  DAYS.forEach(day=>{
-    schedule[day]={
-      enabled:$("pageContent").querySelector(`[data-day="${day}"][data-part="enabled"]`).checked,
-      start:$("pageContent").querySelector(`[data-day="${day}"][data-part="start"]`).value,
-      end:$("pageContent").querySelector(`[data-day="${day}"][data-part="end"]`).value
-    };
-  });
-  for(const day of DAYS){
-    if(schedule[day].enabled&&schedule[day].start>=schedule[day].end){
-      toast("Please check the opening and closing times for "+day+".");return;
-    }
-  }
-  const payload={schedule,temporary_closed:$("temporaryClosed").checked,updated_at:new Date().toISOString()};
-  const result=await saveStoreSettings(payload);
-  if(result.error){toast("Could not save schedule: "+result.error.message);return;}
-  await loadStoreSettings();toast("Store schedule saved!");
+ const schedule={};
+ DAYS.forEach(day=>{schedule[day]={enabled:$("pageContent").querySelector(`[data-day="${day}"][data-part="enabled"]`).checked,start:$("pageContent").querySelector(`[data-day="${day}"][data-part="start"]`).value,end:$("pageContent").querySelector(`[data-day="${day}"][data-part="end"]`).value}});
+ for(const day of DAYS){if(schedule[day].enabled&&schedule[day].start>=schedule[day].end){toast("Please check the opening and closing times for "+day+".");return}}
+ const result=await saveStoreSettings({schedule,temporary_closed:$("temporaryClosed").checked,updated_at:new Date().toISOString()});
+ if(result.error){toast("Could not save schedule: "+result.error.message);return}
+ await loadStoreSettings();toast("Store schedule saved!");
 }
 
-/* STORE SETTINGS + GOTYME */
+/* STORE SETTINGS + MESSENGER */
 function renderSettings(){
-  const s = storeSettings || {};
-
-  $("pageContent").innerHTML = `
-    <div class="page-head">
-      <div>
-        <h1>Store Settings</h1>
-        <p>Manage your store information, availability and payment methods.</p>
-      </div>
-      <button class="btn btn-primary" type="button" id="saveSettings">
-        ${icon("save")} Save Settings
-      </button>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title">Store Information</h3>
-
-      <form id="settingsForm">
-        <div class="form-grid">
-          <div class="field full">
-            <label>Store Name</label>
-            <input name="store_name" value="${escapeHTML(s.store_name || "Clothingph")}" required>
-          </div>
-
-          <div class="field full">
-            <label>Store Description</label>
-            <textarea name="store_description">${escapeHTML(s.store_description || "")}</textarea>
-          </div>
-
-          <div class="field">
-            <label>Contact Number</label>
-            <input name="contact_number" value="${escapeHTML(s.contact_number || "")}">
-          </div>
-
-          <div class="field">
-            <label>Shipping Fee (₱)</label>
-            <input name="shipping_fee" type="number" min="0" step=".01" value="${s.shipping_fee ?? 0}">
-          </div>
-
-          <div class="field full">
-            <label>Store Address</label>
-            <textarea name="store_address">${escapeHTML(s.store_address || "")}</textarea>
-          </div>
-        </div>
-
-        <hr style="border:0;border-top:1px solid var(--border);margin:10px 0 20px">
-
-        <h3 class="card-title">Store Availability</h3>
-
-        <div class="field">
-          <label>
-            <input type="checkbox" name="is_open" style="width:auto"
-              ${s.is_open !== false ? "checked" : ""}>
-            Store is open
-          </label>
-        </div>
-
-        <div class="field">
-          <label>
-            <input type="checkbox" name="temporary_closed" style="width:auto"
-              ${s.temporary_closed ? "checked" : ""}>
-            Temporarily closed
-          </label>
-          <small class="muted">This temporarily disables shopping on the customer website.</small>
-        </div>
-
-        <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
-
-        <h3 class="card-title">GoTyme Bank Transfer</h3>
-        <p class="muted" style="font-size:11px;margin-bottom:17px">
-          Configure the GoTyme details customers will see when they select bank transfer at checkout.
-        </p>
-
-        <div class="field">
-          <label>
-            <input type="checkbox" name="gotyme_enabled" style="width:auto"
-              ${s.gotyme_enabled ? "checked" : ""}>
-            Enable GoTyme Bank Transfer
-          </label>
-        </div>
-
-        <div class="form-grid">
-          <div class="field full">
-            <label>Account Name</label>
-            <input
-              name="gotyme_account_name"
-              value="${escapeHTML(s.gotyme_account_name || "")}"
-              placeholder="Enter GoTyme account name">
-          </div>
-
-          <div class="field full">
-            <label>Account Number</label>
-            <input
-              name="gotyme_account_number"
-              type="text"
-              inputmode="numeric"
-              autocomplete="off"
-              value="${escapeHTML(s.gotyme_account_number || "")}"
-              placeholder="Enter GoTyme account number">
-          </div>
-        </div>
-
-        <div style="background:#f5f1f9;padding:13px;border-radius:10px;font-size:11px;color:#685080">
-          <strong>Important:</strong> Customers must upload their payment receipt after transferring.
-          You must verify the actual payment in your GoTyme account before marking an order as paid.
-        </div>
-      </form>
-
-      <div id="settingsFeedback" style="margin-top:15px;font-size:13px;font-weight:700;"></div>
-    </div>
-  `;
-
-  refreshIcons();
-  $("saveSettings").onclick = saveSettingsFromForm;
+ const s=storeSettings||{};
+ $("pageContent").innerHTML=`
+ <div class="page-head"><div><h1>Store Settings</h1><p>Manage store information, availability and Messenger inquiries.</p></div><button class="btn btn-primary" type="button" id="saveSettings">${icon("save")} Save Settings</button></div>
+ <div class="card">
+ <h3 class="card-title">Store Information</h3>
+ <form id="settingsForm">
+ <div class="form-grid">
+ <div class="field full"><label>Store Name</label><input name="store_name" value="${escapeHTML(s.store_name||"Clothingph")}" required></div>
+ <div class="field full"><label>Store Description</label><textarea name="store_description">${escapeHTML(s.store_description||"")}</textarea></div>
+ <div class="field"><label>Contact Number</label><input name="contact_number" value="${escapeHTML(s.contact_number||"")}"></div>
+ <div class="field full"><label>Store Address</label><textarea name="store_address">${escapeHTML(s.store_address||"")}</textarea></div>
+ </div>
+ <hr style="border:0;border-top:1px solid var(--border);margin:10px 0 20px">
+ <h3 class="card-title">Messenger Settings</h3>
+ <p class="muted" style="font-size:11px;margin-bottom:17px">Ilagay dito ang Messenger link ng iyong Facebook Page. Gagamitin ito ng customer kapag nag-inquire sila tungkol sa isang product.</p>
+ <div class="field">
+ <label>Facebook Messenger Link</label>
+ <input name="messenger_link" type="url" value="${escapeHTML(s.messenger_link||"")}" placeholder="https://m.me/YourFacebookPage">
+ <small class="muted">Halimbawa: https://m.me/Clothingph. Maaari mo itong ilagay kapag mayroon ka nang Facebook Page.</small>
+ </div>
+ <div style="background:#f5f1f9;padding:13px;border-radius:10px;font-size:11px;color:#685080;margin-bottom:18px">
+ <strong>Note:</strong> Hindi pa kailangan maglagay ng link ngayon. Iwanang blanko muna kung wala ka pang Facebook Page.
+ </div>
+ <div class="field">
+ <label>Messenger Link Preview</label>
+ <a id="messengerPreview" class="btn btn-light" href="${escapeHTML(s.messenger_link||"#")}" target="_blank" rel="noopener" style="text-decoration:none;${s.messenger_link?"":"pointer-events:none;opacity:.5"}">${icon("message-circle")} Open Messenger</a>
+ </div>
+ <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+ <h3 class="card-title">Store Availability</h3>
+ <div class="field"><label><input type="checkbox" name="is_open" style="width:auto" ${s.is_open!==false?"checked":""}> Store is open</label></div>
+ <div class="field"><label><input type="checkbox" name="temporary_closed" style="width:auto" ${s.temporary_closed?"checked":""}> Temporarily closed</label><small class="muted">This temporarily disables shopping on the customer website.</small></div>
+ </form>
+ <div id="settingsFeedback" style="margin-top:15px;font-size:13px;font-weight:700"></div>
+ </div>`;
+ refreshIcons();
+ const messengerInput=$("settingsForm").elements.messenger_link;
+ messengerInput.addEventListener("input",()=>{
+  const value=messengerInput.value.trim(),preview=$("messengerPreview");
+  preview.href=value||"#";preview.style.pointerEvents=value?"auto":"none";preview.style.opacity=value?"1":".5";
+ });
+ $("saveSettings").onclick=saveSettingsFromForm;
 }
-
 async function saveSettingsFromForm(){
-  const button = $("saveSettings");
-  const feedback = $("settingsFeedback");
-  const form = $("settingsForm");
-
-  if(!button || !form) return;
-
-  button.disabled = true;
-  button.textContent = "Saving...";
-  feedback.style.color = "#8a6a28";
-  feedback.textContent = "Saving your store settings...";
-
-  try{
-    const fd = new FormData(form);
-    const shipping = Number(fd.get("shipping_fee") || 0);
-
-    if(shipping < 0){
-      throw new Error("Shipping fee cannot be negative.");
-    }
-
-    const gotymeName = String(fd.get("gotyme_account_name") || "").trim();
-    const gotymeNumber = String(fd.get("gotyme_account_number") || "").trim();
-    const gotymeEnabled = fd.get("gotyme_enabled") === "on";
-
-    if(gotymeEnabled && (!gotymeName || !gotymeNumber)){
-      throw new Error("Please enter your GoTyme account name and account number before enabling GoTyme.");
-    }
-
-    const payload = {
-      store_name: String(fd.get("store_name") || "").trim(),
-      store_description: String(fd.get("store_description") || "").trim(),
-      contact_number: String(fd.get("contact_number") || "").trim(),
-      store_address: String(fd.get("store_address") || "").trim(),
-      shipping_fee: shipping,
-      is_open: fd.get("is_open") === "on",
-      temporary_closed: fd.get("temporary_closed") === "on",
-
-      gotyme_enabled: gotymeEnabled,
-      gotyme_account_name: gotymeName || null,
-      gotyme_account_number: gotymeNumber || null,
-
-      updated_at: new Date().toISOString()
-    };
-
-    const result = await saveStoreSettings(payload);
-
-    if(result.error) throw result.error;
-
-    await loadStoreSettings();
-
-    toast("Store settings saved!");
-    renderSettings();
-
-  }catch(error){
-    console.error("STORE SETTINGS SAVE ERROR:", error);
-    feedback.style.color = "#dc5555";
-    feedback.textContent = "Save failed: " + (error.message || "Unknown error");
-    toast("Could not save settings. Please check the error.");
-  }finally{
-    if($("saveSettings")){
-      $("saveSettings").disabled = false;
-    }
+ const button=$("saveSettings"),feedback=$("settingsFeedback"),form=$("settingsForm");
+ if(!button||!form)return;
+ button.disabled=true;button.textContent="Saving...";
+ feedback.style.color="#8a6a28";feedback.textContent="Saving your store settings...";
+ try{
+  const fd=new FormData(form);
+  const messengerLink=String(fd.get("messenger_link")||"").trim();
+  if(messengerLink){
+   let parsed;try{parsed=new URL(messengerLink)}catch{throw new Error("Please enter a valid Messenger URL.")}
+   if(parsed.protocol!=="https:"||!(parsed.hostname==="m.me"||parsed.hostname==="www.messenger.com"||parsed.hostname==="messenger.com"))throw new Error("Please use a valid Facebook Messenger link, such as https://m.me/YourPage.");
   }
+  const payload={
+   store_name:String(fd.get("store_name")||"").trim(),
+   store_description:String(fd.get("store_description")||"").trim(),
+   contact_number:String(fd.get("contact_number")||"").trim(),
+   store_address:String(fd.get("store_address")||"").trim(),
+   messenger_link:messengerLink||null,
+   is_open:fd.get("is_open")==="on",
+   temporary_closed:fd.get("temporary_closed")==="on",
+   updated_at:new Date().toISOString()
+  };
+  const result=await saveStoreSettings(payload);if(result.error)throw result.error;
+  await loadStoreSettings();toast("Store settings saved!");renderSettings();
+ }catch(error){
+  console.error("STORE SETTINGS SAVE ERROR:",error);feedback.style.color="#dc5555";feedback.textContent="Save failed: "+(error.message||"Unknown error");toast("Could not save settings. Please check the error.");
+ }finally{if($("saveSettings"))$("saveSettings").disabled=false}
 }
-
 async function saveStoreSettings(payload){
-  if(storeSettings?.id){
-    return await db
-      .from("store_settings")
-      .update(payload)
-      .eq("id", storeSettings.id);
-  }
-
-  return await db
-    .from("store_settings")
-    .insert(payload);
+ if(storeSettings?.id)return await db.from("store_settings").update(payload).eq("id",storeSettings.id);
+ return await db.from("store_settings").insert(payload);
 }
-
 async function loadStoreSettings(){
-  const {data,error} = await db
-    .from("store_settings")
-    .select("*")
-    .order("updated_at",{ascending:false})
-    .limit(1);
-
-  if(error) throw error;
-
-  storeSettings = data?.[0] || null;
+ const {data,error}=await db.from("store_settings").select("*").order("updated_at",{ascending:false}).limit(1);
+ if(error)throw error;storeSettings=data?.[0]||null;
 }
 
 /* STARTUP */
 (async function init(){
-  refreshIcons();
-
-  const ok=await checkAdmin();
-  if(!ok)return;
-
-  try{
-    await loadAll();
-    renderPage();
-    setupRealtime();
-  }catch(err){
-    console.error(err);
-    $("pageContent").innerHTML=`
-      <div class="card">
-        <h3>Unable to load dashboard</h3>
-        <p class="muted">${escapeHTML(err.message||"Please refresh the page.")}</p>
-        <button class="btn btn-primary" onclick="location.reload()">Reload</button>
-      </div>`;
-  }
+ refreshIcons();const ok=await checkAdmin();if(!ok)return;
+ try{await loadAll();renderPage();setupRealtime()}
+ catch(err){console.error(err);$("pageContent").innerHTML=`<div class="card"><h3>Unable to load dashboard</h3><p class="muted">${escapeHTML(err.message||"Please refresh the page.")}</p><button class="btn btn-primary" onclick="location.reload()">Reload</button></div>`}
 })();
 </script>
 </body>

@@ -249,48 +249,6 @@ input:focus,select:focus{
 .btn-primary{background:var(--purple);color:white}
 .btn-light{background:#f1edf5;color:#59436f}
 .hidden{display:none!important}
-
-/* STAFF MANAGEMENT */
-.staff-modal{width:min(650px,100%)}
-.staff-intro{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 18px}
-.staff-form{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
- padding:15px;background:#faf8fc;border:1px solid var(--border);border-radius:13px
-}
-.field label{display:block;font-size:10px;font-weight:800;margin-bottom:6px}
-.field.full{grid-column:1/-1}
-.staff-form button{
- grid-column:1/-1;border:0;background:var(--purple);color:white;
- padding:13px;border-radius:10px;font-size:11px;font-weight:800
-}
-.staff-divider{border:0;border-top:1px solid var(--border);margin:20px 0}
-.staff-list-head{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;margin-bottom:12px
-}
-.staff-list-head h3{font-size:13px;margin:0}
-.staff-search{max-width:220px}
-.staff-list{display:grid;gap:9px}
-.staff-card{
- display:flex;align-items:center;gap:11px;padding:12px;
- border:1px solid var(--border);border-radius:12px;background:white
-}
-.staff-avatar{
- width:38px;height:38px;border-radius:12px;
- background:#f0eafa;color:var(--purple);
- display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0
-}
-.staff-details{min-width:0;flex:1}
-.staff-details strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis}
-.staff-details small{display:block;font-size:10px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
-.role-pill{
- padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800;
- background:#f0eafa;color:var(--purple);white-space:nowrap
-}
-.staff-empty{
- text-align:center;padding:25px;color:var(--muted);
- border:1px dashed var(--border);border-radius:12px;font-size:11px
-}
 @media(max-width:1150px){.product-card{flex-basis:170px}}
 @media(max-width:900px){
  .layout{grid-template-columns:1fr;padding:14px}
@@ -314,11 +272,6 @@ input:focus,select:focus{
  .category-heading h2{font-size:13px}
  .history-row{grid-template-columns:1fr 1fr;gap:7px}
  .history-row.header-row{display:none}
- .staff-form{grid-template-columns:1fr}
- .field.full,.staff-form button{grid-column:auto}
- .staff-list-head{align-items:flex-start;flex-direction:column}
- .staff-search{max-width:none;width:100%}
- .staff-card{align-items:flex-start}
 }
 @media print{
  body *{visibility:hidden!important}
@@ -340,10 +293,6 @@ input:focus,select:focus{
  </div>
  <div class="header-spacer"></div>
  <span class="user-label" id="userEmail">Loading account...</span>
-
- <button class="header-btn hidden" id="staffManagementBtn" type="button">
-  <i data-lucide="users"></i> Staff
- </button>
 
  <a href="admin.html" class="header-btn hidden" id="adminLink">
   <i data-lucide="layout-dashboard"></i> Admin
@@ -447,58 +396,6 @@ input:focus,select:focus{
 
 <div class="toast" id="toast"></div>
 
-<!-- STAFF MANAGEMENT MODAL -->
-<div class="modal-backdrop" id="staffModal">
- <div class="modal staff-modal">
-  <div class="modal-head">
-   <h2>Staff Management</h2>
-   <button class="close-btn" id="closeStaffModal" type="button"><i data-lucide="x"></i></button>
-  </div>
-
-  <p class="staff-intro">
-   Gumawa ng Cashier o Manager account dito. Ang staff account ay gagamit ng sariling email at password para mag-login sa Clothingph POS.
-  </p>
-
-  <form class="staff-form" id="staffForm">
-   <div class="field full">
-    <label for="staffName">Full Name</label>
-    <input id="staffName" type="text" required minlength="2" placeholder="Staff full name">
-   </div>
-
-   <div class="field">
-    <label for="staffEmail">Email Address</label>
-    <input id="staffEmail" type="email" required placeholder="staff@email.com">
-   </div>
-
-   <div class="field">
-    <label for="staffPassword">Temporary Password</label>
-    <input id="staffPassword" type="password" required minlength="8" placeholder="At least 8 characters">
-   </div>
-
-   <div class="field full">
-    <label for="staffRole">Staff Role</label>
-    <select id="staffRole" required>
-     <option value="cashier">Cashier</option>
-     <option value="manager">Manager</option>
-    </select>
-   </div>
-
-   <button id="createStaffBtn" type="submit">Create Staff Account</button>
-  </form>
-
-  <hr class="staff-divider">
-
-  <div class="staff-list-head">
-   <h3>Registered Staff</h3>
-   <input class="staff-search" id="staffSearch" placeholder="Search staff...">
-  </div>
-
-  <div class="staff-list" id="staffList">
-   <div class="loading">Loading staff...</div>
-  </div>
- </div>
-</div>
-
 <!-- RECEIPT MODAL -->
 <div class="modal-backdrop" id="receiptModal">
  <div class="modal">
@@ -539,7 +436,6 @@ let cart=[];
 let selectedCategory="all";
 let searchText="";
 let latestReceipt=null;
-let staffSearchText="";
 
 function refreshIcons(){
  if(window.lucide)lucide.createIcons();
@@ -582,7 +478,6 @@ async function checkStaff(){
  $("userEmail").textContent=displayName+" · "+profile.role.toUpperCase();
 
  if(profile.role==="admin"){
-  $("staffManagementBtn").classList.remove("hidden");
   $("adminLink").classList.remove("hidden");
  }
 
@@ -1051,153 +946,6 @@ function closeReceipt(){
  $("receiptModal").style.display="none";
 }
 
-/* STAFF MANAGEMENT */
-function openStaffModal(){
- if(currentProfile?.role!=="admin"){
-  toast("Admin access only.");
-  return;
- }
-
- $("staffModal").style.display="flex";
- $("staffSearch").value="";
- staffSearchText="";
- loadStaff();
-}
-
-function closeStaffModal(){
- $("staffModal").style.display="none";
-}
-
-async function loadStaff(){
- $("staffList").innerHTML='<div class="loading">Loading staff...</div>';
-
- try{
-  const {data,error}=await db
-   .from("profiles")
-   .select("id,full_name,email,role,created_at")
-   .in("role",["cashier","manager"])
-   .order("created_at",{ascending:false});
-
-  if(error)throw error;
-
-  renderStaff(data||[]);
- }catch(error){
-  console.error("LOAD STAFF ERROR:",error);
-  $("staffList").innerHTML=`
-   <div class="staff-empty">
-    Unable to load staff.<br><br>${safe(error.message)}
-   </div>
-  `;
- }
-}
-
-function renderStaff(staff){
- const q=staffSearchText.toLowerCase().trim();
-
- const filtered=staff.filter(person=>
-  (person.full_name||"").toLowerCase().includes(q)||
-  (person.email||"").toLowerCase().includes(q)||
-  (person.role||"").toLowerCase().includes(q)
- );
-
- if(!filtered.length){
-  $("staffList").innerHTML=`
-   <div class="staff-empty">
-    ${staff.length?"No matching staff found.":"No Cashier or Manager accounts yet."}
-   </div>
-  `;
-  return;
- }
-
- $("staffList").innerHTML=filtered.map(person=>{
-  const initials=(person.full_name||person.email||"S")
-   .split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
-
-  return `
-   <div class="staff-card">
-    <div class="staff-avatar">${safe(initials)}</div>
-    <div class="staff-details">
-     <strong>${safe(person.full_name||"Unnamed Staff")}</strong>
-     <small>${safe(person.email||"No email saved")}</small>
-    </div>
-    <span class="role-pill">${safe(person.role.toUpperCase())}</span>
-   </div>
-  `;
- }).join("");
-}
-
-async function createStaff(event){
- event.preventDefault();
-
- if(currentProfile?.role!=="admin"){
-  toast("Only Admin can create staff accounts.");
-  return;
- }
-
- const button=$("createStaffBtn");
- const fullName=$("staffName").value.trim();
- const email=$("staffEmail").value.trim().toLowerCase();
- const password=$("staffPassword").value;
- const role=$("staffRole").value;
-
- if(fullName.length<2){
-  toast("Please enter the staff full name.");
-  return;
- }
-
- if(password.length<8){
-  toast("Password must be at least 8 characters.");
-  return;
- }
-
- if(!["cashier","manager"].includes(role)){
-  toast("Choose a valid staff role.");
-  return;
- }
-
- button.disabled=true;
- button.textContent="Creating account...";
-
- try{
-  const {data,error}=await db.functions.invoke("create-staff-user",{
-   body:{
-    full_name:fullName,
-    email,
-    password,
-    role
-   }
-  });
-
-  if(error){
-   let message=error.message||"Unable to create staff account.";
-   try{
-    const response=error.context;
-    if(response&&typeof response.json==="function"){
-     const body=await response.json();
-     if(body?.error)message=body.error;
-    }
-   }catch(_){}
-   throw new Error(message);
-  }
-
-  if(data?.error)throw new Error(data.error);
-  if(!data?.success)throw new Error("The server did not confirm account creation.");
-
-  $("staffForm").reset();
-  $("staffRole").value="cashier";
-
-  toast("Staff account created successfully.");
-  await loadStaff();
-
- }catch(error){
-  console.error("CREATE STAFF ERROR:",error);
-  toast(error.message||"Unable to create staff account.");
- }finally{
-  button.disabled=false;
-  button.textContent="Create Staff Account";
- }
-}
-
 /* SALES HISTORY */
 async function loadHistory(){
  const {data,error}=await db
@@ -1252,18 +1000,6 @@ $("refreshHistory").addEventListener("click",async()=>{
 $("signOutBtn").addEventListener("click",async()=>{
  await db.auth.signOut();
  location.href="login.html";
-});
-
-$("staffManagementBtn").addEventListener("click",openStaffModal);
-$("closeStaffModal").addEventListener("click",closeStaffModal);
-$("staffModal").addEventListener("click",e=>{
- if(e.target===$("staffModal"))closeStaffModal();
-});
-$("staffForm").addEventListener("submit",createStaff);
-
-$("staffSearch").addEventListener("input",e=>{
- staffSearchText=e.target.value;
- loadStaff();
 });
 
 $("printReceiptBtn").addEventListener("click",()=>window.print());

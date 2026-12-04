@@ -133,6 +133,40 @@ label{font-size:11px;font-weight:800;display:block;margin-bottom:7px}
 .loading{padding:30px;text-align:center;color:var(--muted);font-size:12px}
 .hidden{display:none!important}
 .mobile-only{display:none}
+
+/* SKELETON SHIMMER LOADING */
+.skeleton{
+  position:relative;
+  overflow:hidden;
+  background:#eeeaf2;
+  border-radius:9px;
+}
+.skeleton::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+  animation:shimmer 1.4s infinite;
+}
+@keyframes shimmer{
+  100%{transform:translateX(100%)}
+}
+.skeleton-page{animation:fadeSkeleton .35s ease}
+.skeleton-title{height:25px;width:190px;margin-bottom:10px}
+.skeleton-subtitle{height:12px;width:260px}
+.skeleton-button{height:40px;width:125px;border-radius:10px}
+.skeleton-stat{height:125px;padding:18px}
+.skeleton-small{height:12px;width:90px;margin-bottom:18px}
+.skeleton-number{height:27px;width:115px;margin-bottom:12px}
+.skeleton-line{height:12px;width:75%;margin-bottom:12px}
+.skeleton-chart{height:270px;margin-top:15px}
+.skeleton-table{height:55px;margin:10px 0}
+@keyframes fadeSkeleton{
+  from{opacity:.5}
+  to{opacity:1}
+}
+
 @media(max-width:1050px){
  .sidebar{transform:translateX(-100%)}
  .sidebar.open{transform:translateX(0)}
@@ -209,7 +243,56 @@ label{font-size:11px;font-weight:800;display:block;margin-bottom:7px}
     </header>
 
     <section class="page" id="pageContent">
-      <div class="loading">Loading admin dashboard...</div>
+      <div class="page skeleton-page">
+        <div class="page-head">
+          <div>
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-subtitle"></div>
+          </div>
+          <div class="skeleton skeleton-button"></div>
+        </div>
+
+        <div class="grid stats">
+          <div class="card skeleton-stat">
+            <div class="skeleton skeleton-small"></div>
+            <div class="skeleton skeleton-number"></div>
+            <div class="skeleton skeleton-line"></div>
+          </div>
+          <div class="card skeleton-stat">
+            <div class="skeleton skeleton-small"></div>
+            <div class="skeleton skeleton-number"></div>
+            <div class="skeleton skeleton-line"></div>
+          </div>
+          <div class="card skeleton-stat">
+            <div class="skeleton skeleton-small"></div>
+            <div class="skeleton skeleton-number"></div>
+            <div class="skeleton skeleton-line"></div>
+          </div>
+          <div class="card skeleton-stat">
+            <div class="skeleton skeleton-small"></div>
+            <div class="skeleton skeleton-number"></div>
+            <div class="skeleton skeleton-line"></div>
+          </div>
+        </div>
+
+        <div class="grid two-col">
+          <div class="card">
+            <div class="skeleton skeleton-small"></div>
+            <div class="skeleton skeleton-chart"></div>
+          </div>
+          <div class="card">
+            <div class="skeleton skeleton-small"></div>
+            <div class="skeleton skeleton-chart"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:17px">
+          <div class="skeleton skeleton-small"></div>
+          <div class="skeleton skeleton-table"></div>
+          <div class="skeleton skeleton-table"></div>
+          <div class="skeleton skeleton-table"></div>
+        </div>
+      </div>
     </section>
   </main>
 </div>
@@ -226,9 +309,7 @@ label{font-size:11px;font-weight:800;display:block;margin-bottom:7px}
 <div class="toast" id="toast"></div>
 
 <script>
-/* =========================================================
-   CLOTHINGPH SUPABASE CONFIGURATION
-========================================================= */
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://jhxfniwxgetqemwrejcs.supabase.co";
 const SUPABASE_KEY = "sb_publishable_78_FzN0cwoJewQRSTB5DNQ_QGYyE3sP";
 
@@ -312,7 +393,11 @@ $("menuBtn").addEventListener("click",()=>{
 $("drawerBackdrop").addEventListener("click",closeDrawer);
 document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
-$("refreshBtn").addEventListener("click",async()=>{await loadAll();renderPage();toast("Dashboard refreshed");});
+$("refreshBtn").addEventListener("click",async()=>{
+  await loadAll();
+  renderPage();
+  toast("Dashboard refreshed");
+});
 $("modalClose").addEventListener("click",closeModal);
 $("modalBackdrop").addEventListener("click",e=>{if(e.target===$("modalBackdrop"))closeModal();});
 $("signOutBtn").addEventListener("click",async()=>{
@@ -332,9 +417,7 @@ function closeModal(){
   selectedImageFile=null;
 }
 
-/* =========================================================
-   AUTHENTICATION
-========================================================= */
+/* AUTHENTICATION */
 async function checkAdmin(){
   const {data:{session},error}=await db.auth.getSession();
   if(error||!session){
@@ -360,9 +443,7 @@ async function checkAdmin(){
   return true;
 }
 
-/* =========================================================
-   LOAD DATA
-========================================================= */
+/* LOAD DATA */
 async function loadAll(){
   const results=await Promise.all([
     db.from("products").select("*,categories(name)").order("created_at",{ascending:false}),
@@ -412,9 +493,7 @@ function setupRealtime(){
   });
 }
 
-/* =========================================================
-   PAGE RENDERER
-========================================================= */
+/* PAGE RENDERER */
 function renderPage(){
   const pages={
     overview:renderOverview,
@@ -484,9 +563,7 @@ function drawOverviewCharts(){
   });
 }
 
-/* =========================================================
-   PRODUCTS
-========================================================= */
+/* PRODUCTS */
 function renderProducts(){
   $("pageContent").innerHTML=`
     <div class="page-head"><div><h1>Products</h1><p>Add, edit and manage your store products.</p></div><button class="btn btn-primary" onclick="openProductModal()">${icon("plus")} Add Product</button></div>
@@ -602,9 +679,7 @@ async function deleteProduct(id){
   await loadAll();renderPage();toast("Product deleted.");
 }
 
-/* =========================================================
-   CATEGORIES
-========================================================= */
+/* CATEGORIES */
 function renderCategories(){
   $("pageContent").innerHTML=`
     <div class="page-head"><div><h1>Categories</h1><p>Organize your products by category.</p></div><button class="btn btn-primary" onclick="openCategoryModal()">${icon("plus")} Add Category</button></div>
@@ -639,9 +714,7 @@ async function deleteCategory(id){
   await loadAll();renderPage();toast("Category deleted.");
 }
 
-/* =========================================================
-   ORDERS
-========================================================= */
+/* ORDERS */
 function ordersTable(list,showActions=true){
   if(!list.length)return '<div class="empty">No orders found.</div>';
   return `<table><thead><tr><th>Order</th><th>Customer</th><th>Date</th><th>Payment</th><th>Total</th><th>Status</th>${showActions?'<th>Actions</th>':''}</tr></thead><tbody>
@@ -706,9 +779,7 @@ function viewOrder(id){
     <div class="modal-actions"><button class="btn btn-light" onclick="closeModal()">Close</button><button class="btn btn-primary" onclick="closeModal();updateOrderStatus('${id}')">Update Status</button></div>`);
 }
 
-/* =========================================================
-   INVENTORY / STOCK
-========================================================= */
+/* INVENTORY */
 function renderInventory(){
   const low=products.filter(p=>Number(p.stock_quantity||0)>0&&Number(p.stock_quantity||0)<=LOW_STOCK_LIMIT).length;
   const out=products.filter(p=>Number(p.stock_quantity||0)<=0).length;
@@ -765,9 +836,7 @@ function adjustStock(id){
   });
 }
 
-/* =========================================================
-   SALES REPORTS
-========================================================= */
+/* SALES REPORTS */
 function renderReports(){
   const valid=orders.filter(o=>!["cancelled","refunded"].includes(o.status));
   const revenue=valid.reduce((s,o)=>s+Number(o.total_amount||0),0);
@@ -806,9 +875,7 @@ function renderReports(){
   });
 }
 
-/* =========================================================
-   STORE SETTINGS + SCHEDULE
-========================================================= */
+/* STORE SCHEDULE */
 function getSchedule(){
   return {...defaultSchedule,...(storeSettings?.schedule||{})};
 }
@@ -836,9 +903,9 @@ async function saveSchedule(){
   const schedule={};
   DAYS.forEach(day=>{
     schedule[day]={
-      enabled:$(`pageContent`).querySelector(`[data-day="${day}"][data-part="enabled"]`).checked,
-      start:$(`pageContent`).querySelector(`[data-day="${day}"][data-part="start"]`).value,
-      end:$(`pageContent`).querySelector(`[data-day="${day}"][data-part="end"]`).value
+      enabled:$("pageContent").querySelector(`[data-day="${day}"][data-part="enabled"]`).checked,
+      start:$("pageContent").querySelector(`[data-day="${day}"][data-part="start"]`).value,
+      end:$("pageContent").querySelector(`[data-day="${day}"][data-part="end"]`).value
     };
   });
   for(const day of DAYS){
@@ -852,9 +919,7 @@ async function saveSchedule(){
   await loadStoreSettings();toast("Store schedule saved!");
 }
 
-/* =========================================================
-   STORE SETTINGS + GOTYME PAYMENT
-========================================================= */
+/* STORE SETTINGS + GOTYME */
 function renderSettings(){
   const s = storeSettings || {};
 
@@ -1021,19 +1086,13 @@ async function saveSettingsFromForm(){
 
     await loadStoreSettings();
 
-    feedback.style.color = "#16845a";
-    feedback.textContent = "✓ Store and GoTyme settings saved successfully!";
-
     toast("Store settings saved!");
-
     renderSettings();
 
   }catch(error){
     console.error("STORE SETTINGS SAVE ERROR:", error);
-
     feedback.style.color = "#dc5555";
     feedback.textContent = "Save failed: " + (error.message || "Unknown error");
-
     toast("Could not save settings. Please check the error.");
   }finally{
     if($("saveSettings")){
@@ -1067,20 +1126,25 @@ async function loadStoreSettings(){
   storeSettings = data?.[0] || null;
 }
 
-/* =========================================================
-   STARTUP
-========================================================= */
+/* STARTUP */
 (async function init(){
   refreshIcons();
+
   const ok=await checkAdmin();
   if(!ok)return;
+
   try{
     await loadAll();
     renderPage();
     setupRealtime();
   }catch(err){
     console.error(err);
-    $("pageContent").innerHTML=`<div class="card"><h3>Unable to load dashboard</h3><p class="muted">${escapeHTML(err.message||"Please refresh the page.")}</p><button class="btn btn-primary" onclick="location.reload()">Reload</button></div>`;
+    $("pageContent").innerHTML=`
+      <div class="card">
+        <h3>Unable to load dashboard</h3>
+        <p class="muted">${escapeHTML(err.message||"Please refresh the page.")}</p>
+        <button class="btn btn-primary" onclick="location.reload()">Reload</button>
+      </div>`;
   }
 })();
 </script>

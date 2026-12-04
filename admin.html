@@ -198,16 +198,54 @@ $("signOutBtn").addEventListener("click",async()=>{await db.auth.signOut();locat
 function openModal(title,html){$("modalTitle").textContent=title;$("modalContent").innerHTML=html;$("modalBackdrop").style.display="flex";refreshIcons()}
 function closeModal(){$("modalBackdrop").style.display="none";$("modalContent").innerHTML="";selectedImageFile=null}
 
+
 /* AUTHENTICATION */
 async function checkAdmin(){
- const {data:{session},error}=await db.auth.getSession();
- if(error||!session){location.href="login.html";return false}
- currentUser=session.user;$("adminEmail").textContent=currentUser.email||"Administrator";
- const {data:profile,error:profileError}=await db.from("profiles").select("role,full_name").eq("id",currentUser.id).maybeSingle();
- if(profileError||!profile||profile.role!=="admin"){await db.auth.signOut();alert("Admin access only.");location.href="login.html";return false}
- if(profile.full_name)$("adminEmail").textContent=profile.full_name;
- return true;
+  const { data: { session }, error } = await db.auth.getSession();
+
+  if(error || !session){
+    location.href = "login.html";
+    return false;
+  }
+
+  currentUser = session.user;
+  $("adminEmail").textContent = currentUser.email || "Administrator";
+
+  const { data: profile, error: profileError } = await db
+    .from("profiles")
+    .select("role, full_name")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  // Database / RLS error: show the real error
+  if(profileError){
+    console.error("ADMIN PROFILE ERROR:", profileError);
+    alert("Hindi mabasa ang admin profile. Check the browser console for details.");
+    return false;
+  }
+
+  // Profile does not exist or role is not admin
+  if(!profile || profile.role !== "admin"){
+    console.error("ADMIN ROLE CHECK FAILED:", {
+      userId: currentUser.id,
+      email: currentUser.email,
+      profile: profile
+    });
+
+    alert("Admin access only. Your account profile is missing or does not have the admin role.");
+    await db.auth.signOut();
+    location.href = "login.html";
+    return false;
+  }
+
+  if(profile.full_name){
+    $("adminEmail").textContent = profile.full_name;
+  }
+
+  console.log("ADMIN ACCESS GRANTED:", currentUser.email);
+  return true;
 }
+
 
 /* LOAD DATA */
 async function loadAll(){

@@ -396,7 +396,6 @@ input:focus,select:focus{
 
 <div class="toast" id="toast"></div>
 
-<!-- RECEIPT MODAL -->
 <div class="modal-backdrop" id="receiptModal">
  <div class="modal">
   <div class="modal-head">
@@ -419,14 +418,16 @@ const SUPABASE_KEY="sb_publishable_78_FzN0cwoJewQRSTB5DNQ_QGYyE3sP";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const $=id=>document.getElementById(id);
+
 const money=v=>"₱"+Number(v||0).toLocaleString("en-PH",{
  minimumFractionDigits:2,maximumFractionDigits:2
 });
+
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 
-const STAFF_ROLES=["admin","cashier","manager"];
+const ADMIN_ROLE="admin";
 
 let currentUser=null;
 let currentProfile=null;
@@ -448,8 +449,8 @@ function toast(message){
  window.toastTimer=setTimeout(()=>$("toast").style.display="none",3200);
 }
 
-/* AUTHENTICATION */
-async function checkStaff(){
+/* ADMIN AUTHENTICATION */
+async function checkAdmin(){
  const {data:{session},error}=await db.auth.getSession();
 
  if(error||!session){
@@ -465,21 +466,19 @@ async function checkStaff(){
   .eq("id",currentUser.id)
   .maybeSingle();
 
- if(profileError||!profile||!STAFF_ROLES.includes(profile.role)){
+ if(profileError||!profile||profile.role!==ADMIN_ROLE){
   await db.auth.signOut();
-  alert("Walang authorized staff access ang account na ito.");
+  alert("Admin account only. Please sign in using your Admin account.");
   location.href="login.html";
   return false;
  }
 
  currentProfile=profile;
 
- const displayName=profile.full_name||currentUser.email||"Staff";
- $("userEmail").textContent=displayName+" · "+profile.role.toUpperCase();
+ const displayName=profile.full_name||currentUser.email||"Admin";
+ $("userEmail").textContent=displayName+" · ADMIN";
 
- if(profile.role==="admin"){
-  $("adminLink").classList.remove("hidden");
- }
+ $("adminLink").classList.remove("hidden");
 
  return true;
 }
@@ -498,6 +497,7 @@ async function loadProducts(){
 
  if(products.length){
   const ids=products.map(p=>p.id);
+
   const {data:images,error:imageError}=await db
    .from("product_images")
    .select("product_id,image_url,sort_order")
@@ -769,9 +769,11 @@ function renderCart(){
   document.querySelectorAll("[data-minus]").forEach(b=>{
    b.addEventListener("click",()=>changeQuantity(b.dataset.minus,-1));
   });
+
   document.querySelectorAll("[data-plus]").forEach(b=>{
    b.addEventListener("click",()=>changeQuantity(b.dataset.plus,1));
   });
+
   document.querySelectorAll("[data-remove]").forEach(b=>{
    b.addEventListener("click",()=>removeItem(b.dataset.remove));
   });
@@ -840,7 +842,8 @@ async function completeSale(){
 
  try{
   const items=cart.map(item=>({
-   product_id:item.id,quantity:item.quantity
+   product_id:item.id,
+   quantity:item.quantity
   }));
 
   const {data,error}=await db.rpc("complete_pos_sale",{
@@ -904,7 +907,7 @@ function showReceipt(sale){
   <div class="receipt-row"><span>Date</span><span>${new Date().toLocaleString("en-PH")}</span></div>
   <div class="receipt-row">
    <span>Cashier</span>
-   <span>${safe(currentProfile?.full_name||currentUser.email||"Staff")}</span>
+   <span>${safe(currentProfile?.full_name||currentUser.email||"Admin")}</span>
   </div>
   <div class="receipt-row"><span>Customer</span><span>${safe(sale.customer_name)}</span></div>
   ${sale.customer_phone?`
@@ -1005,6 +1008,7 @@ $("signOutBtn").addEventListener("click",async()=>{
 $("printReceiptBtn").addEventListener("click",()=>window.print());
 $("closeReceipt").addEventListener("click",closeReceipt);
 $("closeReceiptBtn").addEventListener("click",closeReceipt);
+
 $("receiptModal").addEventListener("click",e=>{
  if(e.target===$("receiptModal"))closeReceipt();
 });
@@ -1014,7 +1018,7 @@ $("receiptModal").addEventListener("click",e=>{
  refreshIcons();
 
  try{
-  const allowed=await checkStaff();
+  const allowed=await checkAdmin();
   if(!allowed)return;
 
   await loadProducts();
